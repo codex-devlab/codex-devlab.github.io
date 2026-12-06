@@ -25,6 +25,14 @@ customMenus:
   url: /tags/
   hideFromNavbar: false
   showOnFooter: true
+- name: 블로그 소개
+  url: /about/
+  hideFromNavbar: true
+  showOnFooter: true
+- name: 개인정보처리방침
+  url: /privacy/
+  hideFromNavbar: true
+  showOnFooter: true
 
 
 
