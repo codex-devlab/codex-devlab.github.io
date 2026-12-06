@@ -1,0 +1,1228 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>우리집 약장</title>
+<style>
+  :root{
+    --paper:#F7F1E3; --paper-2:#FFFCF4; --paper-3:#F0E8D6;
+    --ink:#22302E; --ink-2:#556662; --ink-3:#8B9A93;
+    --line:#DED3BC; --line-2:#EBE1CD;
+    --emerald:#0E7C5F; --emerald-2:#0A5F49; --emerald-wash:#E1F0E7;
+    --coral:#C9432F; --coral-wash:#FBE5DE;
+    --amber:#9C6A16; --amber-wash:#F7EBD1;
+    --sky:#2C6C9E; --sky-wash:#E3EDF6;
+    --shadow:0 1px 0 rgba(34,48,46,.03), 0 8px 20px -16px rgba(34,48,46,.55);
+    --r:14px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --paper:#0F1614; --paper-2:#161F1C; --paper-3:#1D2825;
+      --ink:#EFE8D7; --ink-2:#A9B7B1; --ink-3:#7C8B85;
+      --line:#2C3A35; --line-2:#243029;
+      --emerald:#4FD3A6; --emerald-2:#7BE3BF; --emerald-wash:#123228;
+      --coral:#FF8B73; --coral-wash:#3A1C16;
+      --amber:#E5B45F; --amber-wash:#33280F;
+      --sky:#7FB6E0; --sky-wash:#15293A;
+      --shadow:0 1px 0 rgba(0,0,0,.4), 0 10px 22px -18px #000;
+    }
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  [hidden]{display:none!important}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+    font-size:15px; line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+    padding-bottom:calc(104px + env(safe-area-inset-bottom));
+  }
+  .mono{font-family:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+  .wrap{max-width:1040px;margin:0 auto;padding-left:16px;padding-right:16px}
+
+  /* ── masthead ───────────────────────────────── */
+  .mast{padding-top:calc(16px + env(safe-area-inset-top));
+        background:radial-gradient(130% 100% at 85% -30%, var(--emerald-wash), transparent 62%)}
+  .mast-inner{display:flex;align-items:center;gap:12px;padding-bottom:13px;border-bottom:2px dashed var(--line)}
+  .brandmark{width:42px;height:42px;border-radius:12px;background:var(--emerald);color:#FFFDF6;
+             display:grid;place-items:center;flex:none;box-shadow:0 6px 14px -10px var(--emerald-2)}
+  .mast h1{font-family:'Jua','Pretendard',sans-serif;font-weight:400;font-size:25px;line-height:1.1;margin:0;letter-spacing:.01em}
+  .mast p{margin:3px 0 0;font-size:11.5px;color:var(--ink-3);letter-spacing:.01em}
+  .datestamp{margin-left:auto;text-align:right;font-family:'JetBrains Mono',monospace;font-size:9.5px;color:var(--ink-3);letter-spacing:.06em;line-height:1.4}
+  .datestamp b{display:block;font-size:12px;letter-spacing:-.02em;color:var(--ink-2);font-weight:500}
+
+  /* ── stats ──────────────────────────────────── */
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:15px 0 0}
+  .stat{background:var(--paper-2);border:1px solid var(--line);border-radius:12px;padding:9px 12px 10px;min-width:0}
+  .stat .k{display:block;font-size:10.5px;color:var(--ink-3);letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .stat .v{display:block;font-family:'Jua','Pretendard',sans-serif;font-size:23px;line-height:1.25;margin-top:1px}
+  .stat .v i{font-style:normal;font-family:'Pretendard',sans-serif;font-size:11px;color:var(--ink-3);margin-left:3px;font-weight:600}
+  .stat.buy .v{color:var(--coral)}
+  .stat.low .v{color:var(--amber)}
+
+  /* ── tips ───────────────────────────────────── */
+  .tips{margin:16px 0 0;border:1px solid var(--line);border-left:4px solid var(--coral);
+        background:var(--paper-2);border-radius:12px;padding:12px 14px 13px}
+  .tips-head{display:flex;align-items:center;gap:8px;margin:0 0 8px}
+  .tips-head svg{color:var(--coral);flex:none}
+  .tips-head h2{font-family:'Jua','Pretendard',sans-serif;font-weight:400;font-size:16px;margin:0;line-height:1.2}
+  .tips-tag{margin-left:auto;font-size:9.5px;letter-spacing:.08em;color:var(--coral);
+            border:1px solid currentColor;border-radius:999px;padding:2px 7px;white-space:nowrap}
+  .tip-list{margin:0;padding:0 0 0 17px;font-size:12.5px;color:var(--ink-2);line-height:1.5}
+  .tip-list li{margin:0 0 7px;padding-left:1px}
+  .tip-list li:last-child{margin:0}
+  .tip-list b{color:var(--ink);font-weight:700}
+  .tip-list .src{color:var(--ink-3);font-size:11px}
+
+  /* ── filter chips ───────────────────────────── */
+  .chips{display:flex;gap:6px;overflow-x:auto;margin:18px -16px 0;padding:0 16px 5px;
+         scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{flex:none;display:inline-flex;align-items:center;gap:5px;min-height:40px;padding:0 13px;
+        border-radius:999px;border:1px solid var(--line);background:var(--paper-2);color:var(--ink-2);
+        font:inherit;font-size:13px;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .chip[aria-selected="true"]{background:var(--ink);color:var(--paper-2);border-color:var(--ink)}
+  .chip .n{font-family:'JetBrains Mono',monospace;font-size:11px;opacity:.55}
+  .chip[aria-selected="true"] .n{opacity:.8}
+
+  /* ── search ─────────────────────────────────── */
+  .search{position:relative;z-index:15;margin:16px 0 0}
+  .search-box{display:flex;align-items:center;gap:8px;min-height:50px;padding:0 6px 0 13px;
+              background:var(--paper-2);border:1.5px solid var(--line);border-radius:13px;
+              box-shadow:var(--shadow)}
+  .search-box:focus-within{border-color:var(--emerald);box-shadow:0 0 0 3px var(--emerald-wash)}
+  .search-box .mag{color:var(--ink-3);flex:none}
+  #searchInput{flex:1 1 auto;min-width:0;border:0;background:transparent;color:var(--ink);
+               font-family:inherit;font-size:16px;line-height:1.3;padding:13px 0;
+               -webkit-appearance:none;appearance:none}
+  #searchInput:focus{outline:none}
+  #searchInput::placeholder{color:var(--ink-3);font-size:14px}
+  #searchInput::-webkit-search-cancel-button,#searchInput::-webkit-search-decoration{-webkit-appearance:none;display:none}
+  .search-clear{flex:none;width:36px;height:36px;padding:0;border-radius:50%;border:1px solid var(--line);
+                background:var(--paper-3);color:var(--ink-2);font:inherit;font-size:19px;line-height:1;
+                display:grid;place-items:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .search-list{position:absolute;left:0;right:0;top:calc(100% + 7px);z-index:30;padding:5px;
+               background:var(--paper-2);border:1px solid var(--line);border-radius:13px;
+               box-shadow:0 20px 40px -22px rgba(0,0,0,.6);max-height:min(56vh,400px);overflow-y:auto;
+               overscroll-behavior:contain}
+  .s-item{display:flex;align-items:center;gap:7px;width:100%;min-height:48px;padding:8px 9px;
+          border:0;border-radius:9px;background:transparent;color:var(--ink);font:inherit;text-align:left;
+          cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .s-item:hover,.s-item:active{background:var(--paper-3)}
+  .s-main{flex:1 1 auto;min-width:0;display:block}
+  .s-main .sn{display:block;font-size:13.5px;font-weight:700;line-height:1.3;
+              white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .s-main .sn mark{background:transparent;color:var(--emerald);font-weight:700}
+  .s-main .swhy{display:block;font-size:10.5px;color:var(--ink-3);line-height:1.35;margin-top:1px;
+                white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .s-cat{flex:none;font-size:9.5px;font-weight:700;padding:2px 6px 3px;border-radius:999px;
+         background:var(--emerald-wash);color:var(--emerald);letter-spacing:.01em}
+  .s-item[data-cat="상비약"] .s-cat{background:var(--coral-wash);color:var(--coral)}
+  .s-item[data-cat="아기약"] .s-cat{background:var(--sky-wash);color:var(--sky)}
+  .sst{flex:none;font-size:10px;font-weight:700;padding:2px 7px 3px;border-radius:999px;
+       border:1px solid currentColor;letter-spacing:.02em;white-space:nowrap}
+  .sst.buy{color:var(--coral)}
+  .sst.hold{color:var(--emerald)}
+  .s-empty{padding:14px 11px;font-size:12.5px;color:var(--ink-3);line-height:1.5}
+  .s-empty b{color:var(--ink)}
+  .s-foot{padding:8px 11px 6px;font-size:10.5px;color:var(--ink-3);letter-spacing:.01em}
+  .search-hit{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:8px 2px 0;
+              font-size:11.5px;color:var(--ink-2)}
+  .search-hit button{border:1px solid var(--line);background:var(--paper-2);color:var(--emerald);
+                     font:inherit;font-size:11px;font-weight:700;border-radius:999px;padding:3px 9px;
+                     cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .card.is-hit{outline:2px solid var(--emerald);outline-offset:2px;
+               box-shadow:0 0 0 5px var(--emerald-wash),var(--shadow)}
+
+  /* ── cards ──────────────────────────────────── */
+  .cards{display:grid;gap:12px;margin:13px 0 0}
+  @media (min-width:760px){.cards{grid-template-columns:1fr 1fr;gap:14px}}
+  .card{position:relative;background:var(--paper-2);border:1px solid var(--line);border-radius:var(--r);
+        padding:14px 14px 13px;box-shadow:var(--shadow);min-width:0}
+  .card::before{content:"";position:absolute;left:0;top:11px;bottom:11px;width:3px;border-radius:0 3px 3px 0;
+                background:var(--emerald);opacity:.85}
+  .card[data-cat="상비약"]::before{background:var(--coral)}
+  .card[data-cat="아기약"]::before{background:var(--sky)}
+  .card.is-open{border-color:var(--line)}
+  .card-head{display:flex;gap:9px;align-items:flex-start}
+  .idx{font-family:'JetBrains Mono',monospace;font-size:10.5px;color:var(--ink-3);padding-top:5px;letter-spacing:-.03em}
+  .head-text{flex:1;min-width:0}
+  .name{font-family:'Jua','Pretendard',sans-serif;font-weight:400;font-size:17px;line-height:1.25;margin:0;
+        letter-spacing:.005em;word-break:keep-all}
+  .sub{margin:3px 0 0;font-size:11px;color:var(--ink-3);display:flex;align-items:center;gap:5px;flex-wrap:wrap;line-height:1.4}
+  .cat-pill{font-size:10px;padding:1px 7px 2px;border-radius:999px;background:var(--emerald-wash);
+            color:var(--emerald);font-weight:700;letter-spacing:.01em}
+  .pend{font-size:10px;padding:1px 6px 2px;border-radius:999px;border:1px dashed var(--line);
+        color:var(--ink-3);white-space:nowrap}
+  .card[data-cat="상비약"] .cat-pill{background:var(--coral-wash);color:var(--coral)}
+  .card[data-cat="아기약"] .cat-pill{background:var(--sky-wash);color:var(--sky)}
+  .stamp{flex:none;font-family:'Jua','Pretendard',sans-serif;font-size:12px;letter-spacing:.1em;
+         padding:4px 7px 3px 10px;border:2px solid currentColor;border-radius:7px;
+         transform:rotate(-8deg);opacity:.85;margin-top:1px;user-select:none;-webkit-user-select:none}
+  .stamp-buy{color:var(--coral)}
+  .stamp-hold{color:var(--emerald)}
+  @keyframes stampPop{
+    0%{transform:rotate(-8deg) scale(1.7);opacity:0}
+    55%{opacity:.95}
+    100%{transform:rotate(-8deg) scale(1);opacity:.85}
+  }
+  .stamp.pop{animation:stampPop .34s cubic-bezier(.2,1.5,.4,1) both}
+
+  .facts{margin:10px 0 0;display:grid;gap:3px;font-size:12.5px;line-height:1.45}
+  .facts>div{display:grid;grid-template-columns:46px 1fr;gap:8px;min-width:0}
+  .facts dt{color:var(--ink-3);font-size:10.5px;padding-top:2px;letter-spacing:.02em}
+  .facts dd{margin:0;color:var(--ink-2);word-break:break-word}
+
+  .controls{margin:12px 0 0;display:grid;gap:8px}
+  .buy-btn{display:flex;align-items:center;gap:9px;width:100%;min-height:46px;padding:8px 12px;
+           border-radius:10px;border:1.5px dashed var(--line);background:var(--paper-3);color:var(--ink);
+           font:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .buy-btn[aria-pressed="true"]{border-style:solid;border-color:var(--coral);background:var(--coral-wash)}
+  .tick{width:22px;height:22px;border-radius:6px;border:1.5px solid var(--ink-3);display:grid;place-items:center;
+        color:transparent;flex:none;background:var(--paper-2);transition:background .15s,border-color .15s}
+  .buy-btn[aria-pressed="true"] .tick{background:var(--coral);border-color:var(--coral);color:#FFFCF4}
+  .buy-label{font-weight:700;font-size:13.5px;white-space:nowrap}
+  .buy-sub{margin-left:auto;font-size:10.5px;color:var(--ink-3);white-space:nowrap;letter-spacing:-.01em;min-width:0;overflow:hidden;text-overflow:ellipsis}
+  .buy-btn[aria-pressed="true"] .buy-sub{color:var(--coral)}
+
+  .stock{display:flex;align-items:center;gap:3px;background:var(--paper-3);border-radius:10px;padding:4px;min-width:0}
+  .stock-k{font-size:10px;color:var(--ink-3);padding:0 4px 0 5px;white-space:nowrap;letter-spacing:.02em}
+  .seg{flex:1 1 0;min-height:36px;border:0;background:transparent;border-radius:7px;font:inherit;
+       font-size:12px;color:var(--ink-2);cursor:pointer;padding:0 1px;white-space:nowrap;
+       -webkit-tap-highlight-color:transparent;min-width:0}
+  .seg[aria-pressed="true"]{background:var(--paper-2);box-shadow:0 1px 3px rgba(0,0,0,.14);font-weight:700;color:var(--ink)}
+  .seg[data-val="여유"][aria-pressed="true"]{color:var(--emerald)}
+  .seg[data-val="거의 다 씀"][aria-pressed="true"]{color:var(--amber)}
+  .seg[data-val="없음"][aria-pressed="true"]{color:var(--coral)}
+
+  .meta{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0;align-items:center}
+  .meta-chip{display:inline-flex;align-items:center;gap:5px;min-height:32px;padding:0 9px;border-radius:8px;
+             border:1px solid var(--line);background:transparent;color:var(--ink-2);font:inherit;font-size:11.5px;
+             cursor:pointer;max-width:100%;-webkit-tap-highlight-color:transparent}
+  .meta-chip .mk{color:var(--ink-3);font-size:10px;letter-spacing:.02em;white-space:nowrap}
+  .meta-chip b{font-weight:700;color:var(--ink);font-family:'JetBrains Mono',monospace;font-size:11px;
+               letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .meta-chip.is-expired{border-color:var(--coral);background:var(--coral-wash)}
+  .meta-chip.is-expired b{color:var(--coral)}
+  .meta-chip.is-soon{border-color:var(--amber);background:var(--amber-wash)}
+  .meta-chip.is-soon b{color:var(--amber)}
+  .edit-link{margin-left:auto;border-style:dashed}
+  .memo{margin:9px 0 0;padding:8px 10px;border-left:2px solid var(--line-2);background:var(--paper-3);
+        border-radius:0 8px 8px 0;font-size:12px;color:var(--ink-2);white-space:pre-wrap;word-break:break-word;line-height:1.45}
+
+  .editor{margin:11px 0 0;padding:12px;border:1px dashed var(--line);border-radius:10px;
+          display:grid;gap:9px;grid-template-columns:1fr 1fr}
+  .fld{display:grid;gap:4px;min-width:0}
+  .fld.wide{grid-column:1/-1}
+  .fld>span{font-size:10.5px;color:var(--ink-3);letter-spacing:.02em}
+  .fld>span .req{color:var(--coral)}
+  .fld input,.fld textarea{width:100%;min-width:0;min-height:42px;border:1px solid var(--line);background:var(--paper);
+        color:var(--ink);border-radius:8px;padding:8px 10px;font:inherit;font-size:13px;line-height:1.4}
+  .fld textarea{min-height:62px;resize:vertical}
+  .editor-foot{grid-column:1/-1;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .autosave{font-size:10px;color:var(--ink-3);margin-left:auto;letter-spacing:.01em}
+  .del{min-height:38px;padding:0 12px;border-radius:8px;border:1px solid var(--line);background:transparent;
+       color:var(--coral);font:inherit;font-size:12px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .confirm{grid-column:1/-1;display:grid;gap:9px;padding:10px;border-radius:9px;background:var(--coral-wash);
+           border:1px solid var(--coral)}
+  .confirm p{margin:0;font-size:12.5px;color:var(--ink);line-height:1.45}
+  .confirm .row{display:flex;gap:8px}
+  .confirm .row button{flex:1;min-height:40px;border-radius:8px;font:inherit;font-size:13px;cursor:pointer;border:1px solid var(--line);background:var(--paper-2);color:var(--ink)}
+  .confirm .row .danger{background:var(--coral);border-color:var(--coral);color:#FFFCF4;font-weight:700}
+
+  /* ── receipt / CTA ──────────────────────────── */
+  .receipt{margin:20px 0 0;padding:15px 15px 14px;border:1px dashed var(--line);border-radius:14px;
+           background:linear-gradient(180deg,var(--paper-2),var(--paper-3))}
+  .receipt-head{display:flex;align-items:baseline;gap:8px;letter-spacing:.02em}
+  .receipt-head span{font-family:'Jua','Pretendard',sans-serif;font-size:15px;color:var(--ink)}
+  .receipt-head b{margin-left:auto;font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--coral)}
+  .r-list{margin:9px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:5px}
+  .r-list li{font-size:11.5px;color:var(--ink-2);border:1px solid var(--line-2);border-radius:6px;
+             padding:3px 7px;background:var(--paper-2);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .r-empty{margin:9px 0 0;font-size:12px;color:var(--ink-3)}
+  .cta{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;margin:13px 0 0;
+       border-radius:12px;background:var(--emerald);color:#FFFCF4;text-decoration:none;
+       font-size:14.5px;font-weight:700;letter-spacing:-.01em;box-shadow:0 8px 18px -14px var(--emerald-2)}
+  .cta svg{flex:none;opacity:.9}
+  button.cta{border:0;width:100%;font-family:inherit;cursor:pointer}
+  .receipt-note{margin:8px 0 0;font-size:10.5px;color:var(--ink-3);text-align:center;letter-spacing:.01em}
+  .foot-note{margin:16px 2px 0;font-size:10.5px;color:var(--ink-3);line-height:1.55;text-align:center}
+
+  .empty{padding:34px 20px;text-align:center;border:1px dashed var(--line);border-radius:14px;color:var(--ink-3);font-size:13px}
+  .empty svg{display:block;margin:0 auto 8px;color:var(--line);opacity:.9}
+
+  /* ── dock ───────────────────────────────────── */
+  .dock{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;justify-content:center;
+        padding:12px 16px calc(12px + env(safe-area-inset-bottom));
+        background:linear-gradient(to top,var(--paper) 58%,rgba(0,0,0,0));pointer-events:none}
+  .add-btn{pointer-events:auto;width:100%;max-width:520px;min-height:52px;border:0;border-radius:14px;
+           background:var(--ink);color:var(--paper-2);font:inherit;font-size:15.5px;font-weight:700;
+           display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;
+           box-shadow:0 10px 24px -12px rgba(0,0,0,.55);-webkit-tap-highlight-color:transparent}
+  .add-btn:active{transform:translateY(1px)}
+
+  /* ── sheet ──────────────────────────────────── */
+  .sheet-wrap{position:fixed;inset:0;z-index:50;display:flex;align-items:flex-end;justify-content:center}
+  .sheet-bg{position:absolute;inset:0;background:rgba(8,18,15,.46)}
+  .sheet{position:relative;width:100%;max-width:560px;max-height:90vh;overflow-y:auto;overscroll-behavior:contain;
+         background:var(--paper-2);border-radius:20px 20px 0 0;padding:10px 18px calc(20px + env(safe-area-inset-bottom));
+         box-shadow:0 -18px 40px -20px rgba(0,0,0,.5)}
+  .grab{width:38px;height:4px;border-radius:99px;background:var(--line);margin:2px auto 12px}
+  .sheet h2{font-family:'Jua','Pretendard',sans-serif;font-weight:400;font-size:19px;margin:0 0 2px}
+  .sheet .lead{margin:0 0 14px;font-size:11.5px;color:var(--ink-3)}
+  #addForm{display:grid;gap:11px;grid-template-columns:1fr 1fr}
+  .segset{display:flex;gap:4px;background:var(--paper-3);border-radius:10px;padding:4px}
+  .seg2{flex:1 1 0;min-height:38px;border:0;background:transparent;border-radius:7px;font:inherit;font-size:12.5px;
+        color:var(--ink-2);cursor:pointer;padding:0 4px;white-space:nowrap;min-width:0}
+  .seg2[aria-pressed="true"]{background:var(--paper-2);color:var(--ink);font-weight:700;box-shadow:0 1px 3px rgba(0,0,0,.14)}
+  .err{grid-column:1/-1;margin:-4px 0 0;font-size:11.5px;color:var(--coral)}
+  .sheet-actions{grid-column:1/-1;display:flex;gap:8px;margin-top:5px}
+  .btn{flex:1;min-height:50px;border-radius:12px;font:inherit;font-size:15px;font-weight:700;cursor:pointer;border:1px solid var(--line)}
+  .btn.ghost{background:transparent;color:var(--ink-2);flex:0 0 96px;font-weight:600}
+  .btn.primary{background:var(--emerald);border-color:var(--emerald);color:#FFFCF4}
+
+  /* ── toast ──────────────────────────────────── */
+  .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom));
+         z-index:60;display:flex;align-items:center;gap:14px;max-width:calc(100% - 32px);
+         background:var(--ink);color:var(--paper-2);padding:11px 15px;border-radius:12px;
+         box-shadow:0 8px 22px -10px rgba(0,0,0,.5);font-size:12.5px}
+  .toast button{border:0;background:transparent;color:var(--emerald);font:inherit;font-weight:700;
+                font-size:12.5px;cursor:pointer;padding:4px 2px;white-space:nowrap}
+  @media (prefers-color-scheme: dark){.toast button{color:#0F1614;background:var(--emerald);border-radius:7px;padding:4px 9px}}
+  @media (prefers-color-scheme: dark){
+    .brandmark,.cta,.btn.primary,.confirm .row .danger{color:#07201A}
+    .buy-btn[aria-pressed="true"] .tick{color:#2C1009}
+  }
+</style>
+</head>
+<body>
+
+<header class="mast">
+  <div class="wrap mast-inner">
+    <span class="brandmark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M10 2.6h4V9h6.4v4H14v6.4h-4V13H3.6V9H10z"/></svg>
+    </span>
+    <div>
+      <h1>우리집 약장</h1>
+      <p>상비약·영양제 재고와 유통기한을 한곳에</p>
+    </div>
+    <div class="datestamp"><span>TODAY</span><b id="today">2026.12.05</b></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="stats" aria-label="약장 요약">
+    <div class="stat"><span class="k">전체</span><span class="v"><span id="s-total">4</span><i>종</i></span></div>
+    <div class="stat buy"><span class="k">이번에 살 것</span><span class="v"><span id="s-buy">4</span><i>종</i></span></div>
+    <div class="stat low"><span class="k">재고 부족</span><span class="v"><span id="s-low">0</span><i>종</i></span></div>
+  </section>
+
+  <div class="search" id="search">
+    <div class="search-box">
+      <svg class="mag" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="M15.8 15.8 21 21"/></svg>
+      <input id="searchInput" type="search" autocomplete="off" autocapitalize="off" spellcheck="false"
+             enterkeyhint="search" placeholder="약 이름·성분으로 찾기"
+             role="combobox" aria-expanded="false" aria-controls="searchList" aria-autocomplete="list"
+             aria-label="약 이름·성분 검색">
+      <button type="button" class="search-clear" id="searchClear" aria-label="검색어 지우기" hidden>×</button>
+    </div>
+    <div class="search-list" id="searchList" role="listbox" aria-label="검색 결과" hidden></div>
+    <div class="search-hit" id="searchHit" hidden></div>
+  </div>
+
+  <section class="tips" aria-labelledby="tips-h">
+    <div class="tips-head">
+      <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 3.2 21.2 20H2.8L12 3.2Z"/><path d="M12 9.2v4.6" stroke-linecap="round"/>
+        <circle cx="12" cy="17" r="1" fill="currentColor" stroke="none"/>
+      </svg>
+      <h2 id="tips-h">먹기 전에 확인</h2>
+      <span class="tips-tag">복용 팁</span>
+    </div>
+    <ol class="tip-list">
+      <li><b>같은 성분이 겹치지 않게</b> — 해열진통제와 종합감기약은 성분이 겹치는 경우가 많아요. 함께 먹기 전에 두 제품의 성분표를 나란히 놓고 확인하세요.</li>
+      <li><b>진통제는 한 계열만</b> — 이부프로펜·덱시부프로펜 같은 소염진통제를 두 종류 같이 먹으면 위장·신장 부담이 커집니다. 한 번에 하나만, 다음 복용은 최소 4~6시간 뒤에.</li>
+      <li><b>영양제도 합산해서</b> — 비타민D처럼 여러 제품에 들어 있는 성분은 하루 합계로 봐야 해요. 라벨의 1일 섭취량을 메모에 적어 두면 확인이 쉽습니다.</li>
+      <li><b>유통기한과 보관</b> — 개봉한 점안액·시럽은 표기된 사용기간을 따로 확인하고, 습기·직사광선을 피해 보관하세요. 기한이 지난 약은 약국이나 보건소의 폐의약품 수거함을 이용하세요.</li>
+    </ol>
+  </section>
+
+  <div class="chips" id="chips" role="tablist" aria-label="목록 필터"></div>
+  <div class="cards" id="cards" aria-live="polite"></div>
+
+  <section class="receipt" aria-label="이번 구매 정리">
+    <div class="receipt-head"><span>이번에 살 것</span><b id="r-count">4종</b></div>
+    <ul class="r-list" id="r-list"></ul>
+    <p class="r-empty" id="r-empty" hidden>구매 체크한 약이 없어요.</p>
+    <button class="cta" type="button" id="copyList">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <rect x="9" y="9" width="11" height="11" rx="2"/><path d="M15 5H6a2 2 0 0 0-2 2v9"/>
+      </svg>
+      구매 목록 복사
+    </button>
+    <p class="receipt-note">복사한 목록을 메모장이나 메신저에 붙여 넣으세요</p>
+  </section>
+
+  <p class="foot-note">이 약장은 집에 있는 약을 기록해 두는 용도예요.<br>복용 전 약사·의사와 상담하고, 유통기한이 지난 약은 버려 주세요.</p>
+</main>
+
+<div class="dock">
+  <button class="add-btn" id="addBtn" type="button">
+    <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+    약 추가
+  </button>
+</div>
+
+<div class="sheet-wrap" id="sheet" hidden>
+  <div class="sheet-bg" id="sheetBg"></div>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+    <div class="grab" aria-hidden="true"></div>
+    <h2 id="sheet-title">약장에 추가</h2>
+    <p class="lead">품목명만 적어도 저장돼요. 나머지는 나중에 채워도 됩니다.</p>
+    <form id="addForm" novalidate>
+      <label class="fld wide"><span>품목명 <b class="req">*</b></span>
+        <input id="f-name" type="text" autocomplete="off" enterkeyhint="done" placeholder="예) 어린이 해열시럽">
+      </label>
+      <p class="err" id="f-err" hidden>품목명을 적어 주세요.</p>
+
+      <div class="fld wide"><span>분류</span>
+        <div class="segset" id="f-cat" role="group" aria-label="분류">
+          <button type="button" class="seg2" data-cat="상비약" aria-pressed="true">상비약</button>
+          <button type="button" class="seg2" data-cat="영양제" aria-pressed="false">영양제</button>
+          <button type="button" class="seg2" data-cat="아기약" aria-pressed="false">아기약</button>
+        </div>
+      </div>
+
+      <label class="fld wide"><span>성분·용도</span>
+        <input id="f-ing" type="text" autocomplete="off" placeholder="예) 아세트아미노펜 · 해열진통">
+      </label>
+
+      <label class="fld wide"><span>규격</span>
+        <input id="f-spec" type="text" autocomplete="off" placeholder="예) 100mL 1병">
+      </label>
+
+      <div class="fld wide"><span>집 재고</span>
+        <div class="segset" id="f-stock" role="group" aria-label="집 재고">
+          <button type="button" class="seg2" data-stock="" aria-pressed="true">모름</button>
+          <button type="button" class="seg2" data-stock="여유" aria-pressed="false">여유</button>
+          <button type="button" class="seg2" data-stock="거의 다 씀" aria-pressed="false">거의 다 씀</button>
+          <button type="button" class="seg2" data-stock="없음" aria-pressed="false">없음</button>
+        </div>
+      </div>
+
+      <label class="fld wide"><span>유통기한</span>
+        <input id="f-expiry" type="date">
+      </label>
+
+      <div class="fld wide">
+        <button type="button" class="buy-btn" id="f-buy" aria-pressed="true">
+          <span class="tick" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg>
+          </span>
+          <span class="buy-label">이번에 살 것</span>
+          <span class="buy-sub">구매 목록에 담기</span>
+        </button>
+      </div>
+
+      <label class="fld wide"><span>메모</span>
+        <textarea id="f-memo" rows="2" placeholder="복용법·주의사항 (선택)"></textarea>
+      </label>
+
+      <div class="sheet-actions">
+        <button type="button" class="btn ghost" id="f-cancel">취소</button>
+        <button type="submit" class="btn primary">약장에 넣기</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="toast" id="toast" hidden><span id="toast-msg"></span><button type="button" id="toast-act" hidden>되돌리기</button></div>
+
+<datalist id="takers">
+  <option value="나"></option>
+  <option value="가족"></option>
+  <option value="아이"></option>
+  <option value="부모님"></option>
+</datalist>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ───────────────────────── storage ───────────────────────── */
+  var memStore = {};
+  var LS;
+  try {
+    window.localStorage.setItem('med_probe', '1');
+    window.localStorage.removeItem('med_probe');
+    LS = window.localStorage;
+  } catch (e) {
+    LS = {
+      getItem: function (k) { return Object.prototype.hasOwnProperty.call(memStore, k) ? memStore[k] : null; },
+      setItem: function (k, v) { memStore[k] = String(v); },
+      removeItem: function (k) { delete memStore[k]; }
+    };
+  }
+
+  function readJSON(key, fallback) {
+    try {
+      var raw = LS.getItem(key);
+      if (raw === null || raw === undefined || raw === '') return fallback;
+      var val = JSON.parse(raw);
+      return (val === null || val === undefined) ? fallback : val;
+    } catch (e) { return fallback; }
+  }
+  function writeJSON(key, val) {
+    try { LS.setItem(key, JSON.stringify(val)); } catch (e) {}
+  }
+
+  /* ───────────────────────── seed ───────────────────────── */
+  var SEED = [
+    {
+      id: 'b1',
+      name: '해열진통제 (아세트아미노펜)',
+      brand: '', kind: '일반의약품', cat: '상비약',
+      ing: '아세트아미노펜',
+      purpose: '발열·두통·몸살 완화',
+      spec: '10정 내외',
+      buy: false,
+      memo: '성인 1회 1~2정, 4~6시간 간격. 하루 최대 용량은 제품 라벨 확인'
+    },
+    {
+      id: 'b2',
+      name: '종합감기약',
+      brand: '', kind: '일반의약품', cat: '상비약',
+      ing: '아세트아미노펜·항히스타민·진해성분 등',
+      purpose: '콧물·기침·발열 등 감기 증상 완화',
+      spec: '',
+      buy: false,
+      memo: '해열진통제와 성분이 겹치지 않는지 확인'
+    },
+    {
+      id: 'b3',
+      name: '소화제',
+      brand: '', kind: '일반의약품', cat: '상비약',
+      ing: '소화효소·제산성분',
+      purpose: '체함·더부룩함·속쓰림 완화',
+      spec: '',
+      buy: false,
+      memo: ''
+    },
+    {
+      id: 'b4',
+      name: '상처 연고',
+      brand: '', kind: '일반의약품', cat: '상비약',
+      ing: '항생제 연고 또는 소독 성분',
+      purpose: '가벼운 찰과상·화상 부위 보호',
+      spec: '',
+      buy: false,
+      memo: '개봉 후 사용기간 확인, 상처가 깊으면 진료'
+    },
+    {
+      id: 'b5',
+      name: '지사제',
+      brand: '', kind: '일반의약품', cat: '상비약',
+      ing: '설사 완화 성분',
+      purpose: '급성 설사·복통 완화',
+      spec: '',
+      buy: false,
+      memo: '설사가 멎으면 바로 중단, 고열·혈변이 있으면 진료'
+    },
+    {
+      id: 'b6',
+      name: '비타민D',
+      brand: '', kind: '건강기능식품', cat: '영양제',
+      ing: '비타민D (예: 1,000~2,000IU)',
+      purpose: '비타민D 보충',
+      spec: '90정 내외',
+      buy: false,
+      memo: '1일 섭취량을 라벨에 적어 두고 다른 영양제와 합산'
+    }
+  ];
+  var MUTABLE = ['name', 'buy', 'stock', 'expiry', 'taker', 'memo', 'pending', 'deleted'];
+  var CATS = ['상비약', '영양제', '아기약'];
+  var STOCKS = ['여유', '거의 다 씀', '없음'];
+
+  var items = [];
+  var editorOpen = {};
+  var confirmDel = {};
+  var filter = 'all';
+  var searchPick = null;
+  var searchOpen = false;
+
+  function bindItem(saved, base) {
+    var it = {}, k;
+    for (k in base) { if (Object.prototype.hasOwnProperty.call(base, k)) it[k] = base[k]; }
+    for (var i = 0; i < MUTABLE.length; i++) {
+      k = MUTABLE[i];
+      if (saved && saved[k] !== undefined) it[k] = saved[k];
+    }
+    if (it.buy === undefined) it.buy = true;
+    if (it.stock === undefined) it.stock = null;
+    return it;
+  }
+
+  function loadItems() {
+    items = SEED.map(function (s) {
+      return bindItem(readJSON('med_item_' + s.id, null), s);
+    });
+    var ids = readJSON('med_custom_ids', []);
+    if (!Array.isArray(ids)) ids = [];
+    ids.forEach(function (id) {
+      var d = readJSON('med_item_' + id, null);
+      if (d && d.name) {
+        d.custom = true;
+        if (d.buy === undefined) d.buy = false;
+        items.push(d);
+      }
+    });
+  }
+
+  function saveItem(it) {
+    var payload = {}, i, k;
+    if (it.custom) {
+      for (k in it) { if (Object.prototype.hasOwnProperty.call(it, k)) payload[k] = it[k]; }
+    } else {
+      for (i = 0; i < MUTABLE.length; i++) { k = MUTABLE[i]; payload[k] = it[k]; }
+    }
+    writeJSON('med_item_' + it.id, payload);
+  }
+
+  function byId(id) {
+    for (var i = 0; i < items.length; i++) { if (items[i].id === id) return items[i]; }
+    return null;
+  }
+  function live() {
+    return items.filter(function (i) { return !i.deleted; });
+  }
+
+  /* ───────────────────────── helpers ───────────────────────── */
+  var ESC_MAP = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+  function esc(v) {
+    return String(v === null || v === undefined ? '' : v).replace(/[&<>"']/g, function (c) { return ESC_MAP[c]; });
+  }
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function startOfToday() { var d = new Date(); d.setHours(0, 0, 0, 0); return d; }
+
+  function expiryInfo(value) {
+    if (!value) return { date: '', dday: '', cls: '' };
+    var p = String(value).split('-');
+    if (p.length !== 3) return { date: '', dday: '', cls: '' };
+    var d = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+    if (isNaN(d.getTime())) return { date: '', dday: '', cls: '' };
+    var days = Math.round((d.getTime() - startOfToday().getTime()) / 86400000);
+    var label = p[0] + '.' + p[1] + '.' + p[2];
+    if (days < 0) return { date: label, dday: '만료', cls: 'is-expired' };
+    if (days <= 30) return { date: label, dday: 'D-' + days, cls: 'is-soon' };
+    return { date: label, dday: 'D-' + days, cls: '' };
+  }
+
+  function catClass() { return ''; }
+
+  /* ───────────────────────── filters ───────────────────────── */
+  function chipDefs() {
+    var list = live();
+    var defs = [
+      { key: 'all', label: '전체', n: list.length },
+      { key: 'buy', label: '구매할 것', n: list.filter(function (i) { return !!i.buy; }).length },
+      { key: 'hold', label: '보유 중', n: list.filter(function (i) { return !i.buy; }).length }
+    ];
+    CATS.forEach(function (c) {
+      var n = list.filter(function (i) { return i.cat === c; }).length;
+      if (c !== '아기약' || n > 0) defs.push({ key: 'cat:' + c, label: c, n: n });
+    });
+    return defs;
+  }
+
+  function visible() {
+    var list = live();
+    if (searchPick) {
+      var hit = byId(searchPick);
+      if (hit && !hit.deleted) return [hit];
+      searchPick = null;
+    }
+    if (filter === 'buy') return list.filter(function (i) { return !!i.buy; });
+    if (filter === 'hold') return list.filter(function (i) { return !i.buy; });
+    if (filter.indexOf('cat:') === 0) {
+      var c = filter.slice(4);
+      return list.filter(function (i) { return i.cat === c; });
+    }
+    return list;
+  }
+
+  /* ───────────────────────── render ───────────────────────── */
+  var chipsEl = document.getElementById('chips');
+  var cardsEl = document.getElementById('cards');
+
+  function renderStats() {
+    var list = live();
+    var buyN = list.filter(function (i) { return !!i.buy; }).length;
+    var lowN = list.filter(function (i) { return i.stock === '거의 다 씀' || i.stock === '없음'; }).length;
+    document.getElementById('s-total').textContent = String(list.length);
+    document.getElementById('s-buy').textContent = String(buyN);
+    document.getElementById('s-low').textContent = String(lowN);
+  }
+
+  function renderChips() {
+    var defs = chipDefs();
+    var ok = defs.some(function (d) { return d.key === filter; });
+    if (!ok) filter = 'all';
+    chipsEl.innerHTML = defs.map(function (d) {
+      return '<button type="button" class="chip" role="tab" data-filter="' + d.key + '" aria-selected="' +
+        (d.key === filter ? 'true' : 'false') + '">' + esc(d.label) +
+        '<span class="n">' + d.n + '</span></button>';
+    }).join('');
+  }
+
+  function cardHTML(it, index) {
+    var exp = expiryInfo(it.expiry);
+    var buy = !!it.buy;
+    var open = !!editorOpen[it.id];
+    var facts = '';
+    if (it.ing) facts += '<div><dt>성분</dt><dd>' + esc(it.ing) + '</dd></div>';
+    if (it.purpose) facts += '<div><dt>용도</dt><dd>' + esc(it.purpose) + '</dd></div>';
+    if (it.spec) facts += '<div><dt>규격</dt><dd class="mono">' + esc(it.spec) + '</dd></div>';
+
+    var subBits = [];
+    if (it.brand) subBits.push('<span>' + esc(it.brand) + '</span>');
+    if (it.kind) subBits.push('<span>' + esc(it.kind) + '</span>');
+    subBits.push('<span class="cat-pill">' + esc(it.cat) + '</span>');
+    if (it.pending) subBits.push('<span class="pend">제품 미정</span>');
+
+    var stockBtns = STOCKS.map(function (v) {
+      return '<button type="button" class="seg" data-act="stock" data-val="' + esc(v) + '" aria-pressed="' +
+        (it.stock === v ? 'true' : 'false') + '">' + esc(v) + '</button>';
+    }).join('');
+
+    var metaQ = exp.date
+      ? '<span class="mk">유통기한</span><b>' + esc(exp.date) + ' ' + esc(exp.dday) + '</b>'
+      : '<span class="mk">유통기한</span><b>미입력</b>';
+
+    var confirmBlock = confirmDel[it.id]
+      ? '<div class="confirm"><p><b>' + esc(it.name) + '</b>을(를) 약장에서 지울까요?</p><div class="row">' +
+        '<button type="button" data-act="del-cancel">취소</button>' +
+        '<button type="button" class="danger" data-act="del-confirm">삭제</button></div></div>'
+      : '';
+
+    var editorBlock = open
+      ? '<div class="editor">' +
+          '<label class="fld wide"><span>품목명</span><input type="text" data-fld="name" autocomplete="off" value="' + esc(it.name || '') + '"></label>' +
+          '<label class="fld"><span>유통기한</span><input type="date" data-fld="expiry" value="' + esc(it.expiry || '') + '"></label>' +
+          '<label class="fld"><span>복용자</span><input type="text" data-fld="taker" list="takers" autocomplete="off" value="' + esc(it.taker || '') + '" placeholder="나 · 가족 · 아이"></label>' +
+          '<label class="fld wide"><span>메모</span><textarea data-fld="memo" rows="2" placeholder="복용법·주의사항">' + esc(it.memo || '') + '</textarea></label>' +
+          '<div class="editor-foot">' +
+            '<button type="button" class="del" data-act="del">이 품목 삭제</button>' +
+            '<span class="autosave">입력하면 바로 저장돼요</span>' +
+          '</div>' +
+          confirmBlock +
+        '</div>'
+      : '';
+
+    return '<article class="card' + (searchPick === it.id ? ' is-hit' : '') + '" data-id="' + esc(it.id) + '" data-cat="' + esc(it.cat) + '">' +
+      '<div class="card-head">' +
+        '<span class="idx">' + pad(index + 1) + '</span>' +
+        '<div class="head-text">' +
+          '<h2 class="name">' + esc(it.name) + '</h2>' +
+          '<p class="sub">' + subBits.join('') + '</p>' +
+        '</div>' +
+        '<span class="stamp ' + (buy ? 'stamp-buy">구매' : 'stamp-hold">보유') + '</span>' +
+      '</div>' +
+      (facts ? '<dl class="facts">' + facts + '</dl>' : '') +
+      '<div class="controls">' +
+        '<button type="button" class="buy-btn" data-act="buy" aria-pressed="' + (buy ? 'true' : 'false') + '">' +
+          '<span class="tick" aria-hidden="true">' +
+            '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg>' +
+          '</span>' +
+          '<span class="buy-label">이번에 살 것</span>' +
+          '<span class="buy-sub">' + (buy ? '구매 목록에 담김' : '집에 있음') + '</span>' +
+        '</button>' +
+        '<div class="stock" role="group" aria-label="집 재고 상태">' +
+          '<span class="stock-k">재고</span>' + stockBtns +
+        '</div>' +
+      '</div>' +
+      '<div class="meta">' +
+        '<button type="button" class="meta-chip ' + exp.cls + '" data-act="edit">' + metaQ + '</button>' +
+        '<button type="button" class="meta-chip" data-act="edit"><span class="mk">복용자</span><b>' + esc(it.taker || '미입력') + '</b></button>' +
+        '<button type="button" class="meta-chip edit-link" data-act="edit">' + (open ? '닫기' : '편집') + '</button>' +
+      '</div>' +
+      '<p class="memo"' + (it.memo ? '' : ' hidden') + '>' + esc(it.memo || '') + '</p>' +
+      editorBlock +
+    '</article>';
+  }
+
+  function emptyHTML() {
+    return '<div class="empty">' +
+      '<svg viewBox="0 0 48 48" width="44" height="44" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">' +
+        '<rect x="9" y="14" width="30" height="26" rx="4"/><path d="M14 14V9h20v5"/><path d="M24 21v12M18 27h12"/>' +
+      '</svg>' +
+      '이 목록에 해당하는 약이 없어요.<br>아래 <b>약 추가</b>로 넣을 수 있어요.' +
+    '</div>';
+  }
+
+  function renderReceipt() {
+    var buys = live().filter(function (i) { return !!i.buy; });
+    document.getElementById('r-count').textContent = buys.length + '종';
+    var listEl = document.getElementById('r-list');
+    var emptyEl = document.getElementById('r-empty');
+    if (buys.length) {
+      listEl.innerHTML = buys.map(function (i) { return '<li>' + esc(i.name) + '</li>'; }).join('');
+      listEl.hidden = false;
+      emptyEl.hidden = true;
+    } else {
+      listEl.innerHTML = '';
+      listEl.hidden = true;
+      emptyEl.hidden = false;
+    }
+  }
+
+  function render(popId) {
+    if (searchPick) {
+      var pickNow = byId(searchPick);
+      if (!pickNow || pickNow.deleted) {
+        searchPick = null;
+        searchOpen = false;
+        if (searchInputEl) searchInputEl.value = '';
+        renderSearch();
+      }
+    }
+    renderStats();
+    renderChips();
+    var list = visible();
+    var liveList = live();
+    if (!list.length) {
+      cardsEl.innerHTML = emptyHTML();
+    } else {
+      cardsEl.innerHTML = list.map(function (it) {
+        return cardHTML(it, liveList.indexOf(it));
+      }).join('');
+    }
+    if (popId) {
+      var stamp = cardsEl.querySelector('[data-id="' + popId + '"] .stamp');
+      if (stamp) stamp.classList.add('pop');
+    }
+    renderReceipt();
+  }
+
+  /* ───────────────────────── card actions ───────────────────────── */
+  cardsEl.addEventListener('click', function (e) {
+    var btn = e.target.closest ? e.target.closest('[data-act]') : null;
+    if (!btn || !cardsEl.contains(btn)) return;
+    var card = btn.closest('[data-id]');
+    if (!card) return;
+    var it = byId(card.getAttribute('data-id'));
+    if (!it) return;
+    var act = btn.getAttribute('data-act');
+
+    if (act === 'buy') {
+      it.buy = !it.buy;
+      saveItem(it);
+      render(it.id);
+    } else if (act === 'stock') {
+      var v = btn.getAttribute('data-val');
+      it.stock = (it.stock === v) ? null : v;
+      saveItem(it);
+      render(it.id);
+    } else if (act === 'edit') {
+      if (editorOpen[it.id]) { delete editorOpen[it.id]; delete confirmDel[it.id]; }
+      else { editorOpen[it.id] = true; }
+      render();
+    } else if (act === 'del') {
+      confirmDel[it.id] = true;
+      render();
+    } else if (act === 'del-cancel') {
+      delete confirmDel[it.id];
+      render();
+    } else if (act === 'del-confirm') {
+      it.deleted = true;
+      saveItem(it);
+      delete confirmDel[it.id];
+      delete editorOpen[it.id];
+      render();
+      showToast('"' + it.name + '" 삭제했어요.', '되돌리기', function () {
+        it.deleted = false;
+        saveItem(it);
+        render();
+      });
+    }
+  });
+
+  function updateMemoLine(card, it) {
+    var p = card.querySelector('.memo');
+    if (!p) return;
+    p.textContent = it.memo || '';
+    if (it.memo) p.removeAttribute('hidden');
+    else p.setAttribute('hidden', '');
+  }
+
+  cardsEl.addEventListener('input', function (e) {
+    var t = e.target;
+    var fld = t && t.getAttribute ? t.getAttribute('data-fld') : null;
+    if (!fld) return;
+    var card = t.closest('[data-id]');
+    if (!card) return;
+    var it = byId(card.getAttribute('data-id'));
+    if (!it) return;
+    it[fld] = t.value;
+    if (fld === 'name' && String(t.value).trim()) it.pending = false;
+    saveItem(it);
+    if (fld === 'memo') updateMemoLine(card, it);
+  });
+
+  cardsEl.addEventListener('change', function (e) {
+    var t = e.target;
+    var fld = t && t.getAttribute ? t.getAttribute('data-fld') : null;
+    if (!fld) return;
+    var card = t.closest('[data-id]');
+    if (!card) return;
+    var it = byId(card.getAttribute('data-id'));
+    if (!it) return;
+    it[fld] = t.value;
+    saveItem(it);
+    render();
+  });
+
+  chipsEl.addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('[data-filter]') : null;
+    if (!b || !chipsEl.contains(b)) return;
+    filter = b.getAttribute('data-filter');
+    if (searchPick || searchInputEl.value) {
+      searchInputEl.value = '';
+      searchPick = null;
+      searchOpen = false;
+      renderSearch();
+    }
+    render();
+  });
+
+  /* ───────────────────────── search ───────────────────────── */
+  var searchInputEl = document.getElementById('searchInput');
+  var searchClearEl = document.getElementById('searchClear');
+  var searchListEl = document.getElementById('searchList');
+  var searchHitEl = document.getElementById('searchHit');
+
+  function normText(s) {
+    return String(s === null || s === undefined ? '' : s).toLowerCase().replace(/\s+/g, '');
+  }
+
+  function markName(name, q) {
+    var lower = String(name).toLowerCase();
+    var ql = String(q).toLowerCase().replace(/\s+/g, ' ').trim();
+    var i = ql ? lower.indexOf(ql) : -1;
+    if (i < 0) return esc(name);
+    return esc(name.slice(0, i)) + '<mark>' + esc(name.slice(i, i + ql.length)) + '</mark>' +
+           esc(name.slice(i + ql.length));
+  }
+
+  function matchList(q) {
+    var nq = normText(q);
+    if (!nq) return [];
+    var out = [];
+    live().forEach(function (it) {
+      var rank = -1, why = '', whyLabel = '';
+      var name = normText(it.name);
+      if (name.indexOf(nq) === 0) rank = 0;
+      else if (name.indexOf(nq) > -1) rank = 1;
+      else if (normText(it.ing).indexOf(nq) > -1) { rank = 2; why = it.ing; whyLabel = '성분'; }
+      else if (normText(it.purpose).indexOf(nq) > -1) { rank = 3; why = it.purpose; whyLabel = '용도'; }
+      else if (normText(it.brand).indexOf(nq) > -1) { rank = 4; why = it.brand; whyLabel = '제조사'; }
+      if (rank > -1) out.push({ it: it, rank: rank, why: why, whyLabel: whyLabel });
+    });
+    out.sort(function (a, b) {
+      return a.rank - b.rank || String(a.it.name).localeCompare(String(b.it.name), 'ko');
+    });
+    return out;
+  }
+
+  function renderSearch() {
+    var q = (searchInputEl.value || '').trim();
+    searchClearEl.hidden = q.length === 0;
+
+    if (!searchOpen || !q) {
+      searchListEl.hidden = true;
+      searchListEl.innerHTML = '';
+      searchInputEl.setAttribute('aria-expanded', 'false');
+    } else {
+      var res = matchList(q);
+      searchInputEl.setAttribute('aria-expanded', 'true');
+      searchListEl.hidden = false;
+      if (!res.length) {
+        searchListEl.innerHTML = '<div class="s-empty">‘' + esc(q) +
+          '’와 맞는 약이 없어요. <b>약 추가</b> 버튼으로 새 약을 넣을 수 있어요.</div>';
+      } else {
+        var CAP = 8;
+        var html = res.slice(0, CAP).map(function (r) {
+          var it = r.it;
+          var why = r.why
+            ? '<span class="swhy">' + esc(r.whyLabel) + ' · ' + esc(r.why) + '</span>' : '';
+          return '<button type="button" class="s-item" role="option" data-pick="' + esc(it.id) +
+              '" data-cat="' + esc(it.cat) + '" aria-selected="' + (searchPick === it.id ? 'true' : 'false') + '">' +
+              '<span class="s-main"><span class="sn">' + markName(it.name, q) + '</span>' + why + '</span>' +
+              '<span class="s-cat">' + esc(it.cat) + '</span>' +
+              '<span class="sst ' + (it.buy ? 'buy' : 'hold') + '">' + (it.buy ? '구매' : '보유') + '</span>' +
+            '</button>';
+        }).join('');
+        if (res.length > CAP) {
+          html += '<div class="s-foot">외 ' + (res.length - CAP) + '건 더 있어요 — 글자를 더 입력해 보세요</div>';
+        }
+        searchListEl.innerHTML = html;
+      }
+    }
+
+    if (searchPick) {
+      var p = byId(searchPick);
+      searchHitEl.hidden = false;
+      searchHitEl.innerHTML = '‘' + esc(p ? p.name : '') +
+        '’ 카드만 보고 있어요 <button type="button" data-act="clear">전체 보기</button>';
+    } else {
+      searchHitEl.hidden = true;
+      searchHitEl.innerHTML = '';
+    }
+  }
+
+  function highlightCard(id) {
+    var el = null;
+    try { el = cardsEl.querySelector('[data-id="' + id + '"]'); } catch (e) { el = null; }
+    if (!el || !el.scrollIntoView) return;
+    try { el.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+    catch (e) { try { el.scrollIntoView(); } catch (e2) {} }
+  }
+
+  function pickItem(it) {
+    if (!it) return;
+    searchInputEl.value = it.name;
+    searchPick = it.id;
+    searchOpen = false;
+    filter = 'all';
+    render();
+    renderSearch();
+    highlightCard(it.id);
+    try { searchInputEl.blur(); } catch (e) {}
+  }
+
+  function clearSearch() {
+    searchInputEl.value = '';
+    searchPick = null;
+    searchOpen = false;
+    filter = 'all';
+    render();
+    renderSearch();
+    try { searchInputEl.focus(); } catch (e) {}
+  }
+
+  searchInputEl.addEventListener('input', function () {
+    var q = (searchInputEl.value || '').trim();
+    if (searchPick) {
+      var p = byId(searchPick);
+      if (!p || p.name !== searchInputEl.value) {
+        searchPick = null;
+        render();
+      }
+    }
+    searchOpen = q.length > 0;
+    renderSearch();
+  });
+
+  searchInputEl.addEventListener('focus', function () {
+    if ((searchInputEl.value || '').trim()) {
+      searchOpen = true;
+      renderSearch();
+    }
+  });
+
+  searchInputEl.addEventListener('keydown', function (e) {
+    var key = e.key || '';
+    if (key === 'Escape') {
+      searchOpen = false;
+      renderSearch();
+      return;
+    }
+    if (key === 'Enter') {
+      e.preventDefault();
+      var res = matchList(searchInputEl.value);
+      if (res.length) pickItem(res[0].it);
+    }
+  });
+
+  searchClearEl.addEventListener('click', clearSearch);
+
+  searchListEl.addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('[data-pick]') : null;
+    if (!b) return;
+    var it = byId(b.getAttribute('data-pick'));
+    if (it) pickItem(it);
+  });
+
+  searchHitEl.addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('[data-act="clear"]') : null;
+    if (b) clearSearch();
+  });
+
+  if (document.addEventListener) {
+    document.addEventListener('pointerdown', function (e) {
+      if (!searchOpen) return;
+      var root = document.getElementById('search');
+      var t = e.target;
+      if (root && root.contains && t && root.contains(t)) return;
+      searchOpen = false;
+      renderSearch();
+    });
+  }
+
+  renderSearch();
+
+  /* ───────────────────────── toast ───────────────────────── */
+  var toastEl = document.getElementById('toast');
+  var toastMsgEl = document.getElementById('toast-msg');
+  var toastActEl = document.getElementById('toast-act');
+  var toastTimer = null;
+  var toastCb = null;
+
+  function hideToast() {
+    toastEl.hidden = true;
+    toastCb = null;
+  }
+  function showToast(msg, actLabel, cb) {
+    toastMsgEl.textContent = msg;
+    toastCb = cb || null;
+    if (actLabel) { toastActEl.textContent = actLabel; toastActEl.hidden = false; }
+    else { toastActEl.hidden = true; }
+    toastEl.hidden = false;
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(hideToast, 6000);
+  }
+  toastActEl.addEventListener('click', function () {
+    var cb = toastCb;
+    hideToast();
+    if (cb) cb();
+  });
+
+  /* ───────────────────────── add sheet ───────────────────────── */
+  var sheet = document.getElementById('sheet');
+  var form = document.getElementById('addForm');
+  var errEl = document.getElementById('f-err');
+  var nameEl = document.getElementById('f-name');
+  var addCat = '상비약';
+  var addStock = null;
+  var addBuy = true;
+
+  function setPressed(group, target) {
+    var btns = group.querySelectorAll('button');
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].setAttribute('aria-pressed', btns[i] === target ? 'true' : 'false');
+    }
+  }
+
+  document.getElementById('f-cat').addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-cat]');
+    if (!b) return;
+    addCat = b.getAttribute('data-cat');
+    setPressed(this, b);
+  });
+  document.getElementById('f-stock').addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-stock]');
+    if (!b) return;
+    addStock = b.getAttribute('data-stock') || null;
+    setPressed(this, b);
+  });
+  document.getElementById('f-buy').addEventListener('click', function () {
+    addBuy = !addBuy;
+    this.setAttribute('aria-pressed', addBuy ? 'true' : 'false');
+  });
+
+  function openSheet() {
+    form.reset();
+    addCat = '상비약';
+    addStock = null;
+    addBuy = true;
+    errEl.hidden = true;
+    setPressed(document.getElementById('f-cat'), document.querySelector('#f-cat [data-cat="상비약"]'));
+    setPressed(document.getElementById('f-stock'), document.querySelector('#f-stock [data-stock=""]'));
+    document.getElementById('f-buy').setAttribute('aria-pressed', 'true');
+    sheet.hidden = false;
+    document.body.style.overflow = 'hidden';
+    setTimeout(function () { try { nameEl.focus(); } catch (e) {} }, 60);
+  }
+  function closeSheet() {
+    sheet.hidden = true;
+    document.body.style.overflow = '';
+  }
+
+  document.getElementById('addBtn').addEventListener('click', openSheet);
+  document.getElementById('f-cancel').addEventListener('click', closeSheet);
+  document.getElementById('sheetBg').addEventListener('click', closeSheet);
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var name = (nameEl.value || '').trim();
+    if (!name) {
+      errEl.hidden = false;
+      try { nameEl.focus(); } catch (er) {}
+      return;
+    }
+    errEl.hidden = true;
+
+    var id = 'c' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
+    var it = {
+      id: id,
+      name: name,
+      brand: '',
+      kind: '',
+      cat: addCat,
+      ing: (document.getElementById('f-ing').value || '').trim(),
+      purpose: '',
+      spec: (document.getElementById('f-spec').value || '').trim(),
+      buy: addBuy,
+      stock: addStock,
+      expiry: document.getElementById('f-expiry').value || '',
+      taker: '',
+      memo: (document.getElementById('f-memo').value || '').trim(),
+      custom: true
+    };
+    writeJSON('med_item_' + id, it);
+    var ids = readJSON('med_custom_ids', []);
+    if (!Array.isArray(ids)) ids = [];
+    ids.push(id);
+    writeJSON('med_custom_ids', ids);
+
+    items.push(it);
+    filter = 'all';
+    closeSheet();
+    render(it.id);
+    showToast('"' + it.name + '"을(를) 약장에 넣었어요.', null, null);
+  });
+
+  /* ───────────────────────── boot ───────────────────────── */
+  var WD = ['일', '월', '화', '수', '목', '금', '토'];
+  var now = new Date();
+  document.getElementById('today').textContent =
+    now.getFullYear() + '.' + pad(now.getMonth() + 1) + '.' + pad(now.getDate()) + ' (' + WD[now.getDay()] + ')';
+
+  loadItems();
+  render();
+
+  /* ── 구매 목록 복사 ───────────────────────── */
+  var copyBtn = document.getElementById('copyList');
+  if (copyBtn) copyBtn.addEventListener('click', function () {
+    var list = live().filter(function (i) { return !!i.buy; });
+    var text = list.length
+      ? list.map(function (i) { return '- ' + i.name + (i.purpose ? ' (' + i.purpose + ')' : ''); }).join('\n')
+      : '구매할 약이 없습니다.';
+    function toast(msg) {
+      var t = document.getElementById('toast'), m = document.getElementById('toast-msg');
+      if (t && m) { m.textContent = msg; t.hidden = false; clearTimeout(t._h); t._h = setTimeout(function(){ t.hidden = true; }, 2200); }
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function(){ toast('구매 목록을 복사했어요'); }, function(){ window.prompt('구매 목록', text); });
+    } else {
+      window.prompt('구매 목록', text);
+    }
+  });
+
+})();
+</script>
+</body>
+</html>
