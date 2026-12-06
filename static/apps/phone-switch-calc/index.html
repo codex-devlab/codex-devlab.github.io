@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>폰 교체 손익계산기 — 24개월 총액 비교</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{
+  --bg:#f4f6f9;--card:#fff;--ink:#10151c;--ink2:#4a5462;--ink3:#78848f;
+  --line:#e3e8ef;--line2:#cdd6e0;--accent:#2563eb;--accent-soft:#e8effd;
+  --good:#0b8f63;--good-soft:#e6f6ef;--bad:#d93a2b;--bad-soft:#fdecea;
+  --warn:#a86400;--warn-soft:#fff5e3;
+  --c-cur:#8b95a3;--c-skt:#e2843a;--c-lg:#3b82f6;--c-kt:#8b5cf6;--c-jaje:#0f9d78;--c-keep:#d84f9a;
+  --shadow:0 1px 2px rgba(16,21,28,.05),0 8px 24px rgba(16,21,28,.05);
+  --r:16px;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#0b0e13;--card:#141a22;--ink:#e9eef5;--ink2:#a9b4c2;--ink3:#7d8896;
+    --line:#222b37;--line2:#303b4a;--accent:#6ea0ff;--accent-soft:#17253d;
+    --good:#43d39e;--good-soft:#11291f;--bad:#ff7a6b;--bad-soft:#2a1512;
+    --warn:#f0b452;--warn-soft:#2a2010;
+    --c-cur:#98a2b0;--c-skt:#f0975a;--c-lg:#6aa2ff;--c-kt:#a78bfa;--c-jaje:#2fbf9b;--c-keep:#ef7ab8;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 30px rgba(0,0,0,.35);
+  }
+}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  font-size:15px;line-height:1.5;letter-spacing:-.01em;
+  padding-bottom:calc(28px + env(safe-area-inset-bottom));
+  -webkit-text-size-adjust:100%;
+}
+.mono{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;font-variant-numeric:tabular-nums}
+.wrap{max-width:1180px;margin:0 auto;padding:0 14px}
+header.top{padding:20px 0 12px}
+header.top h1{margin:0;font-size:21px;letter-spacing:-.03em;font-weight:800}
+header.top p{margin:6px 0 0;font-size:12.5px;color:var(--ink3)}
+nav.tabs{
+  position:sticky;top:0;z-index:20;
+  background:var(--bg);
+  background:color-mix(in srgb,var(--bg) 88%,transparent);
+  -webkit-backdrop-filter:saturate(180%) blur(12px);backdrop-filter:saturate(180%) blur(12px);
+  border-bottom:1px solid var(--line);padding:8px 0;
+}
+nav.tabs .wrap{display:flex;gap:6px}
+.tab{
+  flex:1;appearance:none;border:1px solid transparent;background:transparent;color:var(--ink2);
+  font:inherit;font-size:13.5px;font-weight:600;padding:9px 6px;border-radius:11px;cursor:pointer;
+  white-space:nowrap;transition:.15s;
+}
+.tab.on{background:var(--card);color:var(--ink);border-color:var(--line);box-shadow:var(--shadow)}
+.panel{padding-top:14px}
+.hide{display:none!important}
+
+/* ---------- cards ---------- */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;box-shadow:var(--shadow);margin-bottom:12px}
+.card-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.card-h h2{margin:0;font-size:15px;font-weight:800;letter-spacing:-.02em}
+.card-h .muted{font-size:11.5px;color:var(--ink3);font-weight:500}
+.muted{color:var(--ink3)}
+.hint{margin:10px 0 0;font-size:12px;color:var(--ink3);line-height:1.45}
+.sub-h{font-size:12px;font-weight:700;color:var(--ink2);margin:16px 0 8px}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:1px}
+
+/* ---------- fields ---------- */
+.fld{display:flex;align-items:center;gap:6px;background:var(--bg);border:1px solid var(--line);border-radius:11px;padding:8px 10px;min-width:0}
+.fld span{font-size:11.5px;color:var(--ink3);white-space:nowrap}
+.fld input{
+  flex:1;min-width:0;width:100%;border:0;background:transparent;color:var(--ink);
+  font-family:"JetBrains Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums;
+  font-size:15px;font-weight:600;text-align:right;padding:0;outline:none;
+}
+.fld b{font-size:11px;color:var(--ink3);font-weight:500;white-space:nowrap}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media(max-width:420px){.two{grid-template-columns:1fr}}
+
+/* ---------- chips / seg / switch ---------- */
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{
+  appearance:none;font:inherit;cursor:pointer;text-align:left;
+  background:var(--bg);border:1px solid var(--line);border-radius:11px;padding:8px 11px;
+  color:var(--ink2);display:flex;flex-direction:column;gap:1px;line-height:1.25;
+}
+.chip b{font-size:12.5px;font-weight:700;color:var(--ink)}
+.chip span{font-size:10.5px;color:var(--ink3)}
+.chip.on{border-color:var(--accent);background:var(--accent-soft);box-shadow:0 0 0 1px var(--accent) inset}
+.chip.sm{padding:6px 10px;border-radius:9px}
+.chip.sm b{font-size:12px}
+.chip.sm span{font-size:10px}
+.seg{display:flex;gap:4px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:4px}
+.seg button{
+  flex:1;appearance:none;font:inherit;font-size:12px;font-weight:700;cursor:pointer;
+  border:0;background:transparent;color:var(--ink2);padding:8px 4px;border-radius:9px;line-height:1.25;
+}
+.seg button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.toggles{margin-top:6px;display:flex;flex-direction:column;gap:2px}
+.sw{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--ink2);padding:9px 0;cursor:pointer}
+.sw input{position:absolute;opacity:0;width:0;height:0}
+.sw span{width:40px;height:24px;border-radius:99px;background:var(--line2);position:relative;flex:none;transition:.18s}
+.sw span::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:.18s;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.sw input:checked+span{background:var(--accent)}
+.sw input:checked+span::after{transform:translateX(16px)}
+
+/* ---------- route boxes ---------- */
+.route-box{border:1px solid var(--line);border-radius:13px;padding:12px;margin-top:10px;background:var(--bg)}
+.rb-h{display:flex;align-items:center;gap:2px;font-size:13px;font-weight:800;margin-bottom:2px}
+.rb-h .muted{font-weight:500;font-size:11px;margin-left:8px}
+.fields{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:7px;margin-top:9px}
+.ghost{
+  appearance:none;font:inherit;font-size:12px;font-weight:700;cursor:pointer;
+  background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:6px 10px;color:var(--ink2);
+}
+
+/* ---------- mvno ---------- */
+.mvno-big{display:flex;align-items:baseline;gap:4px;margin-bottom:8px}
+.mvno-big b{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:30px;font-weight:700;letter-spacing:-.03em}
+.mvno-big s{text-decoration:none;font-size:13px;color:var(--ink3)}
+input[type=range]{width:100%;accent-color:var(--accent);height:30px;margin:0}
+
+/* ---------- summary ---------- */
+.summary-out{margin-bottom:12px}
+.pill{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.02em;color:var(--accent);background:var(--accent-soft);border-radius:99px;padding:4px 10px}
+.sum-name{font-size:16px;font-weight:800;margin:10px 0 2px;letter-spacing:-.02em}
+.sum-num{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:36px;font-weight:700;letter-spacing:-.04em;line-height:1.1}
+.sum-num small{font-size:16px;font-weight:600;margin-left:2px;color:var(--ink3)}
+.sum-sub{font-size:13px;color:var(--ink2);margin-top:4px}
+.sum-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px;padding-top:13px;border-top:1px dashed var(--line2)}
+.sum-grid div{display:flex;flex-direction:column;gap:2px;min-width:0}
+.sum-grid span{font-size:10.5px;color:var(--ink3)}
+.sum-grid b{font-size:13.5px;font-weight:700;letter-spacing:-.02em}
+.sum-note{margin:12px 0 0;font-size:11.5px;color:var(--ink3);line-height:1.5}
+.good{color:var(--good)}
+.bad{color:var(--bad)}
+
+/* ---------- charts ---------- */
+.chart-wrap{overflow:hidden}
+svg.chart{display:block;width:100%;height:auto;overflow:visible}
+svg.chart text{font-family:inherit}
+svg.chart .bn{font-size:13px;font-weight:700;fill:var(--ink2)}
+svg.chart .bv{font-size:12.5px;font-weight:700;fill:var(--ink);font-family:"JetBrains Mono",ui-monospace,monospace}
+svg.chart .track{fill:var(--bg)}
+svg.chart .grid{stroke:var(--line);stroke-width:1;stroke-dasharray:3 4}
+svg.chart .ax{font-size:10px;fill:var(--ink3);font-family:"JetBrains Mono",ui-monospace,monospace}
+.legend{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:10px}
+.legend i{display:inline-flex;align-items:center;gap:5px;font-size:11px;color:var(--ink3);font-style:normal}
+.legend i em{width:9px;height:9px;border-radius:3px;display:inline-block}
+
+/* ---------- tables ---------- */
+.tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 -4px;padding:0 4px}
+table.tbl{width:100%;border-collapse:collapse;font-size:12.5px;white-space:nowrap}
+table.tbl th,table.tbl td{padding:8px 8px;border-bottom:1px solid var(--line);text-align:right}
+table.tbl thead th{font-size:11px;font-weight:700;color:var(--ink3);border-bottom:1px solid var(--line2);text-align:right;vertical-align:bottom}
+table.tbl tbody th{text-align:left;font-weight:700;color:var(--ink2)}
+table.tbl td{font-family:"JetBrains Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums;color:var(--ink2)}
+@media(max-width:430px){
+  table.tbl{font-size:11px}
+  table.tbl th,table.tbl td{padding:7px 5px}
+}
+table.tbl td.min{color:var(--good);font-weight:700}
+table.tbl th.sticky,table.tbl td.sticky{position:sticky;left:0;background:var(--card);z-index:1}
+table.tbl th.sticky{box-shadow:1px 0 0 var(--line)}
+table.sise th,table.sise td{text-align:right}
+table.sise thead th:first-child,table.sise tbody th{text-align:left}
+table.sise td b.min{color:var(--good)}
+table.sise td small{display:block;font-size:10px;color:var(--ink3);font-weight:500}
+.tbl tbody tr:last-child th,.tbl tbody tr:last-child td{border-bottom:0}
+
+/* ---------- misc ---------- */
+.callout{border-radius:12px;padding:12px 13px;font-size:12.5px;line-height:1.55;margin-top:12px}
+.callout.warn{background:var(--warn-soft);color:var(--warn)}
+.callout.good{background:var(--good-soft);color:var(--good)}
+.callout.info{background:var(--accent-soft);color:var(--accent)}
+.callout b{font-weight:800}
+ul.tight{margin:8px 0 0;padding-left:18px;font-size:12.5px;color:var(--ink2);line-height:1.6}
+ul.tight li{margin:3px 0}
+.kv-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media(max-width:560px){.kv-grid{grid-template-columns:1fr}}
+.kv{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:11px 12px}
+.kv span{display:block;font-size:11px;color:var(--ink3);margin-bottom:3px}
+.kv b{font-size:14px;letter-spacing:-.02em}
+.kv i{display:block;font-style:normal;font-size:11px;color:var(--ink3);margin-top:3px}
+.lineitem{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px dashed var(--line);font-size:12.5px}
+.lineitem:last-child{border-bottom:0}
+.lineitem b{font-family:"JetBrains Mono",ui-monospace,monospace;font-weight:700}
+a.btn{
+  display:block;text-align:center;text-decoration:none;font-weight:800;font-size:14px;
+  background:var(--accent);color:#fff;border-radius:13px;padding:14px;margin-top:12px;
+}
+.prompt-note{font-size:11.5px;color:var(--ink3);margin:8px 0 0;text-align:center}
+
+/* ---------- layout ---------- */
+.calc-layout{display:flex;flex-direction:column}
+.summary-out{order:-3}
+.inputs{order:1}
+.outputs{order:2}
+.sise-grid{display:flex;flex-direction:column;gap:0}
+@media(min-width:980px){
+  .calc-layout{
+    display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);
+    grid-template-areas:"inputs summary" "inputs charts";
+    gap:12px;align-items:start;
+  }
+  .calc-layout>*{margin-bottom:0}
+  .summary-out{grid-area:summary}
+  .inputs{grid-area:inputs;display:flex;flex-direction:column;gap:12px}
+  .inputs .card{margin-bottom:0}
+  .outputs{grid-area:charts;display:flex;flex-direction:column;gap:12px}
+  .outputs .card{margin-bottom:0}
+  .sise-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
+  .sise-grid .card{margin-bottom:0}
+  .sum-num{font-size:42px}
+}
+
+/* ---------- details(이전 표본) ---------- */
+.prev-block{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;box-shadow:var(--shadow);margin-bottom:12px}
+.prev-block>summary{cursor:pointer;font-weight:800;font-size:15px;letter-spacing:-.02em;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.prev-block>summary::-webkit-details-marker{display:none}
+.prev-block>summary::after{content:"＋";font-weight:700;color:var(--ink3)}
+.prev-block[open]>summary::after{content:"－"}
+.prev-block[open]>summary{margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.prev-block>summary .muted{font-size:11.5px;font-weight:500}
+.prev-block .card{border:0;box-shadow:none;padding:0;background:transparent;margin-bottom:16px}
+.prev-block .sise-grid .card{margin-bottom:16px}
+table.sise tr.grp th{background:var(--bg);color:var(--ink3);font-size:11px;letter-spacing:.04em;text-align:left;padding-top:10px}
+table.sise td b.med{color:var(--ink)}
+table.sise td small.wrap{white-space:normal}
+</style>
+</head>
+<body>
+
+<header class="top"><div class="wrap">
+  <h1>폰 교체 손익계산기</h1>
+  <p>현재 요금·위약금·기기값·알뜰폰 요금을 넣고 24개월 총액으로 비교합니다 · 기본값은 예시이니 내 조건으로 바꿔 쓰세요</p>
+</div></header>
+
+<nav class="tabs"><div class="wrap" role="tablist">
+  <button class="tab on" data-tab="calc" role="tab" aria-selected="true">손익계산기</button>
+  <button class="tab" data-tab="guide" role="tab" aria-selected="false">비교 가이드</button>
+</div></nav>
+
+<main class="wrap">
+
+<!-- ================= TAB 1 : 계산기 ================= -->
+<section class="panel" id="tab-calc">
+<div class="calc-layout">
+
+  <div class="summary-out card" id="summary"></div>
+
+  <div class="inputs">
+
+    <div class="card">
+      <div class="card-h"><h2>기기 선택</h2><span class="muted" id="retail-out">—</span></div>
+      <div class="chips" id="model-chips"></div>
+      <p class="hint" id="model-note"></p>
+      <div class="two" style="margin-top:10px;grid-template-columns:1fr">
+        <label class="fld"><span>자급제 구매가</span><input type="text" inputmode="numeric" data-r="jaje" data-f="device" id="device-jaje" aria-label="자급제 구매가"><b>원</b></label>
+      </div>
+      <p class="hint">자급제 구매가는 알뜰폰·기존폰 유지 경로에만 쓰입니다. 통신사 경로의 기기값은 아래 ‘경로별 조건’에서 따로 넣으세요(현금완납가, 페이백은 음수).</p>
+    </div>
+
+    <div class="card">
+      <div class="card-h"><h2>알뜰폰 월 요금</h2><span class="muted">자급제·기존폰 경로에 적용</span></div>
+      <div class="mvno-big"><b id="mvno-out" class="mono">22,900</b><s>원/월</s><span class="muted" style="font-size:12px;margin-left:auto" id="mvno-24"></span></div>
+      <input type="range" id="mvno-range" min="3000" max="60000" step="100" aria-label="알뜰폰 월 요금">
+      <div class="chips" id="mvno-chips" style="margin-top:6px"></div>
+      <p class="hint">영상·스트리밍을 많이 보면 <b>3Mbps 이상(11GB+ 일 2GB)</b> 구간을 권장합니다. 요금제는 자주 바뀌니 가입 전에 실제 조건을 확인하세요.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-h"><h2>내 현재 상태</h2><span class="muted">지금 쓰는 회선 기준</span></div>
+      <div class="two">
+        <label class="fld"><span>현재 월 요금</span><input id="current-fee" type="text" inputmode="numeric" aria-label="현재 월 요금"><b>원</b></label>
+        <label class="fld"><span>해지 위약금</span><input id="penalty" type="text" inputmode="numeric" aria-label="해지 위약금"><b>원</b></label>
+      </div>
+      <p class="hint">현재 월 요금은 각종 할인이 반영된 <b>실제 청구액</b>을 넣으세요. 위약금은 통신사 앱이나 114에서 확인한 오늘 해지 기준 금액입니다.</p>
+
+      <div class="sub-h">번호이동 시 잃는 결합·구독 할인</div>
+      <label class="fld"><span>월 할인 손실</span><input id="family-loss" type="text" inputmode="numeric" aria-label="월 할인 손실"><b>원/월</b></label>
+      <p class="hint">가족결합·인터넷 결합·구독 할인이 회선을 옮기면 끊기는 경우 그 월 금액. 24개월에 걸쳐 손실로 계산합니다. 모르면 0으로 두세요.</p>
+
+      <div class="toggles">
+        <label class="sw"><input type="checkbox" id="skt-waived"><span></span>같은 통신사 기기변경 시 위약금 유예·면제</label>
+        <label class="sw"><input type="checkbox" id="show-keep"><span></span>기존폰 유지 + 알뜰폰 경로 포함</label>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-h"><h2>경로별 조건</h2><button class="ghost" id="reset-routes">예시값으로 되돌리기</button></div>
+      <div id="route-boxes"></div>
+      <p class="hint">기기값은 매장에서 받은 견적(현금완납가)을 넣으세요. 고가 요금제 유지 개월·부가서비스는 시세표 조건에 맞게 조정하면 24개월 총액이 실제와 가까워집니다.</p>
+    </div>
+
+  </div>
+
+  <div class="outputs">
+    <div class="card">
+      <div class="card-h"><h2>24개월 총액 비교</h2><span class="muted">짧을수록 유리 · 위약금·결합손실 포함</span></div>
+      <div id="bars" class="chart-wrap"></div>
+    </div>
+    <div class="card">
+      <div class="card-h"><h2>누적 지출 추이</h2><span class="muted">단위 만원</span></div>
+      <div id="lines" class="chart-wrap"></div>
+      <div class="legend" id="line-legend"></div>
+    </div>
+    <div class="card">
+      <div class="card-h"><h2>누적 지출표</h2><span class="muted">원 · 개통 시점 위약금 포함</span></div>
+      <div class="tbl-wrap" id="tbl"></div>
+      <p class="hint">현상유지 = 지금 그대로 24개월. 나머지 경로는 개통 첫 달에 위약금이 한 번에 들어가고, 결합 손실은 매달 나눠 반영됩니다. 24개월 값이 최종 비교액입니다.</p>
+    </div>
+  </div>
+
+</div>
+</section>
+
+<!-- ================= TAB 2 : 가이드 ================= -->
+<section class="panel hide" id="tab-guide">
+
+  <div class="card">
+    <div class="card-h"><h2>24개월 총액으로 비교하세요</h2><span class="muted">기기값만 보면 순위가 뒤집힙니다</span></div>
+    <ul class="tight">
+      <li><b>기기값 + 요금 + 부가서비스 + 위약금 + 결합 손실</b>을 24개월로 합쳐야 실제 순위가 나옵니다. 기기값이 싼 경로가 부가서비스·고가 요금제 때문에 총액은 더 비싼 경우가 흔합니다.</li>
+      <li><b>고가 요금제 유지 개월</b>이 총액을 크게 바꿉니다. 6개월 유지 조건이면 그 뒤 저가 요금제로 내리는 것을 전제로 계산하세요.</li>
+      <li><b>페이백은 0으로 두고</b> 계산하는 게 안전합니다. 개통 후 지급이 늦어지거나 지급되지 않는 경우가 있습니다.</li>
+      <li>자급제 + 알뜰폰은 위약금이 거의 없고 6~12개월마다 갈아탈 수 있어, 같은 기기를 오래 쓰는 사람에게 유리한 경우가 많습니다.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="card-h"><h2>시세표에서 확인할 것</h2><span class="muted">상담 전에 물어보면 좋은 항목</span></div>
+    <div class="tbl-wrap">
+      <table class="tbl">
+        <thead><tr><th>항목</th><th style="text-align:left">확인 포인트</th></tr></thead>
+        <tbody>
+          <tr><th>실구매가</th><td style="text-align:left;white-space:normal">선택약정·제휴카드·기기반납을 빼서 만든 숫자인지. 실제 기기값(할부원금)과 다릅니다.</td></tr>
+          <tr><th>부가서비스</th><td style="text-align:left;white-space:normal">가입 조건인지, 미가입 시 추가금이 얼마인지, 유지 개월은 몇 개월인지.</td></tr>
+          <tr><th>요금제 유지</th><td style="text-align:left;white-space:normal">회선 유지 기간과 요금제 유지 기간은 별개입니다. 둘 다 확인하세요.</td></tr>
+          <tr><th>결합 조건</th><td style="text-align:left;white-space:normal">인터넷·TV 동시가입 지원금이 가격에 포함돼 있으면, 미가입 시 추가금이 붙습니다.</td></tr>
+          <tr><th>지원금 종류</th><td style="text-align:left;white-space:normal">공시지원금 기준인지 선택약정 기준인지. 같은 칸이어도 조건이 다르면 비교할 수 없습니다.</td></tr>
+          <tr><th>위약금·반환금</th><td style="text-align:left;white-space:normal">기변 시 기존 위약금이 유예되는지, 실제로 면제되는지.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-h"><h2>알뜰폰 요금 구간 (참고)</h2><span class="muted">가입 전 실제 요금제 확인 필수</span></div>
+    <div class="tbl-wrap">
+      <table class="tbl">
+        <thead><tr><th>데이터 구간</th><th>속도 제한</th><th>월 요금대</th><th style="text-align:left">쓰임</th></tr></thead>
+        <tbody>
+          <tr><th>1~5GB</th><td>1Mbps</td><td class="mono">3,000~10,000</td><td style="text-align:left;white-space:normal">통화·메신저 위주, 지도·음악 가끔</td></tr>
+          <tr><th>7GB+</th><td>1Mbps</td><td class="mono">5,000~20,000</td><td style="text-align:left;white-space:normal">짧은 영상, SNS</td></tr>
+          <tr><th>11GB+ 일 2GB</th><td>3Mbps</td><td class="mono">15,000~35,000</td><td style="text-align:left;white-space:normal">영상 스트리밍 무리 없음</td></tr>
+          <tr><th>100GB+</th><td>5Mbps</td><td class="mono">20,000~45,000</td><td style="text-align:left;white-space:normal">데이터를 거의 무제한으로</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="hint">금액대는 참고용입니다. 같은 스펙도 사업자·프로모션에 따라 차이가 크고, 기간 할인 요금제는 24개월 합계로 비교해야 순위가 정확합니다.</p>
+  </div>
+
+  <div class="callout info"><b>이 계산기는 참고 도구입니다.</b> 기본값은 특정 개인·매장의 조건이 아닌 예시이며, 실제 위약금·할인·요금제 조건은 통신사 고객센터(휴대폰 114)와 판매점에서 확인한 값으로 바꿔 넣으세요.</div>
+
+</section>
+
+</main>
+
+<script>
+(function(){
+'use strict';
+
+/* ============ 데이터 ============ */
+function round10(n){ return Math.round(n/10000)*10000; }
+
+var MODEL_DEFS = [
+  {id:'ip17',   label:'아이폰 17 256',        retail:1452000},
+  {id:'ip17p',  label:'아이폰 17 Pro 256',    retail:1782000},
+  {id:'s26',    label:'갤럭시 S26 256',       retail:1254000},
+  {id:'s26u',   label:'갤럭시 S26 울트라 256', retail:1797400},
+  {id:'fold8',  label:'갤럭시 Z 폴드8 256',   retail:2278100},
+  {id:'flip8',  label:'갤럭시 Z 플립8 256',   retail:1683000},
+  {id:'custom', label:'직접 입력',            retail:1000000}
+];
+
+var MODELS = {};
+MODEL_DEFS.forEach(function(m){
+  if(m.id === 'custom'){
+    MODELS[m.id] = {label:m.label, retail:m.retail, dev:null,
+      note:'출고가와 기기값을 직접 넣으세요. 시세표나 매장 견적을 아는 대로 조정하면 됩니다.'};
+  }else{
+    MODELS[m.id] = {label:m.label, retail:m.retail,
+      dev:{lg:round10(m.retail*0.70), kt:round10(m.retail*0.72), skt:round10(m.retail*0.85), jaje:m.retail},
+      note:'출고가 ' + Math.round(m.retail/10000) + '만원 · 기기값 기본값은 출고가의 70~85% 수준인 예시입니다. 실제 견적을 넣으세요.'};
+  }
+});
+
+var RC = {
+  lg:{label:'LG 번호이동', sub:'고가 요금제 → 하향 요금제', high:115000, low:45000},
+  kt:{label:'KT 번호이동', sub:'고가 요금제 → 하향 요금제', high:110000, low:47000},
+  skt:{label:'같은 통신사 기기변경', sub:'고가 요금제 → 하향 요금제', high:109000, low:42000}
+};
+
+var COLORS = {current:'var(--c-cur)',skt:'var(--c-skt)',lg:'var(--c-lg)',kt:'var(--c-kt)',jaje:'var(--c-jaje)',keep:'var(--c-keep)'};
+var MONTHS = [1,3,6,12,18,24];
+var MVNO_PRESETS = [
+  {v:4900,  a:'1~5GB', b:'통화·메신저'},
+  {v:9900,  a:'7GB+', b:'1Mbps'},
+  {v:15900, a:'11GB+', b:'3Mbps'},
+  {v:22900, a:'11GB+일2GB', b:'3Mbps'},
+  {v:32900, a:'100GB+', b:'5Mbps'},
+  {v:44000, a:'완전 무제한', b:'5Mbps+' }
+];
+
+/* ============ 저장 / 포맷 ============ */
+function ld(k,d){ try{ var v=localStorage.getItem(k); return v===null?d:v; }catch(e){ return d; } }
+function sv(k,v){ try{ localStorage.setItem(k,String(v)); }catch(e){} }
+function nm(v,d){ var s=String(v==null?'':v).replace(/[^0-9.\-]/g,''); if(s===''||s==='-') return d; var n=Number(s); return isFinite(n)?n:d; }
+function fmt(n){
+  n = Math.round(Number(n)||0);
+  var neg = n < 0; n = Math.abs(n);
+  var s = String(n).replace(/\B(?=(\d{3})+(?!\d))/g,',');
+  return (neg?'-':'') + s;
+}
+function man(n){ return Math.round(n/10000); }
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function $(s){ return document.querySelector(s); }
+function each(nl,fn){ Array.prototype.forEach.call(nl,fn); }
+
+/* ============ 상태 ============ */
+var S = {
+  model: ld('psc_model','ip17'),
+  currentFee: nm(ld('psc_current_fee','55000'),55000),
+  penalty: nm(ld('psc_penalty','0'),0),
+  familyLoss: nm(ld('psc_family_loss','0'),0),
+  sktWaived: ld('psc_skt_waived','0')==='1',
+  mvno: nm(ld('psc_mvno','22900'),22900),
+  showKeep: ld('psc_show_keep','1')==='1'
+};
+if(!MODELS[S.model]) S.model='ip17';
+
+var P = {};
+
+function defFor(id){
+  var m = MODELS[S.model];
+  if(id==='jaje'){ return {device: m.dev ? m.dev.jaje : m.retail}; }
+  var base = {high:RC[id].high, low:RC[id].low, highMo:6, addon:0, addonMo:0, sim:0};
+  base.device = m.dev ? m.dev[id] : 0;
+  return base;
+}
+function loadP(){
+  each(['lg','kt','skt','jaje'], function(id){
+    var d = defFor(id), o = {};
+    Object.keys(d).forEach(function(f){
+      o[f] = nm(ld('psc_'+id+'_'+f, String(d[f])), d[f]);
+    });
+    P[id] = o;
+  });
+}
+loadP();
+
+/* ============ 계산 ============ */
+function cost(r,m){
+  var plan = r.highFee*Math.min(m,r.highMo) + r.lowFee*Math.max(0,m-r.highMo);
+  var addon = r.addonFee*Math.min(m,r.addonMo);
+  var fam = r.familyLoss*m;
+  return r.device + r.sim + r.penalty + plan + addon + fam;
+}
+
+function buildList(){
+  var fam = S.familyLoss;
+  var L = [];
+  L.push({id:'current', label:'현상유지', short:'현상유지', color:COLORS.current,
+    device:0, sim:0, penalty:0, highFee:S.currentFee, highMo:24, lowFee:0, addonFee:0, addonMo:0,
+    familyLoss:0, keep:true});
+
+  var s = P.skt;
+  L.push({id:'skt', label:'같은 통신사 기기변경', short:'기기변경', color:COLORS.skt,
+    device:s.device, sim:s.sim, penalty:(S.sktWaived?0:S.penalty),
+    highFee:s.high, highMo:s.highMo, lowFee:s.low, addonFee:s.addon, addonMo:s.addonMo,
+    familyLoss:0});
+
+  each(['lg','kt'], function(id){
+    var r = P[id];
+    L.push({id:id, label:RC[id].label, short:(id==='lg'?'LG':'KT')+' 번이', color:COLORS[id],
+      device:r.device, sim:r.sim, penalty:S.penalty,
+      highFee:r.high, highMo:r.highMo, lowFee:r.low, addonFee:r.addon, addonMo:r.addonMo,
+      familyLoss:fam});
+  });
+
+  var j = P.jaje;
+  L.push({id:'jaje', label:'자급제 + 알뜰폰', short:'자급제+알뜰', color:COLORS.jaje,
+    device:j.device, sim:0, penalty:S.penalty,
+    highFee:S.mvno, highMo:24, lowFee:0, addonFee:0, addonMo:0,
+    familyLoss:fam});
+
+  if(S.showKeep){
+    L.push({id:'keep', label:'기존폰 유지 + 알뜰폰', short:'기존폰+알뜰', color:COLORS.keep,
+      device:0, sim:0, penalty:S.penalty,
+      highFee:S.mvno, highMo:24, lowFee:0, addonFee:0, addonMo:0,
+      familyLoss:fam});
+  }
+  L.forEach(function(r){ r.total = cost(r,24); });
+  return L;
+}
+
+function breakeven(r,cur){
+  if(r.id==='current') return 0;
+  for(var m=1;m<=24;m++){ if(cost(r,m) <= cost(cur,m)) return m; }
+  return -1;
+}
+
+/* ============ 렌더 ============ */
+function renderSummary(L){
+  var cur = null;
+  L.forEach(function(r){ if(r.id==='current') cur = r; });
+  var sorted = L.slice().sort(function(a,b){ return a.total-b.total; });
+  var best = sorted[0];
+  var second = sorted[1];
+  var diff = cur.total - best.total;
+  var be = breakeven(best, cur);
+  var beTxt = be===0 ? '기준' : (be>0 ? be+'개월차' : '24개월 내 없음');
+
+  var delta = '';
+  if(best.id === 'current'){
+    delta = '지금 그대로 쓰는 게 가장 쌉니다. 바꾸면 오히려 손해입니다.';
+  }else if(diff > 0){
+    delta = '현상유지 ' + fmt(cur.total) + '원보다 <b class="good">' + fmt(diff) + '원</b> 적게 냅니다';
+  }else if(diff < 0){
+    delta = '현상유지보다 <b class="bad">' + fmt(-diff) + '원</b> 더 냅니다';
+  }else{
+    delta = '현상유지와 같은 금액입니다';
+  }
+
+  var h = '';
+  h += '<div class="pill">가장 저렴한 24개월</div>';
+  h += '<div class="sum-name" style="color:'+best.color+'">'+esc(best.label)+'</div>';
+  h += '<div class="sum-num">'+fmt(best.total)+'<small>원</small></div>';
+  h += '<div class="sum-sub">'+delta+'</div>';
+  h += '<div class="sum-grid">';
+  h += '<div><span>손익분기</span><b>'+beTxt+'</b></div>';
+  h += '<div><span>월 환산</span><b>'+(best.id==='current'?'—':fmt(best.total/24)+'원')+'</b></div>';
+  h += '<div><span>차선</span><b style="font-size:12px">'+(second?esc(second.short):'—')+'</b></div>';
+  h += '</div>';
+  h += '<p class="sum-note">위약금 '+fmt(S.penalty)+'원 · 결합손실 '+fmt(S.familyLoss*24)+'원을 24개월에 반영했습니다. 기본값은 예시이니 내 조건으로 바꿔 확인하세요.</p>';
+  $('#summary').innerHTML = h;
+}
+
+function chartW(host){ var w = host ? host.clientWidth : 0; return Math.max(280, Math.round(w || 340)); }
+
+function renderBars(L){
+  var host = $('#bars');
+  var W = chartW(host);
+  var rows = L.slice().sort(function(a,b){ return a.total-b.total; });
+  var max = 1;
+  rows.forEach(function(r){ if(r.total>max) max = r.total; });
+  var rh = 50, top = 2;
+  var H = top + rows.length*rh + 4;
+  var barMax = W - 2;
+  var s = '<svg class="chart" viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'" role="img" aria-label="24개월 총액 막대 비교 그래프">';
+  rows.forEach(function(r,i){
+    var y = top + i*rh;
+    var w = Math.max(6, r.total/max*barMax);
+    s += '<text x="0" y="'+(y+14)+'" class="bn">'+esc(r.short)+'</text>';
+    s += '<text x="'+W+'" y="'+(y+14)+'" class="bv" text-anchor="end">'+fmt(r.total)+'</text>';
+    s += '<rect x="0" y="'+(y+22)+'" width="'+barMax+'" height="20" rx="5" class="track"/>';
+    s += '<rect x="0" y="'+(y+22)+'" width="'+w.toFixed(1)+'" height="20" rx="5" fill="'+r.color+'"/>';
+  });
+  s += '</svg>';
+  host.innerHTML = s;
+}
+
+function renderLines(L){
+  var host = $('#lines');
+  var W = chartW(host);
+  var H = W < 420 ? 210 : 250;
+  var L0 = 46, R0 = 10, T0 = 12, B0 = 30;
+  var max = 0;
+  L.forEach(function(r){ var t = cost(r,24); if(t>max) max = t; });
+  max = Math.ceil(max/500000)*500000;
+  if(max < 500000) max = 500000;
+  function X(m){ return L0 + (m/24)*(W-L0-R0); }
+  function Y(v){ return H-B0 - (v/max)*(H-T0-B0); }
+  var s = '<svg class="chart" viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'" role="img" aria-label="24개월 누적 지출 추이 그래프">';
+  for(var i=0;i<=4;i++){
+    var v = max*i/4, yy = Y(v);
+    s += '<line x1="'+L0+'" y1="'+yy.toFixed(1)+'" x2="'+(W-R0)+'" y2="'+yy.toFixed(1)+'" class="grid"/>';
+    s += '<text x="'+(L0-6)+'" y="'+(yy+3.5).toFixed(1)+'" class="ax" text-anchor="end">'+man(v)+'만</text>';
+  }
+  var xt = (W < 420) ? [0,12,24] : [0,6,12,18,24];
+  xt.forEach(function(m){
+    s += '<text x="'+X(m).toFixed(1)+'" y="'+(H-10)+'" class="ax" text-anchor="middle">'+(m===0?'개통':m+'개월')+'</text>';
+  });
+  L.forEach(function(r){
+    var pts = [];
+    for(var mm=0;mm<=24;mm++){ pts.push(X(mm).toFixed(1)+','+Y(cost(r,mm)).toFixed(1)); }
+    s += '<polyline points="'+pts.join(' ')+'" fill="none" stroke="'+r.color+'" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>';
+  });
+  s += '</svg>';
+  host.innerHTML = s;
+
+  var lg = '';
+  L.forEach(function(r){
+    lg += '<i><em style="background:'+r.color+'"></em>'+esc(r.short)+'</i>';
+  });
+  $('#line-legend').innerHTML = lg;
+}
+
+function renderTable(L){
+  var h = '<table class="tbl calc-tbl"><thead><tr><th class="sticky">시점</th>';
+  L.forEach(function(r){
+    h += '<th><span class="dot" style="background:'+r.color+'"></span>'+esc(r.short)+'</th>';
+  });
+  h += '</tr></thead><tbody>';
+  MONTHS.forEach(function(m){
+    var vals = L.map(function(r){ return cost(r,m); });
+    var mn = Math.min.apply(null, vals);
+    h += '<tr><th class="sticky">'+m+'개월</th>';
+    vals.forEach(function(v){
+      h += '<td class="'+(v===mn?'min':'')+'">'+fmt(v)+'</td>';
+    });
+    h += '</tr>';
+  });
+  h += '</tbody></table>';
+  $('#tbl').innerHTML = h;
+}
+
+function recalc(){
+  var L = buildList();
+  renderSummary(L);
+  renderBars(L);
+  renderLines(L);
+  renderTable(L);
+}
+
+/* ============ 정적 UI ============ */
+function renderModelChips(){
+  var h = '';
+  Object.keys(MODELS).forEach(function(k){
+    var m = MODELS[k];
+    var price = (k==='custom') ? '출고가 직접' : ('출고 ' + man(m.retail) + '만');
+    h += '<button class="chip'+(S.model===k?' on':'')+'" data-model="'+k+'"><b>'+esc(m.label)+'</b><span>'+esc(price)+'</span></button>';
+  });
+  $('#model-chips').innerHTML = h;
+  $('#model-note').textContent = MODELS[S.model].note || '';
+}
+
+function renderRouteBoxes(){
+  var h = '';
+  each(['lg','kt','skt'], function(id){
+    var c = RC[id];
+    h += '<div class="route-box"><div class="rb-h"><span class="dot" style="background:'+COLORS[id]+'"></span>'+esc(c.label)+'<span class="muted">'+esc(c.sub)+'</span></div><div class="fields">';
+    each([['device','기기값','원'],['high','고가 요금제','원/월'],['highMo','고가 유지','개월'],['low','하향 요금제','원/월'],['addon','부가서비스','원/월'],['addonMo','부가 유지','개월'],['sim','유심비','원']], function(f){
+      h += '<label class="fld"><span>'+f[1]+'</span><input type="text" inputmode="numeric" data-r="'+id+'" data-f="'+f[0]+'" value="'+fmt(P[id][f[0]])+'" aria-label="'+esc(c.label+' '+f[1])+'"><b>'+f[2]+'</b></label>';
+    });
+    h += '</div></div>';
+  });
+  $('#route-boxes').innerHTML = h;
+}
+
+function renderMvnoChips(){
+  var h = '';
+  MVNO_PRESETS.forEach(function(p){
+    h += '<button class="chip sm'+(S.mvno===p.v?' on':'')+'" data-mvno="'+p.v+'"><b>'+fmt(p.v)+'원</b><span>'+esc(p.a)+' · '+esc(p.b)+'</span></button>';
+  });
+  $('#mvno-chips').innerHTML = h;
+}
+
+function syncInputs(){
+  each(document.querySelectorAll('input[data-r]'), function(el){
+    el.value = fmt(P[el.dataset.r][el.dataset.f]);
+  });
+  $('#current-fee').value = fmt(S.currentFee);
+  $('#penalty').value = fmt(S.penalty);
+  $('#family-loss').value = fmt(S.familyLoss);
+  $('#skt-waived').checked = S.sktWaived;
+  $('#show-keep').checked = S.showKeep;
+  $('#mvno-range').value = S.mvno;
+  $('#mvno-out').textContent = fmt(S.mvno);
+  $('#mvno-24').textContent = '24개월 ' + fmt(S.mvno*24) + '원';
+  each(document.querySelectorAll('#model-chips .chip'), function(b){
+    b.classList.toggle('on', b.dataset.model === S.model);
+  });
+  each(document.querySelectorAll('#mvno-chips .chip'), function(b){
+    b.classList.toggle('on', Number(b.dataset.mvno) === S.mvno);
+  });
+  $('#retail-out').textContent = '출고가 ' + fmt(MODELS[S.model].retail) + '원';
+}
+
+function setModel(k){
+  S.model = k; sv('psc_model', k);
+  var m = MODELS[k];
+  if(m && m.dev){
+    each(['lg','kt','skt'], function(id){
+      P[id].device = m.dev[id];
+      sv('psc_'+id+'_device', m.dev[id]);
+    });
+    P.jaje.device = m.dev.jaje;
+    sv('psc_jaje_device', m.jaje);
+  }
+  renderModelChips();
+  syncInputs();
+  recalc();
+}
+
+/* ============ 이벤트 ============ */
+document.addEventListener('click', function(e){
+  var t = e.target.closest ? e.target.closest('button') : null;
+  if(!t) return;
+
+  if(t.dataset && t.dataset.tab){
+    each(document.querySelectorAll('.tab'), function(b){
+      var on = b.dataset.tab === t.dataset.tab;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    each(document.querySelectorAll('.panel'), function(p){
+      p.classList.toggle('hide', p.id !== 'tab-' + t.dataset.tab);
+    });
+    window.scrollTo(0,0);
+    return;
+  }
+  if(t.dataset && t.dataset.model){ setModel(t.dataset.model); return; }
+  if(t.dataset && t.dataset.mvno){
+    S.mvno = Number(t.dataset.mvno); sv('psc_mvno', S.mvno);
+    $('#mvno-range').value = S.mvno;
+    syncInputs(); recalc(); return;
+  }
+  if(t.id === 'reset-routes'){
+    each(['lg','kt','skt'], function(id){
+      var d = defFor(id);
+      Object.keys(d).forEach(function(f){ P[id][f] = d[f]; sv('psc_'+id+'_'+f, d[f]); });
+    });
+    syncInputs(); recalc(); return;
+  }
+});
+
+document.addEventListener('input', function(e){
+  var t = e.target;
+  if(!t) return;
+
+  if(t.id === 'mvno-range'){
+    S.mvno = nm(t.value, S.mvno); sv('psc_mvno', S.mvno);
+    $('#mvno-out').textContent = fmt(S.mvno);
+    $('#mvno-24').textContent = '24개월 ' + fmt(S.mvno*24) + '원';
+    each(document.querySelectorAll('#mvno-chips .chip'), function(b){
+      b.classList.toggle('on', Number(b.dataset.mvno) === S.mvno);
+    });
+    recalc();
+    return;
+  }
+  if(t.id === 'current-fee'){
+    if(t.value.trim()==='') return;
+    S.currentFee = nm(t.value, S.currentFee); sv('psc_current_fee', S.currentFee); recalc(); return;
+  }
+  if(t.id === 'penalty'){
+    if(t.value.trim()==='') return;
+    S.penalty = nm(t.value, S.penalty); sv('psc_penalty', S.penalty); recalc(); return;
+  }
+  if(t.id === 'family-loss'){
+    if(t.value.trim()==='') return;
+    S.familyLoss = nm(t.value, S.familyLoss); sv('psc_family_loss', S.familyLoss); recalc(); return;
+  }
+  if(t.dataset && t.dataset.r){
+    if(t.value.trim()==='') return;
+    var id = t.dataset.r, f = t.dataset.f;
+    P[id][f] = nm(t.value, P[id][f]);
+    sv('psc_'+id+'_'+f, P[id][f]);
+    recalc();
+  }
+});
+
+document.addEventListener('change', function(e){
+  var t = e.target;
+  if(!t) return;
+  if(t.id === 'skt-waived'){ S.sktWaived = t.checked; sv('psc_skt_waived', t.checked?'1':'0'); recalc(); return; }
+  if(t.id === 'show-keep'){ S.showKeep = t.checked; sv('psc_show_keep', t.checked?'1':'0'); recalc(); return; }
+});
+
+document.addEventListener('blur', function(e){
+  var t = e.target;
+  if(!t || t.tagName !== 'INPUT') return;
+  if(t.dataset && t.dataset.r){
+    var id = t.dataset.r, f = t.dataset.f;
+    t.value = fmt(P[id][f]);
+  }else if(t.id === 'current-fee'){ t.value = fmt(S.currentFee); }
+  else if(t.id === 'penalty'){ t.value = fmt(S.penalty); }
+  else if(t.id === 'family-loss'){ t.value = fmt(S.familyLoss); }
+}, true);
+
+/* ============ 시작 ============ */
+renderModelChips();
+renderRouteBoxes();
+renderMvnoChips();
+syncInputs();
+recalc();
+
+var rzT;
+window.addEventListener('resize', function(){
+  clearTimeout(rzT);
+  rzT = setTimeout(recalc, 180);
+});
+
+})();
+</script>
+</body>
+</html>
