@@ -27,7 +27,19 @@ completed failure Merge pull request #1 ... Deploy to Github Pages main push 202
 &lt;p>이 사이트는 회원가입·로그인·댓글·문의 양식이 없으며, 방문자의 이름·연락처 같은 개인정보를 직접 수집하거나 저장하지 않습니다.&lt;/p>
 &lt;p>이 사이트의 하위 경로에서 제공하는 웹 도구(예: 계산기, 기록 도구)에 입력한 값은 방문자의 브라우저 저장소(localStorage)에만 저장되며, 이 사이트의 서버로 전송되지 않습니다.&lt;/p>
 &lt;h2 id="2-쿠키와-제3자-서비스">2. 쿠키와 제3자 서비스&lt;/h2>
-&lt;p>이 사이트는 아래 제3자 서비스를 사용하며, 이 서비스들은 쿠키 또는 유사 기술로 정보를 수집할 수 있습니다.&lt;/p></description></item><item><title>[Windows] 기가비트 랜인데 100Mbps로 잡히는 문제 - 드라이버부터 공유기까지 추적기</title><link>https://codex-devlab.github.io/posts/os/sub-window/windows-gigabit-ethernet-100mbps-troubleshooting/</link><pubDate>Mon, 28 Sep 2026 21:50:00 +0900</pubDate><guid>https://codex-devlab.github.io/posts/os/sub-window/windows-gigabit-ethernet-100mbps-troubleshooting/</guid><description>&lt;blockquote>
+&lt;p>이 사이트는 아래 제3자 서비스를 사용하며, 이 서비스들은 쿠키 또는 유사 기술로 정보를 수집할 수 있습니다.&lt;/p></description></item><item><title>블로그 소개</title><link>https://codex-devlab.github.io/about/</link><pubDate>Sun, 06 Dec 2026 00:00:00 +0000</pubDate><guid>https://codex-devlab.github.io/about/</guid><description>&lt;h2 id="codexlog">CodeXlog&lt;/h2>
+&lt;p>&lt;strong>CodeXlog&lt;/strong>는 개발과 인프라, DevOps 실무에서 직접 겪은 문제와 해결 과정을 기록하는 개인 기술 블로그입니다. 2018년부터 글을 써 왔고, 지금은 50편이 넘는 글이 있습니다.&lt;/p>
+&lt;p>검색으로 찾아온 사람이 같은 문제를 빨리 풀 수 있도록, 증상 → 원인 추적 → 해결 → 정리 순서로 씁니다. 처음 결론이 틀렸던 경우에는 글을 지우지 않고 정정 내용을 덧붙입니다.&lt;/p>
+&lt;h2 id="다루는-주제">다루는 주제&lt;/h2>
+&lt;ul>
+&lt;li>&lt;strong>Dev / DevOps&lt;/strong>: CI/CD, GitHub Actions, Terraform·Ansible, Git, 개발 팁&lt;/li>
+&lt;li>&lt;strong>OS / 네트워크&lt;/strong>: Linux, macOS, Windows, BSD 계열 환경 설정과 문제 해결&lt;/li>
+&lt;li>&lt;strong>Study&lt;/strong>: C·Python 등 프로그래밍 언어, 자료구조·알고리즘, 시스템 프로그래밍&lt;/li>
+&lt;li>&lt;strong>Tools&lt;/strong>: GitLab 운영과 업그레이드&lt;/li>
+&lt;li>&lt;strong>Blog Migration&lt;/strong>: Jekyll에서 Hugo로 옮긴 과정과 블로그 운영 기록&lt;/li>
+&lt;/ul>
+&lt;h2 id="무료-웹-도구">무료 웹 도구&lt;/h2>
+&lt;p>블로그 하위 경로에서 직접 만든 웹 도구를 운영합니다. 로그인 없이 쓸 수 있고, 입력한 값은 브라우저 저장소에만 남으며 서버로 보내지 않습니다.&lt;/p></description></item><item><title>[Windows] 기가비트 랜인데 100Mbps로 잡히는 문제 - 드라이버부터 공유기까지 추적기</title><link>https://codex-devlab.github.io/posts/os/sub-window/windows-gigabit-ethernet-100mbps-troubleshooting/</link><pubDate>Mon, 28 Sep 2026 21:50:00 +0900</pubDate><guid>https://codex-devlab.github.io/posts/os/sub-window/windows-gigabit-ethernet-100mbps-troubleshooting/</guid><description>&lt;blockquote>
 &lt;p>&lt;strong>2026-10-07 정정&lt;/strong>: 이 글을 처음 올렸을 때는 원인을 &lt;strong>공유기 포트&lt;/strong>로 결론 내렸지만 &lt;strong>오진&lt;/strong>이었습니다. 이후 같은 증상이 재발했고, 추적 끝에 &lt;strong>벽 매립 랜선 끝의 RJ45 커넥터 접촉 불량&lt;/strong>이 원인이었음을 확인했습니다. 자세한 내용은 아래 &lt;a href="#%ed%9b%84%ec%86%8d-%ec%a7%84%ec%a7%9c-%ec%9b%90%ec%9d%b8%ec%9d%80-%eb%b2%bd-%eb%a7%a4%eb%a6%bd-%eb%9e%9c%ec%84%a0-%eb%81%9d%ec%9d%98-rj45-%ec%bb%a4%eb%84%a5%ed%84%b0%ec%98%80%eb%8b%a4">후속&lt;/a> 섹션을 참고하세요.&lt;/p>&lt;/blockquote>
 &lt;h2 id="시작-분명-기가비트인데-왜-100mbps지">시작: 분명 기가비트인데 왜 100Mbps지?&lt;/h2>
 &lt;p>어느 날 갑자기 체감 인터넷 속도가 느려졌다는 걸 느꼈습니다. 최근에 한 일이라곤 &lt;strong>Docker Desktop을 켜고 WSL 통합을 활성화&lt;/strong>한 것뿐인데, 이더넷 어댑터를 확인해보니:&lt;/p>
