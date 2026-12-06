@@ -1,5 +1,5 @@
 baseURL: https://codex-devlab.github.io/
-languageCode: ko
+locale: ko
 title: "CodeXlog"
 
 # Use Hugo modules to add theme

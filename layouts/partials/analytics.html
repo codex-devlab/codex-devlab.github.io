@@ -79,8 +79,22 @@
 {{ end }}
 
 <!-- Keep backwards compatibility and consistency with HUGO defaults -->
-{{ if .Site.Config.Services.GoogleAnalytics.ID }}
-    {{ template "_internal/google_analytics.html" . }}
+<!--
+  Hugo 0.146+ no longer exposes "_internal/google_analytics.html", and
+  `partial "google_analytics.html"` resolves to this theme's own partial
+  (which reads params.features.analytics), so emit gtag.js directly here.
+  Skipped when the same ID is already rendered by the feature block above.
+-->
+{{ with .Site.Config.Services.GoogleAnalytics.ID }}
+  {{ if and (not site.Config.Privacy.GoogleAnalytics.Disable) (ne . site.Params.features.analytics.services.google.id) }}
+    <script async src="https://www.googletagmanager.com/gtag/js?id={{ . }}"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', '{{ . }}');
+    </script>
+  {{ end }}
 {{ end }}
 
 <!-- Google AdSense (site override: added on top of theme v4.7.4 analytics.html) -->

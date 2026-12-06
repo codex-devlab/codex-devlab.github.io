@@ -4,7 +4,7 @@
 <link rel="canonical" href="{{ .Permalink }}">
 
 <!-- SEO 관련 메타태그 추가 -->
-<meta name="author" content="{{ (index site.Data site.Language.Lang).author.nickname }}">
+<meta name="author" content="{{ (index hugo.Data site.Language.Lang).author.nickname }}">
 
 <!-- Naver SEO -->
 <meta name="naver-site-verification" content="{{ .Site.Params.naver_verification }}">
@@ -39,7 +39,7 @@
   "author": {
     "@type": "Person",
     "url": "{{ replaceRE "/$" "" site.BaseURL }}/#about",
-    "name": "{{ (index site.Data site.Language.Lang).author.nickname }}"
+    "name": "{{ (index hugo.Data site.Language.Lang).author.nickname }}"
   },
   "publisher": {
     "@type": "Organization",

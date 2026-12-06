@@ -35,7 +35,7 @@ jobs:
     - name: Setup Hugo
       uses: peaceiris/actions-hugo@v3
       with:
-        hugo-version: '0.145.0'  # 0.146+ removed _internal/opengraph.html used by theme v4.7.4
+        hugo-version: '0.171.1'  # theme v4.7.5 requires Hugo >= 0.158.0
         extended: true
 
     # Update Hugo modules and tidy up dependencies
@@ -53,6 +53,10 @@ jobs:
       run: |
         hugo mod npm pack
         npm install       
+
+    # Hugo 0.170+ dropped LibSass; the theme SCSS needs Dart Sass
+    - name: Setup Dart Sass
+      run: sudo snap install dart-sass
 
     # Build Hugo site with minification
     - name: Build
