@@ -1,75 +1,78 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Linux on CodeXlog</title><link>https://codex-devlab.github.io/posts/os/sub-linux/</link><description>Recent content in Linux on CodeXlog</description><generator>Hugo -- gohugo.io</generator><language>ko</language><lastBuildDate>Sat, 21 Mar 2020 09:12:43 +0500</lastBuildDate><atom:link href="https://codex-devlab.github.io/posts/os/sub-linux/index.xml" rel="self" type="application/rss+xml"/><item><title>CentOS 7</title><link>https://codex-devlab.github.io/posts/os/sub-linux/rhel-based/centos-7-setting/</link><pubDate>Sat, 21 Mar 2020 09:12:43 +0500</pubDate><guid>https://codex-devlab.github.io/posts/os/sub-linux/rhel-based/centos-7-setting/</guid><description>&lt;h1 id="centos-7-dvd">CentOS 7 DVD&lt;/h1>
-&lt;h2 id="partion--setting">Partion &amp;amp; Setting&lt;/h2>
-&lt;h3 id="partioning">Partioning&lt;/h3>
-&lt;blockquote>
-&lt;p>RedHat 권고 파티션 설정을 보고 해도 상관 없음.&lt;/p>&lt;/blockquote>
-&lt;ol>
-&lt;li>
-&lt;p>/boot&lt;/p>
-&lt;p>500M(장치유형 : 표준 파티션, 파일시스템 : ext4)&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>swap&lt;/p>
-&lt;p>16G(해당 PC는 16G Ram 장착, 장치유형 : 표준 파티션, 파일시스템 : swap)&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>/home&lt;/p>
-&lt;p>100G(라이브리러등 이것저것 설치하다 보면 귀찮아서 걍 100G, 장치유형 : LVM, 파일시스템 : ext4)&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>/&lt;/p>
-&lt;p>나머지 용량 전부 때려 박는다(장치유형 : LVM, 파일시스템 : ext4)&lt;/p>
-&lt;/li>
-&lt;/ol>
-&lt;h3 id="setting">Setting&lt;/h3>
-&lt;p>&lt;img src="http://img1.daumcdn.net/thumb/R1920x0/?fname=http%3A%2F%2Fcfile7.uf.tistory.com%2Fimage%2F2437A64F58A55A5622FAD7" alt="setting">&lt;/p>
-&lt;p>&amp;lt;출처 : &lt;a href="http://img1.daumcdn.net/thumb/R1920x0/?fname=http%3A%2F%2Fcfile7.uf.tistory.com%2Fimage%2F2437A64F58A55A5622FAD7%3e" target="_blank" rel="noopener">http://img1.daumcdn.net/thumb/R1920x0/?fname=http%3A%2F%2Fcfile7.uf.tistory.com%2Fimage%2F2437A64F58A55A5622FAD7>&lt;/a>&lt;/p>
-&lt;h3 id="network-setting">Network setting&lt;/h3>
-&lt;blockquote>
-&lt;p>Centos는 ubuntu 와는 다르게 네트워크 초기 설정을 직접 해줘야 한다. 하지만 본인은 특정 ip를 수동으로 잡아줬다.&lt;/p></description></item><item><title>Ubuntu &amp; OSX setting</title><link>https://codex-devlab.github.io/posts/os/sub-linux/debian-bases/ubuntu-setting/</link><pubDate>Fri, 01 Jun 2018 09:12:43 +0500</pubDate><guid>https://codex-devlab.github.io/posts/os/sub-linux/debian-bases/ubuntu-setting/</guid><description>&lt;ul>
-&lt;li>&lt;a href="#root">root&lt;/a>&lt;/li>
-&lt;li>&lt;a href="#fire-fox-update">Fire Fox Update&lt;/a>&lt;/li>
-&lt;li>&lt;a href="#git-installation-and-setting">GIT Installation and Setting&lt;/a>&lt;/li>
-&lt;li>&lt;a href="#git-multi-user-ssh-setting">Git multi user ssh setting&lt;/a>&lt;/li>
-&lt;li>&lt;a href="#autojump-installation">Autojump Installation&lt;/a>&lt;/li>
-&lt;li>&lt;a href="#vim-installation-and-setting">vim Installation and Setting&lt;/a>
-&lt;ul>
-&lt;li>&lt;a href="#vim-scheme">vim scheme&lt;/a>&lt;/li>
-&lt;li>&lt;a href="#vim-plugin-install">vim Plugin Install&lt;/a>&lt;/li>
-&lt;li>&lt;a href="#youcompleteme">youcompleteme&lt;/a>&lt;/li>
-&lt;li>&lt;a href="#airline">Airline&lt;/a>&lt;/li>
-&lt;li>&lt;a href="#ctag">ctag&lt;/a>&lt;/li>
-&lt;/ul>
-&lt;/li>
-&lt;li>&lt;a href="#mouse-setting">Mouse setting&lt;/a>&lt;/li>
-&lt;/ul>
-&lt;h2 id="root">root&lt;/h2>
-&lt;pre tabindex="0">&lt;code>$sudo passwd root
-&lt;/code>&lt;/pre>&lt;h2 id="fire-fox-update">Fire Fox Update&lt;/h2>
-&lt;div class="highlight">&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;">&lt;code class="language-shell" data-lang="shell">&lt;span style="display:flex;">&lt;span>$sudo apt-get firefox
-&lt;/span>&lt;/span>&lt;span style="display:flex;">&lt;span>$sudo apt-get update
-&lt;/span>&lt;/span>&lt;/code>&lt;/pre>&lt;/div>&lt;h2 id="git-installation-and-setting">GIT Installation and Setting&lt;/h2>
-&lt;div class="highlight">&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;">&lt;code class="language-shell" data-lang="shell">&lt;span style="display:flex;">&lt;span>설치
-&lt;/span>&lt;/span>&lt;span style="display:flex;">&lt;span>$sudo apt install git
-&lt;/span>&lt;/span>&lt;span style="display:flex;">&lt;span>
-&lt;/span>&lt;/span>&lt;span style="display:flex;">&lt;span>초기 설정
-&lt;/span>&lt;/span>&lt;span style="display:flex;">&lt;span>$git config --global user.name &lt;span style="color:#e6db74">&amp;#34;kimleepark&amp;#34;&lt;/span>
-&lt;/span>&lt;/span>&lt;span style="display:flex;">&lt;span>$git config --global user.email kimleepark@gmail
-&lt;/span>&lt;/span>&lt;span style="display:flex;">&lt;span>//$git config -l
-&lt;/span>&lt;/span>&lt;span style="display:flex;">&lt;span>
-&lt;/span>&lt;/span>&lt;span style="display:flex;">&lt;span>$ssh-keygen
-&lt;/span>&lt;/span>&lt;span style="display:flex;">&lt;span>//.ssh 폴더안에 id_rsa.pub 의 내용을 Github ssh에 등록해준다.
-&lt;/span>&lt;/span>&lt;span style="display:flex;">&lt;span>$git init
-&lt;/span>&lt;/span>&lt;span style="display:flex;">&lt;span>$git log
-&lt;/span>&lt;/span>&lt;span style="display:flex;">&lt;span>//git 작업 기록
-&lt;/span>&lt;/span>&lt;span style="display:flex;">&lt;span>$git status
-&lt;/span>&lt;/span>&lt;span style="display:flex;">&lt;span>//git 현재 현황&lt;span style="color:#f92672">(&lt;/span>add 되거나, 추적 가능한 파일 현황&lt;span style="color:#f92672">)&lt;/span>
-&lt;/span>&lt;/span>&lt;span style="display:flex;">&lt;span>$git add
-&lt;/span>&lt;/span>&lt;span style="display:flex;">&lt;span>//-u 업데이트된 항목을 추적해서 add함, --all,-A 폴더내 모든 항목을 add함
-&lt;/span>&lt;/span>&lt;span style="display:flex;">&lt;span>$git commit
-&lt;/span>&lt;/span>&lt;span style="display:flex;">&lt;span>$git push
-&lt;/span>&lt;/span>&lt;span style="display:flex;">&lt;span>//local -&amp;gt; remote 저장소로 이동
-&lt;/span>&lt;/span>&lt;span style="display:flex;">&lt;span>$git pull
-&lt;/span>&lt;/span>&lt;span style="display:flex;">&lt;span>//원격 저장소에 있는 변경 사항을 가져와서 merge함
-&lt;/span>&lt;/span>&lt;/code>&lt;/pre>&lt;/div>&lt;blockquote>
-&lt;p>&lt;a href="https://git-scm.com/book/ko/v1/%EC%8B%9C%EC%9E%91%ED%95%98%EA%B8%B0-Git-%EC%B5%9C%EC%B4%88-%EC%84%A4%EC%A0%95" target="_blank" rel="noopener">Git 시작하기&lt;/a> 를 참고 하시면서 작업 하시면 좋습니다.&lt;/p></description></item></channel></rss>
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Linux on CodeXlog</title><link>https://codex-devlab.github.io/posts/os/sub-linux/</link><description>Recent content in Linux on CodeXlog</description><generator>Hugo -- gohugo.io</generator><language>ko</language><lastBuildDate>Sat, 21 Mar 2020 09:12:43 +0500</lastBuildDate><atom:link href="https://codex-devlab.github.io/posts/os/sub-linux/index.xml" rel="self" type="application/rss+xml"/><item><title>CentOS 7</title><link>https://codex-devlab.github.io/posts/os/sub-linux/rhel-based/centos-7-setting/</link><pubDate>Sat, 21 Mar 2020 09:12:43 +0500</pubDate><guid>https://codex-devlab.github.io/posts/os/sub-linux/rhel-based/centos-7-setting/</guid><description>&lt;h1 id="centos-7-dvd"&gt;CentOS 7 DVD&lt;/h1&gt;
+&lt;h2 id="partion--setting"&gt;Partion &amp;amp; Setting&lt;/h2&gt;
+&lt;h3 id="partioning"&gt;Partioning&lt;/h3&gt;
+&lt;blockquote&gt;
+&lt;p&gt;RedHat 권고 파티션 설정을 보고 해도 상관 없음.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;ol&gt;
+&lt;li&gt;
+&lt;p&gt;/boot&lt;/p&gt;
+&lt;p&gt;500M(장치유형 : 표준 파티션, 파일시스템 : ext4)&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;swap&lt;/p&gt;
+&lt;p&gt;16G(해당 PC는 16G Ram 장착, 장치유형 : 표준 파티션, 파일시스템 : swap)&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;/home&lt;/p&gt;
+&lt;p&gt;100G(라이브리러등 이것저것 설치하다 보면 귀찮아서 걍 100G, 장치유형 : LVM, 파일시스템 : ext4)&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;/&lt;/p&gt;
+&lt;p&gt;나머지 용량 전부 때려 박는다(장치유형 : LVM, 파일시스템 : ext4)&lt;/p&gt;
+&lt;/li&gt;
+&lt;/ol&gt;
+&lt;h3 id="setting"&gt;Setting&lt;/h3&gt;
+&lt;p&gt;&lt;img src="http://img1.daumcdn.net/thumb/R1920x0/?fname=http%3A%2F%2Fcfile7.uf.tistory.com%2Fimage%2F2437A64F58A55A5622FAD7" alt="setting"&gt;&lt;/p&gt;
+&lt;p&gt;&amp;lt;출처 : &lt;a href="http://img1.daumcdn.net/thumb/R1920x0/?fname=http%3A%2F%2Fcfile7.uf.tistory.com%2Fimage%2F2437A64F58A55A5622FAD7%3e" target="_blank" rel="noopener"&gt;http://img1.daumcdn.net/thumb/R1920x0/?fname=http%3A%2F%2Fcfile7.uf.tistory.com%2Fimage%2F2437A64F58A55A5622FAD7&gt;&lt;/a&gt;&lt;/p&gt;
+&lt;h3 id="network-setting"&gt;Network setting&lt;/h3&gt;
+&lt;blockquote&gt;
+&lt;p&gt;Centos는 ubuntu 와는 다르게 네트워크 초기 설정을 직접 해줘야 한다. 하지만 본인은 특정 ip를 수동으로 잡아줬다.&lt;/p&gt;
+&lt;/blockquote&gt;</description></item><item><title>Ubuntu &amp; OSX setting</title><link>https://codex-devlab.github.io/posts/os/sub-linux/debian-bases/ubuntu-setting/</link><pubDate>Fri, 01 Jun 2018 09:12:43 +0500</pubDate><guid>https://codex-devlab.github.io/posts/os/sub-linux/debian-bases/ubuntu-setting/</guid><description>&lt;ul&gt;
+&lt;li&gt;&lt;a href="#root"&gt;root&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="#fire-fox-update"&gt;Fire Fox Update&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="#git-installation-and-setting"&gt;GIT Installation and Setting&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="#git-multi-user-ssh-setting"&gt;Git multi user ssh setting&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="#autojump-installation"&gt;Autojump Installation&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="#vim-installation-and-setting"&gt;vim Installation and Setting&lt;/a&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href="#vim-scheme"&gt;vim scheme&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="#vim-plugin-install"&gt;vim Plugin Install&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="#youcompleteme"&gt;youcompleteme&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="#airline"&gt;Airline&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="#ctag"&gt;ctag&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;&lt;a href="#mouse-setting"&gt;Mouse setting&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="root"&gt;root&lt;/h2&gt;
+&lt;pre tabindex="0"&gt;&lt;code&gt;$sudo passwd root
+&lt;/code&gt;&lt;/pre&gt;&lt;h2 id="fire-fox-update"&gt;Fire Fox Update&lt;/h2&gt;
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-shell" data-lang="shell"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;$sudo apt-get firefox
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;$sudo apt-get update
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h2 id="git-installation-and-setting"&gt;GIT Installation and Setting&lt;/h2&gt;
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-shell" data-lang="shell"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;설치
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;$sudo apt install git
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;초기 설정
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;$git config --global user.name &lt;span style="color:#e6db74"&gt;&amp;#34;kimleepark&amp;#34;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;$git config --global user.email kimleepark@gmail
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;//$git config -l
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;$ssh-keygen
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;//.ssh 폴더안에 id_rsa.pub 의 내용을 Github ssh에 등록해준다.
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;$git init
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;$git log
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;//git 작업 기록
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;$git status
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;//git 현재 현황&lt;span style="color:#f92672"&gt;(&lt;/span&gt;add 되거나, 추적 가능한 파일 현황&lt;span style="color:#f92672"&gt;)&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;$git add
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;//-u 업데이트된 항목을 추적해서 add함, --all,-A 폴더내 모든 항목을 add함
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;$git commit
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;$git push
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;//local -&amp;gt; remote 저장소로 이동
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;$git pull
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;//원격 저장소에 있는 변경 사항을 가져와서 merge함
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;blockquote&gt;
+&lt;p&gt;&lt;a href="https://git-scm.com/book/ko/v1/%EC%8B%9C%EC%9E%91%ED%95%98%EA%B8%B0-Git-%EC%B5%9C%EC%B4%88-%EC%84%A4%EC%A0%95" target="_blank" rel="noopener"&gt;Git 시작하기&lt;/a&gt; 를 참고 하시면서 작업 하시면 좋습니다.&lt;/p&gt;
+&lt;/blockquote&gt;</description></item></channel></rss>

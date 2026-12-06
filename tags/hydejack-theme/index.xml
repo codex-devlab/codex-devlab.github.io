@@ -1,22 +1,43 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Hydejack Theme on CodeXlog</title><link>https://codex-devlab.github.io/tags/hydejack-theme/</link><description>Recent content in Hydejack Theme on CodeXlog</description><generator>Hugo -- gohugo.io</generator><language>ko</language><lastBuildDate>Mon, 11 Jun 2018 08:12:43 +0500</lastBuildDate><atom:link href="https://codex-devlab.github.io/tags/hydejack-theme/index.xml" rel="self" type="application/rss+xml"/><item><title>Jekyll</title><link>https://codex-devlab.github.io/posts/blog-migration/sub-jekyll/</link><pubDate>Mon, 11 Jun 2018 08:12:43 +0500</pubDate><guid>https://codex-devlab.github.io/posts/blog-migration/sub-jekyll/</guid><description>&lt;h1 id="working-in-hydejack">Working in Hydejack&lt;/h1>
-&lt;ul>
-&lt;li>
-&lt;p>_config.yml, Gemfile 의 초기 설정&lt;/p>
-&lt;p>jekyll을 시작하기 전에 필요한플러그 인이나 기본 설정을 완료해야한다.&lt;/p>
-&lt;ul>
-&lt;li>
-&lt;p>_config.yml&lt;/p>
-&lt;p>블로그의 URL, Name, DIsqus, Collection, Markdown Converter&amp;hellip;등&lt;/p>
-&lt;p>jekyll이 동작하고 블로그에 필요한 초기 정보를 담고 있다.&lt;/p>
-&lt;p>주로 플러그인과 블로그의 설정.&lt;/p>
-&lt;/li>
-&lt;li>
-&lt;p>Gemfile&lt;/p>
-&lt;p>주로 해당 블로그에 적용되는 플러그인이 gem으로 동작할수있게 명시해줌&lt;/p>
-&lt;p>테마에 대한 remote나 jekyll의 버전 에 대한 정보를 담고있음&lt;/p>
-&lt;/li>
-&lt;/ul>
-&lt;/li>
-&lt;li>
-&lt;p>루트 폴더에서 index.md를 찾아서 가장 먼저 보여준다&lt;/p>
-&lt;p>index.md에 있는 Fornt matter의 layout에 해당 하는 html문서를 템플릿처럼&lt;/p></description></item></channel></rss>
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Hydejack Theme on CodeXlog</title><link>https://codex-devlab.github.io/tags/hydejack-theme/</link><description>Recent content in Hydejack Theme on CodeXlog</description><generator>Hugo -- gohugo.io</generator><language>ko</language><lastBuildDate>Mon, 11 Jun 2018 08:12:43 +0500</lastBuildDate><atom:link href="https://codex-devlab.github.io/tags/hydejack-theme/index.xml" rel="self" type="application/rss+xml"/><item><title>Jekyll</title><link>https://codex-devlab.github.io/posts/blog-migration/sub-jekyll/</link><pubDate>Mon, 11 Jun 2018 08:12:43 +0500</pubDate><guid>https://codex-devlab.github.io/posts/blog-migration/sub-jekyll/</guid><description>&lt;h1 id="working-in-hydejack"&gt;Working in Hydejack&lt;/h1&gt;
+&lt;ul&gt;
+&lt;li&gt;
+&lt;p&gt;_config.yml, Gemfile 의 초기 설정&lt;/p&gt;
+&lt;p&gt;jekyll을 시작하기 전에 필요한플러그 인이나 기본 설정을 완료해야한다.&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;
+&lt;p&gt;_config.yml&lt;/p&gt;
+&lt;p&gt;블로그의 URL, Name, DIsqus, Collection, Markdown Converter&amp;hellip;등&lt;/p&gt;
+&lt;p&gt;jekyll이 동작하고 블로그에 필요한 초기 정보를 담고 있다.&lt;/p&gt;
+&lt;p&gt;주로 플러그인과 블로그의 설정.&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;Gemfile&lt;/p&gt;
+&lt;p&gt;주로 해당 블로그에 적용되는 플러그인이 gem으로 동작할수있게 명시해줌&lt;/p&gt;
+&lt;p&gt;테마에 대한 remote나 jekyll의 버전 에 대한 정보를 담고있음&lt;/p&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;루트 폴더에서 index.md를 찾아서 가장 먼저 보여준다&lt;/p&gt;
+&lt;p&gt;index.md에 있는 Fornt matter의 layout에 해당 하는 html문서를 템플릿처럼&lt;/p&gt;
+&lt;p&gt;사용해서 동작함&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;_layout 에 있는 layout 문서들은 _Include안에 문서들과 연동&lt;/p&gt;
+&lt;p&gt;_include 안에는 head.html, body.html&amp;hellip; 등 다양한 기본 문서가 존재함&lt;/p&gt;
+&lt;p&gt;여기 있는 문서들은 전부 웹페이지의 한 부분을 보여주기 위해 필요한 요소 들이다.&lt;/p&gt;
+&lt;p&gt;만약 html만으로 웹페이지를 만들었다면 _include 안에 있는 문서들이 한곳에&lt;/p&gt;
+&lt;p&gt;통합 되어 있을것이다. 하지만 효율적으로 캡슐화 하여 필요한곳에 쓰이게&lt;/p&gt;
+&lt;p&gt;각 용도 별로 나눠져있다.&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;웹페이지가 돌아가기 이전에 _js폴더에서 자바 스크립트가 동작&lt;/p&gt;
+&lt;p&gt;웹알못이기 떄문에 이부분은 좀더 공부한 후에 작성&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;jekyll 에서 다양한 Collection이 있지만 기본적으로 구성된 Collection은 _post이다&lt;/p&gt;
+&lt;p&gt;만약 다른 Collection이 없다면 jekyll 은 _post에 있는 Markdown문서들은 나열할것이다.&lt;/p&gt;
+&lt;p&gt;하지만, _config.yml에 다른 Collection이 명시되어 있다면 해당 Collection은&lt;/p&gt;
+&lt;p&gt;_post Collection을 먼저 rendering 하여 보여준다.&lt;/p&gt;
+&lt;/li&gt;
+&lt;/ul&gt;</description></item></channel></rss>

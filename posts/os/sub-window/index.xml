@@ -1,19 +1,22 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Window OS on CodeXlog</title><link>https://codex-devlab.github.io/posts/os/sub-window/</link><description>Recent content in Window OS on CodeXlog</description><generator>Hugo -- gohugo.io</generator><language>ko</language><lastBuildDate>Mon, 28 Sep 2026 21:50:00 +0900</lastBuildDate><atom:link href="https://codex-devlab.github.io/posts/os/sub-window/index.xml" rel="self" type="application/rss+xml"/><item><title>[Windows] 기가비트 랜인데 100Mbps로 잡히는 문제 - 드라이버부터 공유기까지 추적기</title><link>https://codex-devlab.github.io/posts/os/sub-window/windows-gigabit-ethernet-100mbps-troubleshooting/</link><pubDate>Mon, 28 Sep 2026 21:50:00 +0900</pubDate><guid>https://codex-devlab.github.io/posts/os/sub-window/windows-gigabit-ethernet-100mbps-troubleshooting/</guid><description>&lt;blockquote>
-&lt;p>&lt;strong>2026-10-07 정정&lt;/strong>: 이 글을 처음 올렸을 때는 원인을 &lt;strong>공유기 포트&lt;/strong>로 결론 내렸지만 &lt;strong>오진&lt;/strong>이었습니다. 이후 같은 증상이 재발했고, 추적 끝에 &lt;strong>벽 매립 랜선 끝의 RJ45 커넥터 접촉 불량&lt;/strong>이 원인이었음을 확인했습니다. 자세한 내용은 아래 &lt;a href="#%ed%9b%84%ec%86%8d-%ec%a7%84%ec%a7%9c-%ec%9b%90%ec%9d%b8%ec%9d%80-%eb%b2%bd-%eb%a7%a4%eb%a6%bd-%eb%9e%9c%ec%84%a0-%eb%81%9d%ec%9d%98-rj45-%ec%bb%a4%eb%84%a5%ed%84%b0%ec%98%80%eb%8b%a4">후속&lt;/a> 섹션을 참고하세요.&lt;/p>&lt;/blockquote>
-&lt;h2 id="시작-분명-기가비트인데-왜-100mbps지">시작: 분명 기가비트인데 왜 100Mbps지?&lt;/h2>
-&lt;p>어느 날 갑자기 체감 인터넷 속도가 느려졌다는 걸 느꼈습니다. 최근에 한 일이라곤 &lt;strong>Docker Desktop을 켜고 WSL 통합을 활성화&lt;/strong>한 것뿐인데, 이더넷 어댑터를 확인해보니:&lt;/p>
-&lt;div class="highlight">&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;">&lt;code class="language-powershell" data-lang="powershell">&lt;span style="display:flex;">&lt;span>Get-NetAdapter | Select-Object Name, InterfaceDescription, Status, LinkSpeed
-&lt;/span>&lt;/span>&lt;/code>&lt;/pre>&lt;/div>&lt;pre tabindex="0">&lt;code>Name InterfaceDescription Status LinkSpeed
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Window OS on CodeXlog</title><link>https://codex-devlab.github.io/posts/os/sub-window/</link><description>Recent content in Window OS on CodeXlog</description><generator>Hugo -- gohugo.io</generator><language>ko</language><lastBuildDate>Mon, 28 Sep 2026 21:50:00 +0900</lastBuildDate><atom:link href="https://codex-devlab.github.io/posts/os/sub-window/index.xml" rel="self" type="application/rss+xml"/><item><title>[Windows] 기가비트 랜인데 100Mbps로 잡히는 문제 - 드라이버부터 공유기까지 추적기</title><link>https://codex-devlab.github.io/posts/os/sub-window/windows-gigabit-ethernet-100mbps-troubleshooting/</link><pubDate>Mon, 28 Sep 2026 21:50:00 +0900</pubDate><guid>https://codex-devlab.github.io/posts/os/sub-window/windows-gigabit-ethernet-100mbps-troubleshooting/</guid><description>&lt;blockquote&gt;
+&lt;p&gt;&lt;strong&gt;2026-10-07 정정&lt;/strong&gt;: 이 글을 처음 올렸을 때는 원인을 &lt;strong&gt;공유기 포트&lt;/strong&gt;로 결론 내렸지만 &lt;strong&gt;오진&lt;/strong&gt;이었습니다. 이후 같은 증상이 재발했고, 추적 끝에 &lt;strong&gt;벽 매립 랜선 끝의 RJ45 커넥터 접촉 불량&lt;/strong&gt;이 원인이었음을 확인했습니다. 자세한 내용은 아래 &lt;a href="#%ed%9b%84%ec%86%8d-%ec%a7%84%ec%a7%9c-%ec%9b%90%ec%9d%b8%ec%9d%80-%eb%b2%bd-%eb%a7%a4%eb%a6%bd-%eb%9e%9c%ec%84%a0-%eb%81%9d%ec%9d%98-rj45-%ec%bb%a4%eb%84%a5%ed%84%b0%ec%98%80%eb%8b%a4"&gt;후속&lt;/a&gt; 섹션을 참고하세요.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h2 id="시작-분명-기가비트인데-왜-100mbps지"&gt;시작: 분명 기가비트인데 왜 100Mbps지?&lt;/h2&gt;
+&lt;p&gt;어느 날 갑자기 체감 인터넷 속도가 느려졌다는 걸 느꼈습니다. 최근에 한 일이라곤 &lt;strong&gt;Docker Desktop을 켜고 WSL 통합을 활성화&lt;/strong&gt;한 것뿐인데, 이더넷 어댑터를 확인해보니:&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-powershell" data-lang="powershell"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;Get-NetAdapter | Select-Object Name, InterfaceDescription, Status, LinkSpeed
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;pre tabindex="0"&gt;&lt;code&gt;Name InterfaceDescription Status LinkSpeed
 ---- -------------------- ------ ---------
 이더넷 Realtek PCIe GbE Family Controller Up 100 Mbps
-&lt;/code>&lt;/pre>&lt;p>분명 기가비트(1Gbps) 회선이고 지금까지 잘 쓰던 랜인데, 링크 속도가 &lt;strong>100Mbps로 뚝 떨어져&lt;/strong> 있었습니다. 타이밍상 Docker/WSL 때문일 거라 의심하며 추적을 시작했습니다.&lt;/p></description></item><item><title>Git 설치 및 초기설정</title><link>https://codex-devlab.github.io/posts/os/sub-window/window-git-setting/</link><pubDate>Mon, 11 Jun 2018 08:12:43 +0500</pubDate><guid>https://codex-devlab.github.io/posts/os/sub-window/window-git-setting/</guid><description>&lt;blockquote>
-&lt;p>사실 이제는 WSL이 너무 잘되어 있어서 굳이 쓸 필요는 없어요!
-하지만, 간혹 제한적인 환경에서는 가볍고 사용하기 편한 Git Bash 추천드립니다!&lt;/p>&lt;/blockquote>
-&lt;blockquote>
-&lt;p>Window 환경에서의 설정이에요. MinGW를 쓰는 Git bash를 사용했습니다.
-&lt;a href="https://gitforwindows.org/" target="_blank" rel="noopener">Git for Window&lt;/a>&lt;/p>&lt;/blockquote>
-&lt;p>다들 Git-Hub를 사용해보려 하는데 힘든 부분들이 많죠?ㅠㅠ&lt;/p>
-&lt;p>저도 처음 접할때는 어떻게 동작하는지도 모르고 무작정 맨땅에 헤딩&amp;hellip;&lt;/p>
-&lt;p>아무튼 지금쯤 검색하셔서 들어오신거면, 깃허브에 가입은 완료 했고&lt;/p>
-&lt;p>아마 repository 까지는 생성 하셨을거 같아요.&lt;/p>
-&lt;p>이제 본격적으로 로컬에서 깃허브에 파일을 업로드 하는 방법을 포스팅 하려고 합니다.&lt;/p></description></item></channel></rss>
+&lt;/code&gt;&lt;/pre&gt;&lt;p&gt;분명 기가비트(1Gbps) 회선이고 지금까지 잘 쓰던 랜인데, 링크 속도가 &lt;strong&gt;100Mbps로 뚝 떨어져&lt;/strong&gt; 있었습니다. 타이밍상 Docker/WSL 때문일 거라 의심하며 추적을 시작했습니다.&lt;/p&gt;</description></item><item><title>Git 설치 및 초기설정</title><link>https://codex-devlab.github.io/posts/os/sub-window/window-git-setting/</link><pubDate>Mon, 11 Jun 2018 08:12:43 +0500</pubDate><guid>https://codex-devlab.github.io/posts/os/sub-window/window-git-setting/</guid><description>&lt;blockquote&gt;
+&lt;p&gt;사실 이제는 WSL이 너무 잘되어 있어서 굳이 쓸 필요는 없어요!
+하지만, 간혹 제한적인 환경에서는 가볍고 사용하기 편한 Git Bash 추천드립니다!&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;blockquote&gt;
+&lt;p&gt;Window 환경에서의 설정이에요. MinGW를 쓰는 Git bash를 사용했습니다.
+&lt;a href="https://gitforwindows.org/" target="_blank" rel="noopener"&gt;Git for Window&lt;/a&gt;&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;다들 Git-Hub를 사용해보려 하는데 힘든 부분들이 많죠?ㅠㅠ&lt;/p&gt;
+&lt;p&gt;저도 처음 접할때는 어떻게 동작하는지도 모르고 무작정 맨땅에 헤딩&amp;hellip;&lt;/p&gt;
+&lt;p&gt;아무튼 지금쯤 검색하셔서 들어오신거면, 깃허브에 가입은 완료 했고&lt;/p&gt;
+&lt;p&gt;아마 repository 까지는 생성 하셨을거 같아요.&lt;/p&gt;
+&lt;p&gt;이제 본격적으로 로컬에서 깃허브에 파일을 업로드 하는 방법을 포스팅 하려고 합니다.&lt;/p&gt;</description></item></channel></rss>

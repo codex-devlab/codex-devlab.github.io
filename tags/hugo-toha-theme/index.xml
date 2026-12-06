@@ -1,33 +1,138 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Hugo-Toha Theme on CodeXlog</title><link>https://codex-devlab.github.io/tags/hugo-toha-theme/</link><description>Recent content in Hugo-Toha Theme on CodeXlog</description><generator>Hugo -- gohugo.io</generator><language>ko</language><lastBuildDate>Sun, 06 Dec 2026 20:20:00 +0900</lastBuildDate><atom:link href="https://codex-devlab.github.io/tags/hugo-toha-theme/index.xml" rel="self" type="application/rss+xml"/><item><title>[Hugo] Toha 테마 블로그에 애드센스와 ads.txt 붙이기 - 첫 화면 누락과 static 마운트 함정</title><link>https://codex-devlab.github.io/posts/blog-migration/hugo-toha-adsense-ads-txt/</link><pubDate>Sun, 06 Dec 2026 20:20:00 +0900</pubDate><guid>https://codex-devlab.github.io/posts/blog-migration/hugo-toha-adsense-ads-txt/</guid><description>&lt;h2 id="할-일">할 일&lt;/h2>
-&lt;p>블로그에 Google AdSense를 신청하면서 사이트에 세 가지를 준비해야 했습니다.&lt;/p>
-&lt;ol>
-&lt;li>모든 페이지 &lt;code>&amp;lt;head&amp;gt;&lt;/code>에 애드센스 코드 넣기&lt;/li>
-&lt;li>사이트 루트에 &lt;code>ads.txt&lt;/code> 올리기&lt;/li>
-&lt;li>광고 쿠키를 안내하는 개인정보처리방침 페이지 만들기&lt;/li>
-&lt;/ol>
-&lt;p>애드센스가 주는 코드는 이렇게 생겼습니다.&lt;/p>
-&lt;div class="highlight">&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;">&lt;code class="language-html" data-lang="html">&lt;span style="display:flex;">&lt;span>&amp;lt;&lt;span style="color:#f92672">script&lt;/span> &lt;span style="color:#a6e22e">async&lt;/span> &lt;span style="color:#a6e22e">src&lt;/span>&lt;span style="color:#f92672">=&lt;/span>&lt;span style="color:#e6db74">&amp;#34;https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX&amp;#34;&lt;/span>
-&lt;/span>&lt;/span>&lt;span style="display:flex;">&lt;span> &lt;span style="color:#a6e22e">crossorigin&lt;/span>&lt;span style="color:#f92672">=&lt;/span>&lt;span style="color:#e6db74">&amp;#34;anonymous&amp;#34;&lt;/span>&amp;gt;&amp;lt;/&lt;span style="color:#f92672">script&lt;/span>&amp;gt;
-&lt;/span>&lt;/span>&lt;/code>&lt;/pre>&lt;/div>&lt;p>간단해 보였는데 함정이 두 개 있었습니다.&lt;/p>
-&lt;h2 id="함정-1-seo-템플릿에-넣었더니-첫-화면에만-없다">함정 1: SEO 템플릿에 넣었더니 첫 화면에만 없다&lt;/h2>
-&lt;p>이 테마의 &lt;code>baseof.html&lt;/code>에는 사이트에서 원하는 파셜을 &lt;code>&amp;lt;head&amp;gt;&lt;/code>에 끼워 넣는 자리가 있습니다.&lt;/p>
-&lt;div class="highlight">&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;">&lt;code class="language-go-html-template" data-lang="go-html-template">&lt;span style="display:flex;">&lt;span>&lt;span style="color:#75715e">{{&lt;/span> &lt;span style="color:#66d9ef">with&lt;/span> &lt;span style="color:#a6e22e">site&lt;/span>&lt;span style="color:#a6e22e">.Params.seoTemplate&lt;/span> &lt;span style="color:#75715e">}}&lt;/span>
-&lt;/span>&lt;/span>&lt;span style="display:flex;">&lt;span> &lt;span style="color:#75715e">{{&lt;/span> &lt;span style="color:#66d9ef">if&lt;/span> &lt;span style="color:#a6e22e">templates&lt;/span>&lt;span style="color:#a6e22e">.Exists&lt;/span> &lt;span style="color:#f92672">(&lt;/span>&lt;span style="color:#66d9ef">printf&lt;/span> &lt;span style="color:#e6db74">&amp;#34;partials/%s&amp;#34;&lt;/span> &lt;span style="color:#a6e22e">.&lt;/span>&lt;span style="color:#f92672">)&lt;/span> &lt;span style="color:#75715e">}}&lt;/span>
-&lt;/span>&lt;/span>&lt;span style="display:flex;">&lt;span> &lt;span style="color:#75715e">{{&lt;/span> &lt;span style="color:#a6e22e">partial&lt;/span> &lt;span style="color:#a6e22e">.&lt;/span> &lt;span style="color:#a6e22e">$&lt;/span> &lt;span style="color:#75715e">}}&lt;/span>
-&lt;/span>&lt;/span>&lt;span style="display:flex;">&lt;span> &lt;span style="color:#75715e">{{&lt;/span> &lt;span style="color:#66d9ef">end&lt;/span> &lt;span style="color:#75715e">}}&lt;/span>
-&lt;/span>&lt;/span>&lt;span style="display:flex;">&lt;span>&lt;span style="color:#75715e">{{&lt;/span> &lt;span style="color:#66d9ef">end&lt;/span> &lt;span style="color:#75715e">}}&lt;/span>
-&lt;/span>&lt;/span>&lt;/code>&lt;/pre>&lt;/div>&lt;p>&lt;code>hugo.yaml&lt;/code>에 &lt;code>seoTemplate: &amp;quot;custom-seo.html&amp;quot;&lt;/code>을 지정해 두었으니 여기에 넣으면 될 것 같았습니다. 그런데 실제 사이트를 확인해 보니 &lt;strong>첫 화면에는 이 파셜이 들어가지 않았습니다.&lt;/strong>&lt;/p></description></item><item><title>Hugo</title><link>https://codex-devlab.github.io/posts/blog-migration/sub-hugo/</link><pubDate>Wed, 01 Jan 2025 08:06:25 +0600</pubDate><guid>https://codex-devlab.github.io/posts/blog-migration/sub-hugo/</guid><description>&lt;h2 id="development">Development&lt;/h2>
-&lt;details>
-&lt;summary>Running the forked theme against your own site&lt;/summary>
-&lt;h3 id="running-the-forked-theme-against-your-own-site">Running the forked theme against your own site&lt;/h3>
-&lt;p>&lt;a href="https://toha-guides.netlify.app/posts/contributing/#running-the-forked-theme-against-your-own-site" target="_blank" rel="noopener">참고&lt;/a>&lt;/p>
-&lt;blockquote>
-&lt;p>원활한 커스텀을 위해, 테마를 Fork하여 별도의 저장소로 관리.&lt;/p>&lt;/blockquote>
-&lt;p>과정은 간단합니다.
-Go 개발시에 로컬 모듈을 go.mod에 추가하여 개발하는 방식과 동일 합니다.&lt;br>
-단, toha의 테마에 있는 설정들과 스크립트들이 &lt;code>github.com/hugo-toha/toha/v4&lt;/code>를&lt;br>
-바라보고 있기 때문에 사설 레포의 경로로 변경해줘야 합니다.&lt;/p>
-&lt;ol>
-&lt;li>
-&lt;p>toha의 테마 원격 저장소를 Fork 하여 본인의 Github로 가져 옵니다.&lt;br>
-저는 저장소를 Fork하면서 이름을 &lt;a href="github.com/codex-devlab/customs_theme">customs_theme&lt;/a> 로 변경했습니다.&lt;/p></description></item></channel></rss>
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Hugo-Toha Theme on CodeXlog</title><link>https://codex-devlab.github.io/tags/hugo-toha-theme/</link><description>Recent content in Hugo-Toha Theme on CodeXlog</description><generator>Hugo -- gohugo.io</generator><language>ko</language><lastBuildDate>Sun, 06 Dec 2026 20:20:00 +0900</lastBuildDate><atom:link href="https://codex-devlab.github.io/tags/hugo-toha-theme/index.xml" rel="self" type="application/rss+xml"/><item><title>[Hugo] Toha 테마 블로그에 애드센스와 ads.txt 붙이기 - 첫 화면 누락과 static 마운트 함정</title><link>https://codex-devlab.github.io/posts/blog-migration/hugo-toha-adsense-ads-txt/</link><pubDate>Sun, 06 Dec 2026 20:20:00 +0900</pubDate><guid>https://codex-devlab.github.io/posts/blog-migration/hugo-toha-adsense-ads-txt/</guid><description>&lt;h2 id="할-일"&gt;할 일&lt;/h2&gt;
+&lt;p&gt;블로그에 Google AdSense를 신청하면서 사이트에 세 가지를 준비해야 했습니다.&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;모든 페이지 &lt;code&gt;&amp;lt;head&amp;gt;&lt;/code&gt;에 애드센스 코드 넣기&lt;/li&gt;
+&lt;li&gt;사이트 루트에 &lt;code&gt;ads.txt&lt;/code&gt; 올리기&lt;/li&gt;
+&lt;li&gt;광고 쿠키를 안내하는 개인정보처리방침 페이지 만들기&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;애드센스가 주는 코드는 이렇게 생겼습니다.&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-html" data-lang="html"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&amp;lt;&lt;span style="color:#f92672"&gt;script&lt;/span&gt; &lt;span style="color:#a6e22e"&gt;async&lt;/span&gt; &lt;span style="color:#a6e22e"&gt;src&lt;/span&gt;&lt;span style="color:#f92672"&gt;=&lt;/span&gt;&lt;span style="color:#e6db74"&gt;&amp;#34;https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX&amp;#34;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; &lt;span style="color:#a6e22e"&gt;crossorigin&lt;/span&gt;&lt;span style="color:#f92672"&gt;=&lt;/span&gt;&lt;span style="color:#e6db74"&gt;&amp;#34;anonymous&amp;#34;&lt;/span&gt;&amp;gt;&amp;lt;/&lt;span style="color:#f92672"&gt;script&lt;/span&gt;&amp;gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;간단해 보였는데 함정이 두 개 있었습니다.&lt;/p&gt;
+&lt;h2 id="함정-1-seo-템플릿에-넣었더니-첫-화면에만-없다"&gt;함정 1: SEO 템플릿에 넣었더니 첫 화면에만 없다&lt;/h2&gt;
+&lt;p&gt;이 테마의 &lt;code&gt;baseof.html&lt;/code&gt;에는 사이트에서 원하는 파셜을 &lt;code&gt;&amp;lt;head&amp;gt;&lt;/code&gt;에 끼워 넣는 자리가 있습니다.&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-go-html-template" data-lang="go-html-template"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#75715e"&gt;{{&lt;/span&gt; &lt;span style="color:#66d9ef"&gt;with&lt;/span&gt; &lt;span style="color:#a6e22e"&gt;site&lt;/span&gt;&lt;span style="color:#a6e22e"&gt;.Params.seoTemplate&lt;/span&gt; &lt;span style="color:#75715e"&gt;}}&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; &lt;span style="color:#75715e"&gt;{{&lt;/span&gt; &lt;span style="color:#66d9ef"&gt;if&lt;/span&gt; &lt;span style="color:#a6e22e"&gt;templates&lt;/span&gt;&lt;span style="color:#a6e22e"&gt;.Exists&lt;/span&gt; &lt;span style="color:#f92672"&gt;(&lt;/span&gt;&lt;span style="color:#66d9ef"&gt;printf&lt;/span&gt; &lt;span style="color:#e6db74"&gt;&amp;#34;partials/%s&amp;#34;&lt;/span&gt; &lt;span style="color:#a6e22e"&gt;.&lt;/span&gt;&lt;span style="color:#f92672"&gt;)&lt;/span&gt; &lt;span style="color:#75715e"&gt;}}&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; &lt;span style="color:#75715e"&gt;{{&lt;/span&gt; &lt;span style="color:#a6e22e"&gt;partial&lt;/span&gt; &lt;span style="color:#a6e22e"&gt;.&lt;/span&gt; &lt;span style="color:#a6e22e"&gt;$&lt;/span&gt; &lt;span style="color:#75715e"&gt;}}&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; &lt;span style="color:#75715e"&gt;{{&lt;/span&gt; &lt;span style="color:#66d9ef"&gt;end&lt;/span&gt; &lt;span style="color:#75715e"&gt;}}&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#75715e"&gt;{{&lt;/span&gt; &lt;span style="color:#66d9ef"&gt;end&lt;/span&gt; &lt;span style="color:#75715e"&gt;}}&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;&lt;code&gt;hugo.yaml&lt;/code&gt;에 &lt;code&gt;seoTemplate: &amp;quot;custom-seo.html&amp;quot;&lt;/code&gt;을 지정해 두었으니 여기에 넣으면 될 것 같았습니다. 그런데 실제 사이트를 확인해 보니 &lt;strong&gt;첫 화면에는 이 파셜이 들어가지 않았습니다.&lt;/strong&gt;&lt;/p&gt;</description></item><item><title>Hugo</title><link>https://codex-devlab.github.io/posts/blog-migration/sub-hugo/</link><pubDate>Wed, 01 Jan 2025 08:06:25 +0600</pubDate><guid>https://codex-devlab.github.io/posts/blog-migration/sub-hugo/</guid><description>&lt;h2 id="development"&gt;Development&lt;/h2&gt;
+&lt;details&gt;
+&lt;summary&gt;Running the forked theme against your own site&lt;/summary&gt;
+&lt;h3 id="running-the-forked-theme-against-your-own-site"&gt;Running the forked theme against your own site&lt;/h3&gt;
+&lt;p&gt;&lt;a href="https://toha-guides.netlify.app/posts/contributing/#running-the-forked-theme-against-your-own-site" target="_blank" rel="noopener"&gt;참고&lt;/a&gt;&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;원활한 커스텀을 위해, 테마를 Fork하여 별도의 저장소로 관리.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;과정은 간단합니다.
+Go 개발시에 로컬 모듈을 go.mod에 추가하여 개발하는 방식과 동일 합니다.&lt;br&gt;
+단, toha의 테마에 있는 설정들과 스크립트들이 &lt;code&gt;github.com/hugo-toha/toha/v4&lt;/code&gt;를&lt;br&gt;
+바라보고 있기 때문에 사설 레포의 경로로 변경해줘야 합니다.&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;
+&lt;p&gt;toha의 테마 원격 저장소를 Fork 하여 본인의 Github로 가져 옵니다.&lt;br&gt;
+저는 저장소를 Fork하면서 이름을 &lt;a href="github.com/codex-devlab/customs_theme"&gt;customs_theme&lt;/a&gt; 로 변경했습니다.&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;처음 Fork 받은 후에는 Release가 없습니다.&lt;br&gt;
+&lt;code&gt;반드시 다음 과정 진행 전에 릴리즈 해주세요.&lt;/code&gt;&lt;br&gt;
+가급적 Fork 받은 당시의 Stable한 태그를 기준으로 원래의 저장소와 동일하게 Release 해주시면 됩니다.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;&lt;img src="https://codex-devlab.github.io/posts/blog-migration/sub-hugo/images/toha-fork.png" alt="alt text"&gt;&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;모듈 경로 변경&lt;br&gt;
+&lt;code&gt;go.mod&lt;/code&gt;의 모듈 경로를 fork 받아온 자신의 모듈 경로로 변경 합니다.&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-go" data-lang="go"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#a6e22e"&gt;module&lt;/span&gt; &lt;span style="color:#a6e22e"&gt;github&lt;/span&gt;.&lt;span style="color:#a6e22e"&gt;com&lt;/span&gt;&lt;span style="color:#f92672"&gt;/&lt;/span&gt;&lt;span style="color:#a6e22e"&gt;codex&lt;/span&gt;&lt;span style="color:#f92672"&gt;-&lt;/span&gt;&lt;span style="color:#a6e22e"&gt;devlab&lt;/span&gt;&lt;span style="color:#f92672"&gt;/&lt;/span&gt;&lt;span style="color:#a6e22e"&gt;customs_theme&lt;/span&gt;&lt;span style="color:#f92672"&gt;/&lt;/span&gt;&lt;span style="color:#a6e22e"&gt;v4&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#66d9ef"&gt;go&lt;/span&gt; &lt;span style="color:#ae81ff"&gt;1.21&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;Hugo 블로그 저장소의 테마 모듈 경로 설정&lt;br&gt;
+Fork 받은 Custom Theme을 사용하고자 한다면, Hugo 블로그 저장소의 설정을 몇가지 변경해줘야 합니다.&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;
+&lt;p&gt;hugo.yaml 변경&lt;br&gt;
+기존의 모듈 경로를 Fork 받은 테마의 경로로 변경 합니다.&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-yaml" data-lang="yaml"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#75715e"&gt;# Use Hugo modules to add theme&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#f92672"&gt;module&lt;/span&gt;:
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; &lt;span style="color:#f92672"&gt;imports&lt;/span&gt;:
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; - &lt;span style="color:#f92672"&gt;path&lt;/span&gt;: &lt;span style="color:#ae81ff"&gt;github.com/codex-devlab/customs_theme/v4&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;go.mod 변경&lt;br&gt;
+필요한 테마의 저장소 경로를 설정합니다.&lt;br&gt;
+위 과정에서 &lt;code&gt;릴리즈 버전(v4.7.1)&lt;/code&gt;을 경로 뒤에 명시해 줍니다.&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;만약 로컬에서 테마를 개발중이라면, 주석으로 되어 있는 replace 부분 적절하게 변경하여서 사용하시면 됩니다.&lt;br&gt;
+&lt;code&gt;단, 반드시 원격 저장소로 Push 전에 replace부분은 주석을 하거나 지워 주세요.&lt;/code&gt;&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-go" data-lang="go"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#a6e22e"&gt;module&lt;/span&gt; &lt;span style="color:#a6e22e"&gt;github&lt;/span&gt;.&lt;span style="color:#a6e22e"&gt;com&lt;/span&gt;&lt;span style="color:#f92672"&gt;/&lt;/span&gt;&lt;span style="color:#a6e22e"&gt;codex&lt;/span&gt;&lt;span style="color:#f92672"&gt;-&lt;/span&gt;&lt;span style="color:#a6e22e"&gt;devlab&lt;/span&gt;&lt;span style="color:#f92672"&gt;/&lt;/span&gt;&lt;span style="color:#a6e22e"&gt;codex&lt;/span&gt;&lt;span style="color:#f92672"&gt;-&lt;/span&gt;&lt;span style="color:#a6e22e"&gt;devlab&lt;/span&gt;.&lt;span style="color:#a6e22e"&gt;github&lt;/span&gt;.&lt;span style="color:#a6e22e"&gt;io&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#66d9ef"&gt;go&lt;/span&gt; &lt;span style="color:#ae81ff"&gt;1.21&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#75715e"&gt;// For Future costom update&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#a6e22e"&gt;require&lt;/span&gt; &lt;span style="color:#a6e22e"&gt;github&lt;/span&gt;.&lt;span style="color:#a6e22e"&gt;com&lt;/span&gt;&lt;span style="color:#f92672"&gt;/&lt;/span&gt;&lt;span style="color:#a6e22e"&gt;codex&lt;/span&gt;&lt;span style="color:#f92672"&gt;-&lt;/span&gt;&lt;span style="color:#a6e22e"&gt;devlab&lt;/span&gt;&lt;span style="color:#f92672"&gt;/&lt;/span&gt;&lt;span style="color:#a6e22e"&gt;customs_theme&lt;/span&gt;&lt;span style="color:#f92672"&gt;/&lt;/span&gt;&lt;span style="color:#a6e22e"&gt;v4&lt;/span&gt; &lt;span style="color:#a6e22e"&gt;v4&lt;/span&gt;&lt;span style="color:#ae81ff"&gt;.7.1&lt;/span&gt; &lt;span style="color:#75715e"&gt;// indirect&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#75715e"&gt;// For Running on Hugo container and develop custom theme&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#75715e"&gt;//replace(&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#75715e"&gt;// github.com/codex-devlab/customs_theme/v4 =&amp;gt; ../customs_theme&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#75715e"&gt;//)&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ol&gt;
+&lt;h3 id="pre-commit"&gt;Pre-Commit&lt;/h3&gt;
+&lt;p&gt;Githook의 Pre-commit을 사용하면 협업에서 큰 도움이 됩니다.&lt;br&gt;
+디버깅 지옥에서 벗어 날 수 있는 좋은 방법 입니다.&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;기능 리스트
+&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;go.mod&lt;/code&gt; replace 경로 자동 주석&lt;br&gt;
+로컬에서 개발하다가 원격으로 커밋할 때 가벼운 맘으로 푸시 했다가,&lt;br&gt;
+팀원들에게 디버깅 지옥을 선사한 적 있었나요?&lt;br&gt;
+항상 경각심을 가져야 합니다&amp;hellip;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;혹시나 하는 에러 사태를 방지하기 위해 pre-commit을 통해 go 모듈의 경로를 로컬에서 리모트로 바꿔는 명령을 실행하게 하는게 좋습니다.&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;pre-commit 생성
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-shell" data-lang="shell"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#75715e"&gt;#!/bin/bash
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#75715e"&gt;# Git 프로젝트 루트 경로 가져오기&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;GIT_ROOT&lt;span style="color:#f92672"&gt;=&lt;/span&gt;&lt;span style="color:#66d9ef"&gt;$(&lt;/span&gt;git rev-parse --show-toplevel&lt;span style="color:#66d9ef"&gt;)&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;GO_MOD_FILE&lt;span style="color:#f92672"&gt;=&lt;/span&gt;&lt;span style="color:#e6db74"&gt;&amp;#34;&lt;/span&gt;$GIT_ROOT&lt;span style="color:#e6db74"&gt;/go.mod&amp;#34;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#66d9ef"&gt;if&lt;/span&gt; &lt;span style="color:#f92672"&gt;[&lt;/span&gt; ! -f &lt;span style="color:#e6db74"&gt;&amp;#34;&lt;/span&gt;$GO_MOD_FILE&lt;span style="color:#e6db74"&gt;&amp;#34;&lt;/span&gt; &lt;span style="color:#f92672"&gt;]&lt;/span&gt;; &lt;span style="color:#66d9ef"&gt;then&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; echo &lt;span style="color:#e6db74"&gt;&amp;#34;❌ go.mod 파일을 찾을 수 없습니다!&amp;#34;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; exit &lt;span style="color:#ae81ff"&gt;1&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#66d9ef"&gt;fi&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;echo &lt;span style="color:#e6db74"&gt;&amp;#34;🔍 go.mod 수정 중...&amp;#34;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#75715e"&gt;# OS 확인 (macOS vs Linux)&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#66d9ef"&gt;if&lt;/span&gt; &lt;span style="color:#f92672"&gt;[[&lt;/span&gt; &lt;span style="color:#e6db74"&gt;&amp;#34;&lt;/span&gt;$OSTYPE&lt;span style="color:#e6db74"&gt;&amp;#34;&lt;/span&gt; &lt;span style="color:#f92672"&gt;==&lt;/span&gt; &lt;span style="color:#e6db74"&gt;&amp;#34;darwin&amp;#34;&lt;/span&gt;* &lt;span style="color:#f92672"&gt;]]&lt;/span&gt;; &lt;span style="color:#66d9ef"&gt;then&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; SED_OPT&lt;span style="color:#f92672"&gt;=&lt;/span&gt;&lt;span style="color:#e6db74"&gt;&amp;#34;-i &amp;#39;&amp;#39;&amp;#34;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#66d9ef"&gt;else&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; SED_OPT&lt;span style="color:#f92672"&gt;=&lt;/span&gt;&lt;span style="color:#e6db74"&gt;&amp;#34;-i&amp;#34;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#66d9ef"&gt;fi&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#75715e"&gt;# 1️⃣ `replace(...)` 블록이 주석 처리되지 않았다면 주석 추가&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#66d9ef"&gt;if&lt;/span&gt; ! grep -q &lt;span style="color:#e6db74"&gt;&amp;#34;^[[:space:]]*//[[:space:]]*replace(&amp;#34;&lt;/span&gt; &lt;span style="color:#e6db74"&gt;&amp;#34;&lt;/span&gt;$GO_MOD_FILE&lt;span style="color:#e6db74"&gt;&amp;#34;&lt;/span&gt;; &lt;span style="color:#66d9ef"&gt;then&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; sed $SED_OPT &lt;span style="color:#e6db74"&gt;&amp;#39;/^[[:space:]]*replace(/, /^[[:space:]]*)/ s|^|// |&amp;#39;&lt;/span&gt; &lt;span style="color:#e6db74"&gt;&amp;#34;&lt;/span&gt;$GO_MOD_FILE&lt;span style="color:#e6db74"&gt;&amp;#34;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; echo &lt;span style="color:#e6db74"&gt;&amp;#34;✅ replace(...) 블록이 주석 처리되었습니다.&amp;#34;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#66d9ef"&gt;else&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; echo &lt;span style="color:#e6db74"&gt;&amp;#34;✅ replace(...) 블록이 이미 주석 처리되어 있습니다.&amp;#34;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#66d9ef"&gt;fi&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#75715e"&gt;# 2️⃣ 변경 사항을 git에 추가&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;git add &lt;span style="color:#e6db74"&gt;&amp;#34;&lt;/span&gt;$GO_MOD_FILE&lt;span style="color:#e6db74"&gt;&amp;#34;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;echo &lt;span style="color:#e6db74"&gt;&amp;#34;✅ go.mod 파일이 자동으로 수정되었습니다.&amp;#34;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/li&gt;
+&lt;li&gt;실행 권한 변경
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-shell" data-lang="shell"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;$ chmod +x .git/hooks/pre-commit
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;정상적으로 동작이 되는지 확인하고 싶으면 직접 실행해 보는것도 좋습니다.&lt;br&gt;
+직접 Git 명령어로 커밋 할때만 echo로 작성된 안내메시지가 나오니까 Vscode같은 IDE를 통해 커밋하시면 메세지는 안나옵니다.&lt;/p&gt;
+&lt;/details&gt;</description></item></channel></rss>

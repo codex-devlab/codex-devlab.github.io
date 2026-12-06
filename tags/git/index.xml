@@ -1,67 +1,71 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Git on CodeXlog</title><link>https://codex-devlab.github.io/tags/git/</link><description>Recent content in Git on CodeXlog</description><generator>Hugo -- gohugo.io</generator><language>ko</language><lastBuildDate>Mon, 11 Jun 2018 08:12:43 +0500</lastBuildDate><atom:link href="https://codex-devlab.github.io/tags/git/index.xml" rel="self" type="application/rss+xml"/><item><title>Git 설치 및 초기설정</title><link>https://codex-devlab.github.io/posts/os/sub-window/window-git-setting/</link><pubDate>Mon, 11 Jun 2018 08:12:43 +0500</pubDate><guid>https://codex-devlab.github.io/posts/os/sub-window/window-git-setting/</guid><description>&lt;blockquote>
-&lt;p>사실 이제는 WSL이 너무 잘되어 있어서 굳이 쓸 필요는 없어요!
-하지만, 간혹 제한적인 환경에서는 가볍고 사용하기 편한 Git Bash 추천드립니다!&lt;/p>&lt;/blockquote>
-&lt;blockquote>
-&lt;p>Window 환경에서의 설정이에요. MinGW를 쓰는 Git bash를 사용했습니다.
-&lt;a href="https://gitforwindows.org/" target="_blank" rel="noopener">Git for Window&lt;/a>&lt;/p>&lt;/blockquote>
-&lt;p>다들 Git-Hub를 사용해보려 하는데 힘든 부분들이 많죠?ㅠㅠ&lt;/p>
-&lt;p>저도 처음 접할때는 어떻게 동작하는지도 모르고 무작정 맨땅에 헤딩&amp;hellip;&lt;/p>
-&lt;p>아무튼 지금쯤 검색하셔서 들어오신거면, 깃허브에 가입은 완료 했고&lt;/p>
-&lt;p>아마 repository 까지는 생성 하셨을거 같아요.&lt;/p>
-&lt;p>이제 본격적으로 로컬에서 깃허브에 파일을 업로드 하는 방법을 포스팅 하려고 합니다.&lt;/p></description></item><item><title>Ubuntu &amp; OSX setting</title><link>https://codex-devlab.github.io/posts/os/sub-linux/debian-bases/ubuntu-setting/</link><pubDate>Fri, 01 Jun 2018 09:12:43 +0500</pubDate><guid>https://codex-devlab.github.io/posts/os/sub-linux/debian-bases/ubuntu-setting/</guid><description>&lt;ul>
-&lt;li>&lt;a href="#root">root&lt;/a>&lt;/li>
-&lt;li>&lt;a href="#fire-fox-update">Fire Fox Update&lt;/a>&lt;/li>
-&lt;li>&lt;a href="#git-installation-and-setting">GIT Installation and Setting&lt;/a>&lt;/li>
-&lt;li>&lt;a href="#git-multi-user-ssh-setting">Git multi user ssh setting&lt;/a>&lt;/li>
-&lt;li>&lt;a href="#autojump-installation">Autojump Installation&lt;/a>&lt;/li>
-&lt;li>&lt;a href="#vim-installation-and-setting">vim Installation and Setting&lt;/a>
-&lt;ul>
-&lt;li>&lt;a href="#vim-scheme">vim scheme&lt;/a>&lt;/li>
-&lt;li>&lt;a href="#vim-plugin-install">vim Plugin Install&lt;/a>&lt;/li>
-&lt;li>&lt;a href="#youcompleteme">youcompleteme&lt;/a>&lt;/li>
-&lt;li>&lt;a href="#airline">Airline&lt;/a>&lt;/li>
-&lt;li>&lt;a href="#ctag">ctag&lt;/a>&lt;/li>
-&lt;/ul>
-&lt;/li>
-&lt;li>&lt;a href="#mouse-setting">Mouse setting&lt;/a>&lt;/li>
-&lt;/ul>
-&lt;h2 id="root">root&lt;/h2>
-&lt;pre tabindex="0">&lt;code>$sudo passwd root
-&lt;/code>&lt;/pre>&lt;h2 id="fire-fox-update">Fire Fox Update&lt;/h2>
-&lt;div class="highlight">&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;">&lt;code class="language-shell" data-lang="shell">&lt;span style="display:flex;">&lt;span>$sudo apt-get firefox
-&lt;/span>&lt;/span>&lt;span style="display:flex;">&lt;span>$sudo apt-get update
-&lt;/span>&lt;/span>&lt;/code>&lt;/pre>&lt;/div>&lt;h2 id="git-installation-and-setting">GIT Installation and Setting&lt;/h2>
-&lt;div class="highlight">&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;">&lt;code class="language-shell" data-lang="shell">&lt;span style="display:flex;">&lt;span>설치
-&lt;/span>&lt;/span>&lt;span style="display:flex;">&lt;span>$sudo apt install git
-&lt;/span>&lt;/span>&lt;span style="display:flex;">&lt;span>
-&lt;/span>&lt;/span>&lt;span style="display:flex;">&lt;span>초기 설정
-&lt;/span>&lt;/span>&lt;span style="display:flex;">&lt;span>$git config --global user.name &lt;span style="color:#e6db74">&amp;#34;kimleepark&amp;#34;&lt;/span>
-&lt;/span>&lt;/span>&lt;span style="display:flex;">&lt;span>$git config --global user.email kimleepark@gmail
-&lt;/span>&lt;/span>&lt;span style="display:flex;">&lt;span>//$git config -l
-&lt;/span>&lt;/span>&lt;span style="display:flex;">&lt;span>
-&lt;/span>&lt;/span>&lt;span style="display:flex;">&lt;span>$ssh-keygen
-&lt;/span>&lt;/span>&lt;span style="display:flex;">&lt;span>//.ssh 폴더안에 id_rsa.pub 의 내용을 Github ssh에 등록해준다.
-&lt;/span>&lt;/span>&lt;span style="display:flex;">&lt;span>$git init
-&lt;/span>&lt;/span>&lt;span style="display:flex;">&lt;span>$git log
-&lt;/span>&lt;/span>&lt;span style="display:flex;">&lt;span>//git 작업 기록
-&lt;/span>&lt;/span>&lt;span style="display:flex;">&lt;span>$git status
-&lt;/span>&lt;/span>&lt;span style="display:flex;">&lt;span>//git 현재 현황&lt;span style="color:#f92672">(&lt;/span>add 되거나, 추적 가능한 파일 현황&lt;span style="color:#f92672">)&lt;/span>
-&lt;/span>&lt;/span>&lt;span style="display:flex;">&lt;span>$git add
-&lt;/span>&lt;/span>&lt;span style="display:flex;">&lt;span>//-u 업데이트된 항목을 추적해서 add함, --all,-A 폴더내 모든 항목을 add함
-&lt;/span>&lt;/span>&lt;span style="display:flex;">&lt;span>$git commit
-&lt;/span>&lt;/span>&lt;span style="display:flex;">&lt;span>$git push
-&lt;/span>&lt;/span>&lt;span style="display:flex;">&lt;span>//local -&amp;gt; remote 저장소로 이동
-&lt;/span>&lt;/span>&lt;span style="display:flex;">&lt;span>$git pull
-&lt;/span>&lt;/span>&lt;span style="display:flex;">&lt;span>//원격 저장소에 있는 변경 사항을 가져와서 merge함
-&lt;/span>&lt;/span>&lt;/code>&lt;/pre>&lt;/div>&lt;blockquote>
-&lt;p>&lt;a href="https://git-scm.com/book/ko/v1/%EC%8B%9C%EC%9E%91%ED%95%98%EA%B8%B0-Git-%EC%B5%9C%EC%B4%88-%EC%84%A4%EC%A0%95" target="_blank" rel="noopener">Git 시작하기&lt;/a> 를 참고 하시면서 작업 하시면 좋습니다.&lt;/p></description></item><item><title>Git Manual</title><link>https://codex-devlab.github.io/posts/dev/git-manual/</link><pubDate>Fri, 18 May 2018 08:12:43 +0500</pubDate><guid>https://codex-devlab.github.io/posts/dev/git-manual/</guid><description>&lt;h3 id="pre-commit">Pre-commit&lt;/h3>
-&lt;blockquote>
-&lt;p>Pre Commit의 동작은 Commit이 이루어지는 시점에 Commit이 완료 되기전에 해당 스크립트가 실행되는 방식입니다.&lt;br>
-&lt;code>$ git init&lt;/code> 혹은 저장소를 Clone받게 되면 경로에 &lt;code>.git/hooks&lt;/code>&lt;br>
-내부에 다양한 Hook이 있는걸 확인 할 수 있습니다.&lt;/p>&lt;/blockquote>
-&lt;p>Pre Commit을 사용하는 두 가지 방법이 있습니다.
-상세하게 따져본다면 git hook을 사용하는것은 동일하나,&lt;br>
-이를 관리하는 방법이 조금 상이합니다.&lt;/p>
-&lt;p>Pre Commit을 사용하는 이유는 몇가지가 있지만,&lt;br>
-가장 큰 목적은 동료와의 협업, Commit 관리, 오류 방지 등이 있다고 생각합니다.&lt;/p>
-&lt;p>예를 들어 Lint, Syntex Error 등이 해당 될 듯 합니다.&lt;/p></description></item></channel></rss>
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Git on CodeXlog</title><link>https://codex-devlab.github.io/tags/git/</link><description>Recent content in Git on CodeXlog</description><generator>Hugo -- gohugo.io</generator><language>ko</language><lastBuildDate>Mon, 11 Jun 2018 08:12:43 +0500</lastBuildDate><atom:link href="https://codex-devlab.github.io/tags/git/index.xml" rel="self" type="application/rss+xml"/><item><title>Git 설치 및 초기설정</title><link>https://codex-devlab.github.io/posts/os/sub-window/window-git-setting/</link><pubDate>Mon, 11 Jun 2018 08:12:43 +0500</pubDate><guid>https://codex-devlab.github.io/posts/os/sub-window/window-git-setting/</guid><description>&lt;blockquote&gt;
+&lt;p&gt;사실 이제는 WSL이 너무 잘되어 있어서 굳이 쓸 필요는 없어요!
+하지만, 간혹 제한적인 환경에서는 가볍고 사용하기 편한 Git Bash 추천드립니다!&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;blockquote&gt;
+&lt;p&gt;Window 환경에서의 설정이에요. MinGW를 쓰는 Git bash를 사용했습니다.
+&lt;a href="https://gitforwindows.org/" target="_blank" rel="noopener"&gt;Git for Window&lt;/a&gt;&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;다들 Git-Hub를 사용해보려 하는데 힘든 부분들이 많죠?ㅠㅠ&lt;/p&gt;
+&lt;p&gt;저도 처음 접할때는 어떻게 동작하는지도 모르고 무작정 맨땅에 헤딩&amp;hellip;&lt;/p&gt;
+&lt;p&gt;아무튼 지금쯤 검색하셔서 들어오신거면, 깃허브에 가입은 완료 했고&lt;/p&gt;
+&lt;p&gt;아마 repository 까지는 생성 하셨을거 같아요.&lt;/p&gt;
+&lt;p&gt;이제 본격적으로 로컬에서 깃허브에 파일을 업로드 하는 방법을 포스팅 하려고 합니다.&lt;/p&gt;</description></item><item><title>Ubuntu &amp; OSX setting</title><link>https://codex-devlab.github.io/posts/os/sub-linux/debian-bases/ubuntu-setting/</link><pubDate>Fri, 01 Jun 2018 09:12:43 +0500</pubDate><guid>https://codex-devlab.github.io/posts/os/sub-linux/debian-bases/ubuntu-setting/</guid><description>&lt;ul&gt;
+&lt;li&gt;&lt;a href="#root"&gt;root&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="#fire-fox-update"&gt;Fire Fox Update&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="#git-installation-and-setting"&gt;GIT Installation and Setting&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="#git-multi-user-ssh-setting"&gt;Git multi user ssh setting&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="#autojump-installation"&gt;Autojump Installation&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="#vim-installation-and-setting"&gt;vim Installation and Setting&lt;/a&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href="#vim-scheme"&gt;vim scheme&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="#vim-plugin-install"&gt;vim Plugin Install&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="#youcompleteme"&gt;youcompleteme&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="#airline"&gt;Airline&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="#ctag"&gt;ctag&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;&lt;a href="#mouse-setting"&gt;Mouse setting&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="root"&gt;root&lt;/h2&gt;
+&lt;pre tabindex="0"&gt;&lt;code&gt;$sudo passwd root
+&lt;/code&gt;&lt;/pre&gt;&lt;h2 id="fire-fox-update"&gt;Fire Fox Update&lt;/h2&gt;
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-shell" data-lang="shell"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;$sudo apt-get firefox
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;$sudo apt-get update
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h2 id="git-installation-and-setting"&gt;GIT Installation and Setting&lt;/h2&gt;
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-shell" data-lang="shell"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;설치
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;$sudo apt install git
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;초기 설정
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;$git config --global user.name &lt;span style="color:#e6db74"&gt;&amp;#34;kimleepark&amp;#34;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;$git config --global user.email kimleepark@gmail
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;//$git config -l
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;$ssh-keygen
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;//.ssh 폴더안에 id_rsa.pub 의 내용을 Github ssh에 등록해준다.
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;$git init
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;$git log
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;//git 작업 기록
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;$git status
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;//git 현재 현황&lt;span style="color:#f92672"&gt;(&lt;/span&gt;add 되거나, 추적 가능한 파일 현황&lt;span style="color:#f92672"&gt;)&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;$git add
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;//-u 업데이트된 항목을 추적해서 add함, --all,-A 폴더내 모든 항목을 add함
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;$git commit
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;$git push
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;//local -&amp;gt; remote 저장소로 이동
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;$git pull
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;//원격 저장소에 있는 변경 사항을 가져와서 merge함
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;blockquote&gt;
+&lt;p&gt;&lt;a href="https://git-scm.com/book/ko/v1/%EC%8B%9C%EC%9E%91%ED%95%98%EA%B8%B0-Git-%EC%B5%9C%EC%B4%88-%EC%84%A4%EC%A0%95" target="_blank" rel="noopener"&gt;Git 시작하기&lt;/a&gt; 를 참고 하시면서 작업 하시면 좋습니다.&lt;/p&gt;
+&lt;/blockquote&gt;</description></item><item><title>Git Manual</title><link>https://codex-devlab.github.io/posts/dev/git-manual/</link><pubDate>Fri, 18 May 2018 08:12:43 +0500</pubDate><guid>https://codex-devlab.github.io/posts/dev/git-manual/</guid><description>&lt;h3 id="pre-commit"&gt;Pre-commit&lt;/h3&gt;
+&lt;blockquote&gt;
+&lt;p&gt;Pre Commit의 동작은 Commit이 이루어지는 시점에 Commit이 완료 되기전에 해당 스크립트가 실행되는 방식입니다.&lt;br&gt;
+&lt;code&gt;$ git init&lt;/code&gt; 혹은 저장소를 Clone받게 되면 경로에 &lt;code&gt;.git/hooks&lt;/code&gt;&lt;br&gt;
+내부에 다양한 Hook이 있는걸 확인 할 수 있습니다.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;Pre Commit을 사용하는 두 가지 방법이 있습니다.
+상세하게 따져본다면 git hook을 사용하는것은 동일하나,&lt;br&gt;
+이를 관리하는 방법이 조금 상이합니다.&lt;/p&gt;
+&lt;p&gt;Pre Commit을 사용하는 이유는 몇가지가 있지만,&lt;br&gt;
+가장 큰 목적은 동료와의 협업, Commit 관리, 오류 방지 등이 있다고 생각합니다.&lt;/p&gt;
+&lt;p&gt;예를 들어 Lint, Syntex Error 등이 해당 될 듯 합니다.&lt;/p&gt;</description></item></channel></rss>
