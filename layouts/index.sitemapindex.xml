@@ -13,4 +13,8 @@
     <loc>{{ "sitemap-categories.xml" | absURL }}</loc>
     <lastmod>{{ (index $latest 0).Lastmod | dateFormat "2006-01-02T15:04:05Z07:00" }}</lastmod>
   </sitemap>
+  <sitemap>
+    <loc>{{ "sitemap-pages.xml" | absURL }}</loc>
+    <lastmod>{{ (index $latest 0).Lastmod | dateFormat "2006-01-02T15:04:05Z07:00" }}</lastmod>
+  </sitemap>
 </sitemapindex>
