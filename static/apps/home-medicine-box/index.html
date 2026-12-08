@@ -4,7 +4,98 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<title>우리집 약장</title>
+<title>우리집 약장 - 상비약·영양제 재고와 유통기한 관리</title>
+<meta name="description" content="상비약·영양제 재고와 유통기한 D-day를 관리하고 살 것을 정리하는 무료 웹 도구. 기록은 내 브라우저에만 저장되고 백업 파일로 옮길 수 있습니다.">
+<link rel="canonical" href="https://codex-devlab.github.io/home-medicine-box/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CodeXlog">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="우리집 약장 - 상비약·영양제 재고와 유통기한 관리">
+<meta property="og:description" content="상비약·영양제 재고와 유통기한 D-day를 관리하고 살 것을 정리하는 무료 웹 도구. 기록은 내 브라우저에만 저장되고 백업 파일로 옮길 수 있습니다.">
+<meta property="og:url" content="https://codex-devlab.github.io/home-medicine-box/">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "우리집 약장",
+  "url": "https://codex-devlab.github.io/home-medicine-box/",
+  "description": "상비약·영양제 재고와 유통기한 D-day를 관리하고 살 것을 정리하는 무료 웹 도구. 기록은 내 브라우저에만 저장되고 백업 파일로 옮길 수 있습니다.",
+  "applicationCategory": "LifestyleApplication",
+  "operatingSystem": "Any",
+  "inLanguage": "ko",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "KRW"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "CodeXlog",
+    "url": "https://codex-devlab.github.io"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "기록은 어디에 저장되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "입력한 내용은 지금 쓰는 브라우저의 localStorage에만 저장되며 서버로 전송되지 않습니다. 같은 기기라도 다른 브라우저나 시크릿 모드에서는 기록이 보이지 않습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "다른 기기로 옮기려면 어떻게 하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "화면 아래 백업 영역에서 백업 파일 저장을 눌러 JSON 파일을 내려받은 뒤, 옮길 기기에서 같은 영역의 백업 불러오기로 파일을 선택하세요. 파일을 받기 어려운 환경이면 백업 내용 복사로 복사한 텍스트를 붙여 넣어도 됩니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "아이폰에서 기록이 사라질 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "아이폰 사파리는 오래 열지 않은 사이트의 저장 데이터를 지울 수 있습니다. 홈 화면에 추가해 두면 영향이 줄어들지만, 중요한 기록은 백업 파일로 따로 저장해 두는 것이 안전합니다. 최근 7일 동안 백업하지 않았다면 앱이 알려 줍니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "유통기한이 지난 약은 어떻게 버리나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "일반 쓰레기나 하수구에 버리지 말고 약국이나 보건소 등에 설치된 폐의약품 수거함에 넣으세요. 지역별 수거 장소는 가까운 약국이나 보건소에 문의하면 확인할 수 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "기본으로 들어 있는 약 6종은 무엇인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "일반 가정에서 흔히 갖춰 두는 해열진통제(아세트아미노펜), 종합감기약, 소화제, 상처 연고, 지사제, 비타민D입니다. 예시로 넣어 둔 항목이므로 필요 없으면 삭제하거나 내용을 수정해서 쓰세요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "이 앱이 복용 여부나 용량을 알려 주나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "아니요. 이 앱은 가지고 있는 약의 재고와 유통기한을 기록하는 용도이며 복용 판단을 대신하지 않습니다. 복용 전에는 약사나 의사와 상담하고, 성분이 겹치는 약은 함께 먹기 전에 성분표를 확인하세요."
+      }
+    }
+  ]
+}
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-FSLRPDG57K"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-FSLRPDG57K');</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4045415130790405" crossorigin="anonymous"></script>
 <style>
   :root{
     --paper:#F7F1E3; --paper-2:#FFFCF4; --paper-3:#F0E8D6;
@@ -297,6 +388,47 @@
     .brandmark,.cta,.btn.primary,.confirm .row .danger{color:#07201A}
     .buy-btn[aria-pressed="true"] .tick{color:#2C1009}
   }
+
+  /* ── top link / backup / info / footer ──────── */
+  .toplink{display:inline-block;margin:10px 0 0;font-size:12px;color:var(--ink-3);text-decoration:none;padding:4px 0}
+  .toplink:hover,.toplink:focus-visible{color:var(--emerald);text-decoration:underline}
+  .backup{margin:14px 0 0;border:1px solid var(--line);border-radius:14px;background:var(--paper-2)}
+  .backup>summary{list-style:none;cursor:pointer;min-height:48px;padding:12px 15px;display:flex;align-items:center;gap:8px;
+                  font-family:'Jua','Pretendard',sans-serif;font-size:15px;border-radius:14px}
+  .backup>summary::-webkit-details-marker{display:none}
+  .backup>summary::after{content:'+';margin-left:auto;font-family:'JetBrains Mono',monospace;color:var(--ink-3)}
+  .backup[open]>summary::after{content:'\2212'}
+  .backup>summary:focus-visible,.bk-btn:focus-visible,.bk-file:focus-within{outline:2px solid var(--emerald);outline-offset:2px}
+  .bk-body{padding:0 15px 15px}
+  .bk-body p{margin:0 0 10px;font-size:12px;color:var(--ink-2);line-height:1.55}
+  .bk-body h3{margin:14px 0 6px;font-size:13px}
+  .bk-row{display:flex;flex-wrap:wrap;gap:8px}
+  .bk-btn{flex:1 1 140px;min-height:46px;padding:0 12px;border-radius:12px;border:1px solid var(--line);background:transparent;
+          color:var(--ink);font:inherit;font-size:13.5px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;text-align:center}
+  .bk-btn.main{background:var(--emerald);border-color:var(--emerald);color:#FFFCF4}
+  .bk-file input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+  .bk-file{position:relative}
+  .bk-body textarea{display:block;width:100%;margin:8px 0;min-height:76px;padding:9px 11px;border:1px solid var(--line);border-radius:10px;
+                    background:var(--paper);color:var(--ink);font:inherit;font-size:12px;resize:vertical}
+  .bk-msg{margin:10px 0 0;font-size:12px;color:var(--emerald-2)}
+  .bk-msg.err{color:var(--coral)}
+  .bk-last{margin:10px 0 0;font-size:11px;color:var(--ink-3)}
+  .bk-hint{margin:14px 0 0;padding:9px 12px;border:1px solid var(--line);border-left:4px solid var(--amber);border-radius:10px;
+           background:var(--amber-wash);color:var(--ink-2);font-size:12px;line-height:1.5}
+  .info{margin:28px 0 0}
+  .info h2{font-family:'Jua','Pretendard',sans-serif;font-weight:400;font-size:18px;margin:0 0 10px}
+  .info h3{font-size:13.5px;margin:16px 0 5px}
+  .info p,.info li{font-size:13px;color:var(--ink-2);line-height:1.65}
+  .info p{margin:0}
+  .info ol{margin:0;padding-left:20px}
+  .info li{margin:0 0 6px}
+  .info section+section{margin-top:26px}
+  .site-foot{margin:28px 0 0;padding:16px 0 0;border-top:2px dashed var(--line);text-align:center}
+  .site-foot nav{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 14px}
+  .site-foot a{color:var(--ink-2);font-size:12px;text-decoration:none;padding:6px 0}
+  .site-foot a:hover,.site-foot a:focus-visible{color:var(--emerald);text-decoration:underline}
+  .site-foot p{margin:10px 2px 0;font-size:10.5px;color:var(--ink-3);line-height:1.6}
+  @media (prefers-color-scheme: dark){.bk-btn.main{color:#07201A}}
 </style>
 </head>
 <body>
@@ -315,6 +447,7 @@
 </header>
 
 <main class="wrap">
+  <a class="toplink" href="https://codex-devlab.github.io/">&larr; CodeXlog</a>
   <section class="stats" aria-label="약장 요약">
     <div class="stat"><span class="k">전체</span><span class="v"><span id="s-total">4</span><i>종</i></span></div>
     <div class="stat buy"><span class="k">이번에 살 것</span><span class="v"><span id="s-buy">4</span><i>종</i></span></div>
@@ -367,7 +500,71 @@
     <p class="receipt-note">복사한 목록을 메모장이나 메신저에 붙여 넣으세요</p>
   </section>
 
+
+  <p class="bk-hint" id="bkHint" hidden>최근 7일 동안 백업하지 않았어요. 아이폰 사파리는 오래 열지 않은 사이트의 기록을 지울 수 있으니 백업 파일을 저장해 두세요.</p>
+  <details class="backup" id="backup">
+    <summary>백업 · 복원</summary>
+    <div class="bk-body">
+      <p>기록은 이 브라우저 안에만 저장돼요. 백업 파일을 저장해 두면 기기를 바꾸거나 브라우저 데이터가 지워져도 다시 불러올 수 있습니다.</p>
+      <div class="bk-row">
+        <button type="button" class="bk-btn main" id="bkSave">백업 파일 저장</button>
+        <button type="button" class="bk-btn" id="bkCopy">백업 내용 복사</button>
+      </div>
+      <p class="bk-last" id="bkLast">아직 백업한 기록이 없어요.</p>
+      <h3>백업 불러오기</h3>
+      <p>불러오면 지금 저장된 기록이 백업 내용으로 바뀝니다.</p>
+      <div class="bk-row">
+        <label class="bk-btn bk-file" for="bkFile">백업 파일 선택<input type="file" id="bkFile" accept=".json,application/json"></label>
+      </div>
+      <label for="bkPaste" class="bk-last">파일을 받을 수 없다면 복사한 백업 내용을 붙여 넣으세요.</label>
+      <textarea id="bkPaste" rows="3" spellcheck="false" autocomplete="off" placeholder="백업 내용 붙여넣기"></textarea>
+      <div class="bk-row"><button type="button" class="bk-btn" id="bkPasteGo">붙여넣은 내용으로 불러오기</button></div>
+      <p class="bk-msg" id="bkMsg" role="status" aria-live="polite" hidden></p>
+    </div>
+  </details>
+
   <p class="foot-note">이 약장은 집에 있는 약을 기록해 두는 용도예요.<br>복용 전 약사·의사와 상담하고, 유통기한이 지난 약은 버려 주세요.</p>
+
+  <section class="info" aria-labelledby="usage-h">
+    <section>
+      <h2 id="usage-h">사용법</h2>
+      <ol>
+        <li>약 카드를 눌러 펼치고 유통기한과 복용자, 메모를 입력합니다. 입력하면 바로 저장되고, 유통기한은 D-day로 표시됩니다(30일 이내는 강조, 지난 약은 만료).</li>
+        <li>카드에서 재고 상태를 여유, 거의 다 씀, 없음 중에서 고릅니다. 위쪽 요약에서 재고가 부족한 약의 수를 볼 수 있습니다.</li>
+        <li>다 쓰거나 모자란 약은 이번에 살 것을 눌러 구매 목록에 담고, 아래 구매 목록 복사 버튼으로 복사해 메모장이나 메신저에 붙여 넣습니다.</li>
+        <li>약이 많아지면 검색창에 이름이나 성분을 입력하거나, 분류와 구매 여부 필터로 목록을 좁힙니다.</li>
+        <li>화면 아래 약 추가 버튼으로 새 약을 넣고, 필요 없는 기본 항목은 카드에서 삭제합니다.</li>
+        <li>기록이 쌓이면 백업 · 복원 영역에서 백업 파일을 저장해 두세요. 기기를 바꿀 때는 같은 영역에서 파일을 불러오면 됩니다.</li>
+      </ol>
+    </section>
+    <section aria-labelledby="faq-h">
+      <h2 id="faq-h">자주 묻는 질문</h2>
+      <h3>기록은 어디에 저장되나요?</h3>
+      <p>입력한 내용은 지금 쓰는 브라우저의 localStorage에만 저장되며 서버로 전송되지 않습니다. 같은 기기라도 다른 브라우저나 시크릿 모드에서는 기록이 보이지 않습니다.</p>
+      <h3>다른 기기로 옮기려면 어떻게 하나요?</h3>
+      <p>화면 아래 백업 영역에서 백업 파일 저장을 눌러 JSON 파일을 내려받은 뒤, 옮길 기기에서 같은 영역의 백업 불러오기로 파일을 선택하세요. 파일을 받기 어려운 환경이면 백업 내용 복사로 복사한 텍스트를 붙여 넣어도 됩니다.</p>
+      <h3>아이폰에서 기록이 사라질 수 있나요?</h3>
+      <p>아이폰 사파리는 오래 열지 않은 사이트의 저장 데이터를 지울 수 있습니다. 홈 화면에 추가해 두면 영향이 줄어들지만, 중요한 기록은 백업 파일로 따로 저장해 두는 것이 안전합니다. 최근 7일 동안 백업하지 않았다면 앱이 알려 줍니다.</p>
+      <h3>유통기한이 지난 약은 어떻게 버리나요?</h3>
+      <p>일반 쓰레기나 하수구에 버리지 말고 약국이나 보건소 등에 설치된 폐의약품 수거함에 넣으세요. 지역별 수거 장소는 가까운 약국이나 보건소에 문의하면 확인할 수 있습니다.</p>
+      <h3>기본으로 들어 있는 약 6종은 무엇인가요?</h3>
+      <p>일반 가정에서 흔히 갖춰 두는 해열진통제(아세트아미노펜), 종합감기약, 소화제, 상처 연고, 지사제, 비타민D입니다. 예시로 넣어 둔 항목이므로 필요 없으면 삭제하거나 내용을 수정해서 쓰세요.</p>
+      <h3>이 앱이 복용 여부나 용량을 알려 주나요?</h3>
+      <p>아니요. 이 앱은 가지고 있는 약의 재고와 유통기한을 기록하는 용도이며 복용 판단을 대신하지 않습니다. 복용 전에는 약사나 의사와 상담하고, 성분이 겹치는 약은 함께 먹기 전에 성분표를 확인하세요.</p>
+    </section>
+  </section>
+
+  <footer class="site-foot">
+    <nav aria-label="사이트 링크">
+      <a href="https://codex-devlab.github.io/">블로그 홈</a>
+      <a href="https://codex-devlab.github.io/about/">블로그 소개</a>
+      <a href="https://codex-devlab.github.io/privacy/">개인정보처리방침</a>
+      <a href="https://codex-devlab.github.io/phone-switch-calc/">폰 교체 손익계산기</a>
+      <a href="https://codex-devlab.github.io/baby-care-report/">아기 육아 리포트</a>
+    </nav>
+    <p>입력한 기록은 브라우저(localStorage)에만 저장되며 서버로 보내지 않습니다. 이 페이지에는 Google 광고와 방문 통계(Google Analytics)가 포함되어 있습니다.</p>
+  </footer>
+
 </main>
 
 <div class="dock">
@@ -479,6 +676,81 @@
   function writeJSON(key, val) {
     try { LS.setItem(key, JSON.stringify(val)); } catch (e) {}
   }
+
+  /* ───────────────────────── backup core ─────────────────────────
+     백업 대상: med_ 로 시작하는 모든 키. 단 med_probe(저장소 점검용)와
+     med_last_backup_at(마지막 백업 시각, 복원해도 바뀌지 않게)은 제외. */
+  /* BACKUP-CORE-START */
+  var BK_APP = 'home-medicine-box';
+  var BK_FORMAT = 1;
+  var BK_LAST_KEY = 'med_last_backup_at';
+  var BK_SKIP = { 'med_probe': 1, 'med_last_backup_at': 1 };
+
+  function lsKeys() {
+    var out = [], i, k;
+    if (typeof LS.length === 'number' && typeof LS.key === 'function') {
+      for (i = 0; i < LS.length; i++) { k = LS.key(i); if (k !== null) out.push(k); }
+    } else {
+      for (k in memStore) { if (Object.prototype.hasOwnProperty.call(memStore, k)) out.push(k); }
+    }
+    return out;
+  }
+  function dataKeys() {
+    return lsKeys().filter(function (k) { return k.indexOf('med_') === 0 && !BK_SKIP[k]; }).sort();
+  }
+  function buildBackup() {
+    var data = {};
+    dataKeys().forEach(function (k) { data[k] = LS.getItem(k); });
+    return { app: BK_APP, format: BK_FORMAT, exportedAt: new Date().toISOString(), data: data };
+  }
+  function countItems(data) {
+    var n = 0, k, v;
+    for (k in data) {
+      if (!Object.prototype.hasOwnProperty.call(data, k) || k.indexOf('med_item_') !== 0) continue;
+      try { v = JSON.parse(data[k]); } catch (e) { v = null; }
+      if (v && typeof v === 'object' && !v.deleted) n++;
+    }
+    return n;
+  }
+  function currentData() {
+    var d = {};
+    dataKeys().forEach(function (k) { d[k] = LS.getItem(k); });
+    return d;
+  }
+  /* 성공하면 { ok:true, data }, 실패하면 { ok:false, error } */
+  function parseBackup(text) {
+    var obj, k, data = {};
+    try { obj = JSON.parse(text); } catch (e) { return { ok: false, error: '백업 내용을 읽을 수 없어요. 파일이 깨졌거나 JSON 형식이 아닙니다.' }; }
+    if (!obj || typeof obj !== 'object' || Array.isArray(obj) || obj.app !== BK_APP) {
+      return { ok: false, error: '우리집 약장 백업 파일이 아니에요.' };
+    }
+    if (obj.format !== BK_FORMAT) return { ok: false, error: '지원하지 않는 백업 형식이에요. (format ' + obj.format + ')' };
+    if (!obj.data || typeof obj.data !== 'object' || Array.isArray(obj.data)) {
+      return { ok: false, error: '백업 파일에 data 항목이 없어요.' };
+    }
+    for (k in obj.data) {
+      if (!Object.prototype.hasOwnProperty.call(obj.data, k)) continue;
+      if (k.indexOf('med_') !== 0) return { ok: false, error: '알 수 없는 키가 들어 있어요: ' + k };
+      if (typeof obj.data[k] !== 'string') return { ok: false, error: '값 형식이 올바르지 않아요: ' + k };
+      if (!BK_SKIP[k]) data[k] = obj.data[k];
+    }
+    return { ok: true, data: data };
+  }
+  function applyBackup(data) {
+    var k;
+    dataKeys().forEach(function (key) { LS.removeItem(key); });
+    for (k in data) { if (Object.prototype.hasOwnProperty.call(data, k)) LS.setItem(k, data[k]); }
+  }
+  function lastBackupAt() {
+    var t = Date.parse(LS.getItem(BK_LAST_KEY) || '');
+    return isNaN(t) ? null : t;
+  }
+  function needBackupHint(nowMs) {
+    if (!dataKeys().length) return false;
+    var t = lastBackupAt();
+    return t === null || nowMs - t > 7 * 24 * 60 * 60 * 1000;
+  }
+  /* BACKUP-CORE-END */
 
   /* ───────────────────────── seed ───────────────────────── */
   var SEED = [
@@ -1221,6 +1493,103 @@
       window.prompt('구매 목록', text);
     }
   });
+
+  /* ── 백업 · 복원 UI ───────────────────────── */
+  var bkMsg = document.getElementById('bkMsg');
+  var bkHint = document.getElementById('bkHint');
+  var bkLast = document.getElementById('bkLast');
+  var bkPaste = document.getElementById('bkPaste');
+  var bkFile = document.getElementById('bkFile');
+
+  function bkSay(msg, isErr) {
+    bkMsg.textContent = msg;
+    bkMsg.className = 'bk-msg' + (isErr ? ' err' : '');
+    bkMsg.hidden = false;
+  }
+  function bkRefresh() {
+    var t = lastBackupAt();
+    bkLast.textContent = t === null
+      ? '아직 백업한 기록이 없어요.'
+      : '마지막 백업: ' + new Date(t).getFullYear() + '.' + pad(new Date(t).getMonth() + 1) + '.' + pad(new Date(t).getDate()) +
+        ' ' + pad(new Date(t).getHours()) + ':' + pad(new Date(t).getMinutes());
+    bkHint.hidden = !needBackupHint(Date.now());
+  }
+  function bkMarkDone() {
+    try { LS.setItem(BK_LAST_KEY, new Date().toISOString()); } catch (e) {}
+    bkRefresh();
+  }
+
+  document.getElementById('bkSave').addEventListener('click', function () {
+    var d = new Date();
+    var name = 'home-medicine-box-backup-' + d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate()) + '.json';
+    var blob = new Blob([JSON.stringify(buildBackup(), null, 2)], { type: 'application/json' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url; a.download = name; a.style.display = 'none';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+    bkMarkDone();
+    bkSay('백업 파일을 저장했어요. 내려받기가 안 되면 ‘백업 내용 복사’를 써 보세요.');
+  });
+
+  document.getElementById('bkCopy').addEventListener('click', function () {
+    var text = JSON.stringify(buildBackup());
+    function done() { bkMarkDone(); bkSay('백업 내용을 복사했어요. 메모 앱 등에 붙여 넣어 보관하세요.'); }
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      if (ok) done(); else window.prompt('백업 내용 (전체 선택 후 복사)', text);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, fallback);
+    } else {
+      fallback();
+    }
+  });
+
+  function bkRestore(text) {
+    var res = parseBackup(text);
+    if (!res.ok) { bkSay(res.error, true); return; }
+    var cur = countItems(currentData()), nxt = countItems(res.data);
+    if (!window.confirm('지금 저장된 기록을 모두 지우고 백업 내용으로 바꿉니다.\n\n현재 기록: ' + cur + '개\n백업 기록: ' + nxt + '개\n\n계속할까요?')) {
+      bkSay('불러오기를 취소했어요.');
+      return;
+    }
+    try {
+      applyBackup(res.data);
+    } catch (e) {
+      bkSay('저장 공간 문제로 일부만 복원됐을 수 있어요. 백업을 다시 불러와 보세요.', true);
+      loadItems(); render(); bkRefresh();
+      return;
+    }
+    loadItems();
+    render();
+    bkRefresh();
+    bkPaste.value = '';
+    bkSay('백업에서 ' + nxt + '개 기록을 불러왔어요.');
+  }
+
+  bkFile.addEventListener('change', function () {
+    var f = bkFile.files && bkFile.files[0];
+    if (!f) return;
+    var r = new FileReader();
+    r.onload = function () { bkRestore(String(r.result)); bkFile.value = ''; };
+    r.onerror = function () { bkSay('파일을 읽지 못했어요.', true); bkFile.value = ''; };
+    r.readAsText(f);
+  });
+  document.getElementById('bkPasteGo').addEventListener('click', function () {
+    if (!bkPaste.value.trim()) { bkSay('붙여넣은 백업 내용이 없어요.', true); return; }
+    bkRestore(bkPaste.value);
+  });
+
+  bkRefresh();
 
 })();
 </script>
