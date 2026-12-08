@@ -54,6 +54,7 @@ outputs:
     - SitemapPosts
     - SitemapTags
     - SitemapCategories
+    - SitemapPages
 
 # Enable global emoji support
 enableEmoji: true
@@ -88,6 +89,12 @@ outputFormats:
     baseName: "sitemap-categories"
     isPlainText: true
     notAlternative: true
+  # 첫 화면, 글이 아닌 페이지(/about/, /privacy/), 웹앱(static/apps -> /<name>/)
+  SitemapPages:
+    mediaType: "application/xml"
+    baseName: "sitemap-pages"
+    isPlainText: true
+    notAlternative: true
 
 frontmatter:
   lastmod:
@@ -102,6 +109,11 @@ params:
   naver_verification: "b2524fe501f608ead516ec8070aeb765b091b2f1"
   google_verification: "EKpWUHeRAlcAGBCXOjr_mjGQb7GKLHDq4MjEIBbrfUc"
   seoTemplate: "custom-seo.html"  # 사이트에서 사용하고 싶은 SEO 템플릿, 없으면 fallback
+  # sitemap-pages.xml 에 넣을 웹앱 경로 (static/apps/<name>/index.html)
+  webApps:
+  - /phone-switch-calc/
+  - /baby-care-report/
+  - /home-medicine-box/
   adsense:
     client: "ca-pub-4045415130790405"  # Google AdSense 게시자 ID (layouts/partials/analytics.html)
 
