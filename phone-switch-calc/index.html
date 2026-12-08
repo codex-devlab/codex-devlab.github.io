@@ -5,6 +5,97 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <title>폰 교체 손익계산기 — 24개월 총액 비교</title>
+<meta name="description" content="기기변경, 번호이동, 자급제+알뜰폰, 기존폰+알뜰폰 경로를 기기값·요금·위약금·결합 할인 손실까지 합쳐 24개월 총액으로 비교하는 무료 계산기입니다.">
+<link rel="canonical" href="https://codex-devlab.github.io/phone-switch-calc/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CodeXlog">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="폰 교체 손익계산기 — 24개월 총액 비교">
+<meta property="og:description" content="기기변경, 번호이동, 자급제+알뜰폰, 기존폰+알뜰폰 경로를 기기값·요금·위약금·결합 할인 손실까지 합쳐 24개월 총액으로 비교하는 무료 계산기입니다.">
+<meta property="og:url" content="https://codex-devlab.github.io/phone-switch-calc/">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "폰 교체 손익계산기",
+  "url": "https://codex-devlab.github.io/phone-switch-calc/",
+  "description": "기기변경, 번호이동, 자급제+알뜰폰, 기존폰+알뜰폰 경로를 기기값·요금·위약금·결합 할인 손실까지 합쳐 24개월 총액으로 비교하는 무료 계산기입니다.",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "inLanguage": "ko",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "KRW"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "CodeXlog",
+    "url": "https://codex-devlab.github.io"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "기본값은 실제 통신사·매장 조건인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "아닙니다. 기기값, 요금제, 알뜰폰 요금 등 화면의 기본값은 특정 개인이나 매장의 조건이 아닌 예시입니다. 매장에서 받은 견적과 현재 청구액으로 바꿔 넣어야 의미 있는 결과가 나옵니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "입력한 값은 어디에 저장되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "입력값은 사용 중인 브라우저의 localStorage에만 저장되며 서버로 전송되지 않습니다. 브라우저 데이터를 지우거나 다른 기기·브라우저에서 열면 값이 초기화됩니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "해지 위약금은 어떻게 확인하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "통신사 앱이나 고객센터(휴대폰 114)에서 오늘 해지 기준 금액을 조회해 입력하세요. 같은 통신사 기기변경 시 위약금이 유예 또는 면제되는 경우에는 해당 스위치를 켜면 기기변경 경로에서만 위약금이 빠집니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "알뜰폰 요금은 어떻게 반영되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "알뜰폰 월 요금 슬라이더(3,000원~60,000원)에서 고른 금액이 자급제+알뜰폰, 기존폰+알뜰폰 두 경로에 24개월 동안 동일하게 적용됩니다. 프로모션으로 요금이 중간에 바뀌는 경우에는 24개월 평균에 가까운 금액을 넣으세요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "결합 할인이 끊기면 어떻게 계산하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "가족결합, 인터넷 결합, 구독 할인이 회선을 옮기면 끊기는 경우 그 월 금액을 월 할인 손실에 넣으면 번호이동과 알뜰폰 경로에 24개월분이 더해집니다. 같은 통신사 기기변경과 현상유지에는 적용되지 않으며, 모르면 0으로 두면 됩니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "페이백이나 지원금은 어떻게 넣나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "페이백은 지급 지연이나 미지급 위험이 있어 반영하지 않는 것을 권장합니다. 지원금과 선택약정 할인은 별도 입력칸이 없으므로 매장에서 받은 견적(현금완납가)과 실제 청구 요금에 이미 반영된 값을 넣으세요."
+      }
+    }
+  ]
+}
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-FSLRPDG57K"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-FSLRPDG57K');</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4045415130790405" crossorigin="anonymous"></script>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{
@@ -228,11 +319,28 @@ a.btn{
 table.sise tr.grp th{background:var(--bg);color:var(--ink3);font-size:11px;letter-spacing:.04em;text-align:left;padding-top:10px}
 table.sise td b.med{color:var(--ink)}
 table.sise td small.wrap{white-space:normal}
+
+/* ---------- info / footer ---------- */
+.backlink{display:inline-block;font-size:12px;font-weight:600;color:var(--ink3);text-decoration:none;margin-bottom:6px}
+.backlink:hover{color:var(--accent)}
+.info-sec{margin-top:12px}
+.info-sec h3{margin:0;font-size:15px;font-weight:800;letter-spacing:-.02em}
+.info-sec ol,.info-sec p{margin:8px 0 0;font-size:13px;color:var(--ink2);line-height:1.65}
+.info-sec ol{padding-left:20px}
+.info-sec li{margin:4px 0}
+.faq dt{font-size:13px;font-weight:700;color:var(--ink);margin-top:12px}
+.faq dd{margin:4px 0 0;font-size:13px;color:var(--ink2);line-height:1.65}
+footer.site{margin-top:20px;padding:16px 0 4px;border-top:1px solid var(--line);font-size:12px;color:var(--ink3);line-height:1.6}
+footer.site nav{display:flex;flex-wrap:wrap;gap:4px 14px;margin-bottom:8px}
+footer.site a{color:var(--ink2);text-decoration:none;font-weight:600}
+footer.site a:hover{color:var(--accent);text-decoration:underline}
+footer.site p{margin:0}
 </style>
 </head>
 <body>
 
 <header class="top"><div class="wrap">
+  <a class="backlink" href="https://codex-devlab.github.io/">← CodeXlog</a>
   <h1>폰 교체 손익계산기</h1>
   <p>현재 요금·위약금·기기값·알뜰폰 요금을 넣고 24개월 총액으로 비교합니다 · 기본값은 예시이니 내 조건으로 바꿔 쓰세요</p>
 </div></header>
@@ -367,6 +475,57 @@ table.sise td small.wrap{white-space:normal}
 </section>
 
 </main>
+
+<div class="wrap">
+<section class="card info-sec" aria-labelledby="how-h">
+  <h3 id="how-h">사용법</h3>
+  <ol>
+    <li>손익계산기 탭의 기기 선택에서 바꾸려는 기종을 고르고, 자급제 구매가를 확인합니다. 목록에 없으면 직접 입력을 고릅니다.</li>
+    <li>알뜰폰 월 요금 슬라이더나 구간 버튼으로 쓸 알뜰폰 요금제의 월 요금을 맞춥니다.</li>
+    <li>내 현재 상태에 지금 청구되는 월 요금과 오늘 해지 기준 위약금을 넣습니다. 번호이동으로 끊기는 결합·구독 할인이 있으면 월 할인 손실에도 넣습니다.</li>
+    <li>경로별 조건에서 기기값을 매장에서 받은 견적(현금완납가)으로 바꾸고, 고가 요금제 유지 개월과 부가서비스 조건을 시세표에 맞게 조정합니다.</li>
+    <li>가장 저렴한 24개월 경로, 손익분기 개월, 누적 지출 추이와 시점별 누적 지출표를 확인합니다. 조건을 바꾸면 결과가 바로 다시 계산됩니다.</li>
+  </ol>
+</section>
+
+<section class="card info-sec" aria-labelledby="calc-h">
+  <h3 id="calc-h">계산 방식</h3>
+  <p>각 경로의 비용은 기기값, 유심비, 위약금, 요금제 합계, 부가서비스 합계, 월 할인 손실을 24개월 기준으로 더한 값입니다.</p>
+  <p>요금제 합계는 고가 요금제를 유지 개월 동안, 그 이후는 하향 요금제로 계산합니다. 부가서비스는 부가 유지 개월까지만, 월 할인 손실은 매월 더합니다. 알뜰폰 경로는 선택한 월 요금을 24개월 동안 그대로 적용합니다.</p>
+  <p class="mono" style="font-size:12px">경로 비용(m개월) = 기기값 + 유심비 + 위약금 + 고가요금제 × min(m, 고가유지개월) + 하향요금제 × max(0, m − 고가유지개월) + 부가서비스 × min(m, 부가유지개월) + 월 할인손실 × m</p>
+</section>
+
+<section class="card info-sec" aria-labelledby="faq-h">
+  <h3 id="faq-h">자주 묻는 질문</h3>
+  <dl class="faq" style="margin:0">
+    <dt>기본값은 실제 통신사·매장 조건인가요?</dt>
+    <dd>아닙니다. 기기값, 요금제, 알뜰폰 요금 등 화면의 기본값은 특정 개인이나 매장의 조건이 아닌 예시입니다. 매장에서 받은 견적과 현재 청구액으로 바꿔 넣어야 의미 있는 결과가 나옵니다.</dd>
+    <dt>입력한 값은 어디에 저장되나요?</dt>
+    <dd>입력값은 사용 중인 브라우저의 localStorage에만 저장되며 서버로 전송되지 않습니다. 브라우저 데이터를 지우거나 다른 기기·브라우저에서 열면 값이 초기화됩니다.</dd>
+    <dt>해지 위약금은 어떻게 확인하나요?</dt>
+    <dd>통신사 앱이나 고객센터(휴대폰 114)에서 오늘 해지 기준 금액을 조회해 입력하세요. 같은 통신사 기기변경 시 위약금이 유예 또는 면제되는 경우에는 해당 스위치를 켜면 기기변경 경로에서만 위약금이 빠집니다.</dd>
+    <dt>알뜰폰 요금은 어떻게 반영되나요?</dt>
+    <dd>알뜰폰 월 요금 슬라이더(3,000원~60,000원)에서 고른 금액이 자급제+알뜰폰, 기존폰+알뜰폰 두 경로에 24개월 동안 동일하게 적용됩니다. 프로모션으로 요금이 중간에 바뀌는 경우에는 24개월 평균에 가까운 금액을 넣으세요.</dd>
+    <dt>결합 할인이 끊기면 어떻게 계산하나요?</dt>
+    <dd>가족결합, 인터넷 결합, 구독 할인이 회선을 옮기면 끊기는 경우 그 월 금액을 월 할인 손실에 넣으면 번호이동과 알뜰폰 경로에 24개월분이 더해집니다. 같은 통신사 기기변경과 현상유지에는 적용되지 않으며, 모르면 0으로 두면 됩니다.</dd>
+    <dt>페이백이나 지원금은 어떻게 넣나요?</dt>
+    <dd>페이백은 지급 지연이나 미지급 위험이 있어 반영하지 않는 것을 권장합니다. 지원금과 선택약정 할인은 별도 입력칸이 없으므로 매장에서 받은 견적(현금완납가)과 실제 청구 요금에 이미 반영된 값을 넣으세요.</dd>
+  </dl>
+</section>
+
+<div class="callout warn"><b>계산 결과는 참고용입니다.</b> 실제 위약금, 할인, 요금은 통신사 고객센터(휴대폰 114)와 판매점에서 확인하세요.</div>
+
+<footer class="site">
+  <nav aria-label="CodeXlog 링크">
+    <a href="https://codex-devlab.github.io/">블로그 홈</a>
+    <a href="https://codex-devlab.github.io/about/">블로그 소개</a>
+    <a href="https://codex-devlab.github.io/privacy/">개인정보처리방침</a>
+    <a href="https://codex-devlab.github.io/baby-care-report/">아기 육아 리포트</a>
+    <a href="https://codex-devlab.github.io/home-medicine-box/">우리집 약장</a>
+  </nav>
+  <p>입력값은 브라우저(localStorage)에만 저장되고 서버로 보내지 않습니다. 이 페이지에는 Google 광고와 방문 통계(Google Analytics)가 포함되어 있습니다.</p>
+</footer>
+</div>
 
 <script>
 (function(){
