@@ -5,6 +5,97 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <title>아기 육아 리포트</title>
+<meta name="description" content="분유·수면·기저귀·터미타임 기록을 최근 7일과 그 앞 7일로 비교해 보여주는 무료 육아 기록 리포트입니다. 가입 없이 브라우저에 저장되고 CSV로 백업할 수 있어요.">
+<link rel="canonical" href="https://codex-devlab.github.io/baby-care-report/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CodeXlog">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="아기 육아 리포트 - 분유·수면·기저귀 기록 비교 | CodeXlog">
+<meta property="og:description" content="분유·수면·기저귀·터미타임 기록을 최근 7일과 그 앞 7일로 비교해 보여주는 무료 육아 기록 리포트입니다. 가입 없이 브라우저에 저장되고 CSV로 백업할 수 있어요.">
+<meta property="og:url" content="https://codex-devlab.github.io/baby-care-report/">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "아기 육아 리포트",
+  "url": "https://codex-devlab.github.io/baby-care-report/",
+  "description": "분유·수면·기저귀·터미타임 기록을 최근 7일과 그 앞 7일로 비교해 보여주는 무료 육아 기록 리포트입니다. 가입 없이 브라우저에 저장되고 CSV로 백업할 수 있어요.",
+  "applicationCategory": "LifestyleApplication",
+  "operatingSystem": "Any",
+  "inLanguage": "ko",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "KRW"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "CodeXlog",
+    "url": "https://codex-devlab.github.io"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "기록은 어디에 저장되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "입력한 기록은 사용 중인 브라우저의 localStorage에만 저장되며, 서버로 보내지 않습니다. 같은 브라우저로 다시 열면 이어서 볼 수 있고, 브라우저 데이터를 지우면 기록도 함께 사라집니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "다른 기기로 옮기려면 어떻게 하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "기록 탭에서 '내 기록 내보내기'로 CSV 파일을 받은 뒤, 다른 기기에서 같은 페이지를 열고 'CSV 파일 선택' 또는 붙여 넣기로 불러오면 됩니다. 같은 날짜가 이미 있으면 불러온 값으로 덮어씁니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "아이폰에서 기록이 사라질 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "사파리는 일정 기간(보통 7일) 방문하지 않은 사이트의 저장 데이터를 지울 수 있습니다. 홈 화면에 추가해 쓰면 이 제한을 받지 않는 것으로 알려져 있지만, 브라우저 정책에 따라 달라질 수 있으니 정기적으로 CSV로 내보내 두는 것이 안전합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "평균 수치는 어떻게 계산되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "가장 최근에 기록한 날짜를 기준으로 그날까지 7일을 '최근 7일', 그 앞 7일을 '지난 7일'로 나눕니다. 각 기간에서 기록이 있는 날만 더해 기록 일수로 나눈 하루 평균이며, 1회량은 기간 총 분유량을 총 수유 횟수로 나눈 값입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "샘플 데이터는 무엇인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "처음 열었을 때 화면을 미리 볼 수 있도록 들어 있는 가상의 8일치 기록입니다. 실제 아이의 기록이 아니며, 기록 탭의 '모든 기록 지우기'로 지울 수 있습니다. 샘플을 지우지 않으면 평균에 함께 계산됩니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "항목을 비워 두고 저장해도 되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "가능합니다. 비워 둔 항목은 0으로 저장되고, 그 날짜는 기록이 있는 날로 평균에 들어갑니다. 아예 기록하지 않은 날은 입력하지 않으면 평균에서 빠집니다."
+      }
+    }
+  ]
+}
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-FSLRPDG57K"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-FSLRPDG57K');</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4045415130790405" crossorigin="anonymous"></script>
 <style>
   :root{
     color-scheme: light dark;
@@ -543,11 +634,32 @@
   .rt-wrap{overflow-x:auto;margin:0 -4px;padding:0 4px}
   .hint-line{margin:9px 0 0;font-size:10.5px;color:var(--muted);line-height:1.55}
   .empty-rec{padding:20px 0;text-align:center;color:var(--muted);font-size:12.5px}
+  /* ---------- v1.0.1 additions ---------- */
+  .backlink{display:inline-block;margin:14px 2px 0;font-size:11.5px;color:var(--muted);text-decoration:none;letter-spacing:-.01em}
+  .backlink:hover{color:var(--ink2);text-decoration:underline}
+  .info{margin-top:26px}
+  .info .gcard h2{font-family:var(--display);font-size:16px;font-weight:600;margin:0 0 10px;letter-spacing:-.03em;line-height:1.4}
+  .info ol{margin:0;padding:0 0 0 18px}
+  .info ol li{margin-bottom:9px;font-size:12.5px;line-height:1.66;color:var(--ink2);letter-spacing:-.02em;word-break:keep-all}
+  .info ol li:last-child{margin-bottom:0}
+  .info ol li b{color:var(--ink);font-weight:700}
+  .info .qa{margin:0 0 13px}
+  .info .qa:last-child{margin-bottom:0}
+  .info .qa h3{font-family:var(--body);font-size:13px;font-weight:700;margin:0 0 3px;color:var(--ink);letter-spacing:-.02em;line-height:1.5}
+  .info .qa p{margin:0;font-size:12.5px;line-height:1.66;color:var(--ink2);letter-spacing:-.02em;word-break:keep-all}
+  .info .callout{margin:0 0 13px}
+  .site-foot{margin:22px 2px 0;padding-top:16px;border-top:1px solid var(--line);font-size:11px;color:var(--muted);line-height:1.7}
+  .site-foot nav{display:flex;flex-wrap:wrap;gap:4px 14px;margin:0 0 8px}
+  .site-foot a{color:var(--ink2);text-decoration:none}
+  .site-foot a:hover{text-decoration:underline}
+  .site-foot p{margin:0}
 </style>
 </head>
 <body>
 
 <div class="shell">
+
+  <a class="backlink" href="https://codex-devlab.github.io/">&larr; CodeXlog</a>
 
   <header class="mast">
     <div class="mast-txt">
@@ -670,6 +782,7 @@
         <textarea id="csvText" rows="4" style="width:100%;margin-top:4px;font-family:var(--num);font-size:12px;padding:9px 10px;border-radius:10px;border:1px solid var(--line);background:var(--paper2);color:var(--ink)"></textarea>
       </div>
       <div class="btns"><button class="btn" type="button" id="csvPaste">붙여 넣은 내용 불러오기</button></div>
+      <p class="hint-line" id="backupHint" hidden>최근 7일 동안 내보내기를 하지 않았어요. 아이폰 사파리는 오래 열지 않은 사이트의 기록을 지울 수 있으니 CSV로 백업해 두세요.</p>
     </div>
 
     <div class="card">
@@ -728,6 +841,66 @@
     </div>
 
   </section>
+
+  <!-- ===================== 설명 ===================== -->
+  <div class="info">
+    <section class="gcard" aria-labelledby="howto-h">
+      <p class="kicker">사용법</p>
+      <h2 id="howto-h">처음 쓰는 순서</h2>
+      <ol>
+        <li><b>샘플 데이터 지우기.</b> 처음 열면 가상의 샘플 8일치가 들어 있습니다. 기록 탭 아래쪽 '모든 기록 지우기'를 누르면 샘플이 사라집니다. 샘플을 지우지 않고 기록을 저장하면 평균에 함께 계산됩니다.</li>
+        <li><b>아기 정보 입력.</b> 기록 탭에서 이름과 생년월일을 저장하면 화면 위쪽에 생후 일수가 표시됩니다. 생략해도 기록 비교는 쓸 수 있습니다.</li>
+        <li><b>하루 기록 입력.</b> 날짜를 고르고 분유 총량(mL)·수유 횟수·밤잠·낮잠(분)·소변과 대변 기저귀 횟수·터미타임(분)을 넣어 '기록 저장'을 누릅니다. 같은 날짜는 덮어씁니다. 쓰던 표가 있으면 CSV로 한 번에 불러올 수도 있습니다.</li>
+        <li><b>요약과 차트 보기.</b> 요약 탭에서 최근 7일과 그 앞 7일의 하루 평균을 비교하고, 수면·분유·기저귀 차트로 최근 21일의 흐름을 확인합니다.</li>
+        <li><b>CSV로 백업하고 기기 옮기기.</b> 기록 탭의 '내 기록 내보내기'로 CSV 파일을 저장해 두고, 다른 기기에서는 같은 페이지를 열어 'CSV 파일 선택'으로 불러옵니다.</li>
+      </ol>
+    </section>
+
+    <section class="gcard" aria-labelledby="faq-h">
+      <p class="kicker">FAQ</p>
+      <h2 id="faq-h">자주 묻는 질문</h2>
+      <div class="qa">
+        <h3>기록은 어디에 저장되나요?</h3>
+        <p>입력한 기록은 사용 중인 브라우저의 localStorage에만 저장되며, 서버로 보내지 않습니다. 같은 브라우저로 다시 열면 이어서 볼 수 있고, 브라우저 데이터를 지우면 기록도 함께 사라집니다.</p>
+      </div>
+      <div class="qa">
+        <h3>다른 기기로 옮기려면 어떻게 하나요?</h3>
+        <p>기록 탭에서 '내 기록 내보내기'로 CSV 파일을 받은 뒤, 다른 기기에서 같은 페이지를 열고 'CSV 파일 선택' 또는 붙여 넣기로 불러오면 됩니다. 같은 날짜가 이미 있으면 불러온 값으로 덮어씁니다.</p>
+      </div>
+      <div class="qa">
+        <h3>아이폰에서 기록이 사라질 수 있나요?</h3>
+        <p>사파리는 일정 기간(보통 7일) 방문하지 않은 사이트의 저장 데이터를 지울 수 있습니다. 홈 화면에 추가해 쓰면 이 제한을 받지 않는 것으로 알려져 있지만, 브라우저 정책에 따라 달라질 수 있으니 정기적으로 CSV로 내보내 두는 것이 안전합니다.</p>
+      </div>
+      <div class="qa">
+        <h3>평균 수치는 어떻게 계산되나요?</h3>
+        <p>가장 최근에 기록한 날짜를 기준으로 그날까지 7일을 '최근 7일', 그 앞 7일을 '지난 7일'로 나눕니다. 각 기간에서 기록이 있는 날만 더해 기록 일수로 나눈 하루 평균이며, 1회량은 기간 총 분유량을 총 수유 횟수로 나눈 값입니다.</p>
+      </div>
+      <div class="qa">
+        <h3>샘플 데이터는 무엇인가요?</h3>
+        <p>처음 열었을 때 화면을 미리 볼 수 있도록 들어 있는 가상의 8일치 기록입니다. 실제 아이의 기록이 아니며, 기록 탭의 '모든 기록 지우기'로 지울 수 있습니다. 샘플을 지우지 않으면 평균에 함께 계산됩니다.</p>
+      </div>
+      <div class="qa">
+        <h3>항목을 비워 두고 저장해도 되나요?</h3>
+        <p>가능합니다. 비워 둔 항목은 0으로 저장되고, 그 날짜는 기록이 있는 날로 평균에 들어갑니다. 아예 기록하지 않은 날은 입력하지 않으면 평균에서 빠집니다.</p>
+      </div>
+    </section>
+
+    <div class="callout">
+      <b>참고용 안내</b><br>
+      이 기록과 수치는 참고용입니다. 아이의 수유량, 수면, 건강에 대한 판단은 소아청소년과 의사와 상담해 결정하세요.
+    </div>
+  </div>
+
+  <footer class="site-foot">
+    <nav aria-label="CodeXlog 링크">
+      <a href="https://codex-devlab.github.io/">블로그 홈</a>
+      <a href="https://codex-devlab.github.io/about/">블로그 소개</a>
+      <a href="https://codex-devlab.github.io/privacy/">개인정보처리방침</a>
+      <a href="https://codex-devlab.github.io/phone-switch-calc/">폰 교체 손익계산기</a>
+      <a href="https://codex-devlab.github.io/home-medicine-box/">우리집 약장</a>
+    </nav>
+    <p>입력한 기록은 브라우저(localStorage)에만 저장되고 서버로 보내지 않습니다. 이 페이지에는 Google 광고와 방문 통계(Google Analytics)가 포함되어 있습니다.</p>
+  </footer>
 </div>
 
 <script>
@@ -735,6 +908,8 @@
   'use strict';
 
   var KEY = 'bcr_state_v1';
+  var EXPORT_KEY = 'bcr_last_export_at';
+  var BACKUP_MS = 7 * 86400000;
   var todayISO = isoOf(new Date());
 
   function isoOf(d){
@@ -1110,8 +1285,15 @@
     $('recTable').innerHTML = h;
   }
 
+  function renderBackup(){
+    var last = 0;
+    try{ last = Number(localStorage.getItem(EXPORT_KEY)) || 0; }catch(e){}
+    $('backupHint').hidden = !(S.records.length && !S.sample && Date.now() - last > BACKUP_MS);
+  }
+
   function renderAll(){
     renderHeader();
+    renderBackup();
     var P = periods();
     renderStrip(P);
     renderLead(P);
@@ -1215,7 +1397,11 @@
     document.body.appendChild(a); a.click();
     setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 500);
   }
-  $('csvExport').addEventListener('click', function(){ download('baby-records.csv', toCSV()); });
+  $('csvExport').addEventListener('click', function(){
+    download('baby-records.csv', toCSV());
+    try{ localStorage.setItem(EXPORT_KEY, String(Date.now())); }catch(e){}
+    renderBackup();
+  });
   $('csvTemplate').addEventListener('click', function(){
     download('baby-records-template.csv', HEADER + '\n' + todayISO + ',800,7,360,420,8,2,20');
   });
