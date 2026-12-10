@@ -1,0 +1,54 @@
+# 테마(customs_theme) i18n/ko.toml 에 없거나 어색한 항목만 덮어쓴다.
+# 나머지 항목은 테마 ko.toml 을 그대로 쓴다.
+
+[home]
+other = "홈"
+
+[posts]
+other = "글"
+
+[read]
+other = "읽기"
+
+[minute]
+one = "분"
+other = "분"
+
+[share_on]
+other = "공유하기"
+
+[contact_me]
+other = "연락처"
+
+[improve_this_page]
+other = "이 글 고치기 제안"
+
+[search]
+other = "검색"
+
+[more]
+other = "더 보기"
+
+[show_more]
+other = "더 보기"
+
+[show_less]
+other = "접기"
+
+[comments_javascript]
+other = "댓글을 보려면 JavaScript 를 켜 주세요."
+
+[comments_by]
+other = "댓글 제공:"
+
+[err_404]
+other = "찾으시는 페이지가 아직 없습니다."
+
+[related_posts]
+other = "관련 글"
+
+[web_apps]
+other = "웹앱"
+
+[web_apps_hint]
+other = "직접 만들어 쓰는 생활 웹앱도 둘러보세요."
