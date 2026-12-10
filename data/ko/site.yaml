@@ -1,10 +1,5 @@
-# Copyright Notice
-copyright: © 2024 Copyright.
-
-# A disclaimer notice for the footer. Make sure you have set "params.footer.disclaimer.enable: true" in your `config.yaml` file.
-disclaimer: "This theme is under MIT license. So, you can use it for non-commercial, commercial, or private uses.
-You can modify or distribute the theme without requiring any permission from the theme author.
-However, the theme author does not provide any warranty or takes any liability for any issue with the theme."
+# Copyright Notice (layouts/partials/footer.html 가 푸터 맨 아래에 표시)
+copyright: © 2026 CodeXlog
 
 # Meta description for your site.  This will help the search engines to find your site.
 description: Portfolio and personal blog of Codex.
@@ -20,11 +15,20 @@ description: Portfolio and personal blog of Codex.
 #   # if you set it to true, make sure you have set `footer.navigation.customMenus: true` in your config.yaml
 #   showOnFooter: false
 
+# 상단 메뉴: 홈 | 글(테마 블로그 링크) 태그 웹앱 소개
 customMenus:
-- name: Tags
+- name: 태그
   url: /tags/
   hideFromNavbar: false
   showOnFooter: true
+- name: 웹앱
+  url: /#apps
+  hideFromNavbar: false
+  showOnFooter: true
+- name: 소개
+  url: /about/
+  hideFromNavbar: false
+  showOnFooter: false
 - name: 블로그 소개
   url: /about/
   hideFromNavbar: true
