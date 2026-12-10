@@ -1,0 +1,40 @@
+{{/*
+  테마 comments/giscus.html 덮어쓰기.
+  테마 원본은 `with .giscus` 안에서 .Site.Language.Lang 를 읽어 nil 이 된다(블록 안의 . 은 설정 map).
+  site 전역 함수로 언어를 읽고, 사이트 다크모드 토글(data-theme)에 맞춰 giscus 테마를 바꾼다.
+*/}}
+{{ with .giscus }}
+<div class="giscus-wrap">
+<script src="https://giscus.app/client.js"
+        data-repo="{{ .repo }}"
+        data-repo-id="{{ .repoID }}"
+        data-category="{{ .category | default "General" }}"
+        data-category-id="{{ .categoryID }}"
+        data-mapping="{{ .map | default "pathname" }}"
+        data-strict="1"
+        data-reactions-enabled="{{ .reaction | default "1" }}"
+        data-emit-metadata="{{ .metadata | default "0" }}"
+        data-input-position="{{ .inputPosition | default "bottom" }}"
+        data-theme="{{ .theme | default "preferred_color_scheme" }}"
+        data-lang="{{ site.Language.Lang }}"
+        data-loading="lazy"
+        crossorigin="anonymous"
+        async>
+</script>
+</div>
+<script>
+  // 사이트 다크모드 토글(html[data-theme])이 바뀌면 giscus iframe 테마도 맞춘다
+  (function () {
+    function sync() {
+      var f = document.querySelector('iframe.giscus-frame');
+      if (!f) return;
+      var t = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+      f.contentWindow.postMessage({ giscus: { setConfig: { theme: t } } }, 'https://giscus.app');
+    }
+    new MutationObserver(sync).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+    window.addEventListener('message', function (e) {
+      if (e.origin === 'https://giscus.app') sync();
+    });
+  })();
+</script>
+{{ end }}
