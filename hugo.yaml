@@ -273,9 +273,8 @@ params:
             - left: \\[
               right: \\]
               display: true
-            - left: $
-              right: $
-              display: false
+            # 한 글자 $ 구분자는 뺐다. 글 카드 요약에 들어간 셸 변수($GO_MOD_FILE 등)를
+            # 수식으로 읽어 KaTeX auto-render 오류가 났다. 인라인 수식은 \( \) 를 쓴다.
             - left: \\(
               right: \\)
               display: false
