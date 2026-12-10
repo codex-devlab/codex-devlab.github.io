@@ -1,0 +1,41 @@
+{{/*
+  테마(customs_theme v4.7.5) get-hero.html 덮어쓰기.
+  - 테마 원본은 if 블록 안에서 `:=` 로 변수를 다시 선언해 리사이즈 결과가 버려지고,
+    2~5MB 원본 JPEG 가 글 상단과 모든 글 카드에 그대로 나갔다.
+  - 기본 이미지는 빌드마다 바뀌는 math.Rand 대신 글 주소 해시로 고른다(글마다 고정).
+*/}}
+
+{{/* 페이지 번들의 hero.* */}}
+{{ $heroImage := .Resources.GetMatch "hero.{jpg,jpeg,png,webp,gif,svg}" }}
+
+{{/* front matter hero: 페이지 번들 -> assets 순서로 찾는다 */}}
+{{ with .Params.hero }}
+  {{ $fromParam := $.Resources.Get . }}
+  {{ if not $fromParam }}
+    {{ $fromParam = resources.Get . }}
+  {{ end }}
+  {{ with $fromParam }}
+    {{ $heroImage = . }}
+  {{ end }}
+{{ end }}
+
+{{/* 기본 이미지: assets/images/rand_images 중 글 주소 해시로 하나 */}}
+{{ if not $heroImage }}
+  {{ $candidates := resources.Match "images/rand_images/*" }}
+  {{ with $candidates }}
+    {{ $idx := mod (hash.FNV32a $.RelPermalink) (len .) }}
+    {{ $heroImage = index . $idx }}
+  {{ end }}
+{{ end }}
+
+{{/* svg·gif 는 그대로, 나머지는 1200px webp 로 줄인다 */}}
+{{ $url := "" }}
+{{ with $heroImage }}
+  {{ if in (slice "svg" "svg+xml" "gif") .MediaType.SubType }}
+    {{ $url = .RelPermalink }}
+  {{ else }}
+    {{ $url = (.Resize "1200x webp q75").RelPermalink }}
+  {{ end }}
+{{ end }}
+
+{{ return $url }}

@@ -1,0 +1,29 @@
+{{/*
+  테마 get-author-image.html 덮어쓰기.
+  테마는 gif 를 리사이즈하지 않아 320x240 움직이는 gif(약 1.9MB)가 글마다 그대로 나갔다.
+  Hugo 는 움직이는 gif 도 Fit 할 수 있어 svg 만 빼고 줄인다.
+*/}}
+{{ $author:= hugo.Data.author }}
+{{ if (index hugo.Data site.Language.Lang).author }}
+  {{ $author = (index hugo.Data site.Language.Lang).author }}
+{{ end }}
+
+{{ $authorImage:= "/images/default-avatar.png" }}
+{{ if $author.image }}
+  {{ $authorImage = $author.image }}
+{{ end }}
+
+{{ if eq (printf "%T" .Params.author ) "maps.Params" }}
+  {{ with .Params.author }}
+    {{ if .image }}
+      {{ $authorImage = .image }}
+    {{ end }}
+  {{ end }}
+{{ end }}
+
+{{ $authorImage = resources.Get $authorImage }}
+{{ if and $authorImage (ne $authorImage.MediaType.SubType "svg") }}
+  {{ $authorImage = $authorImage.Fit "120x120 webp q75" }}
+{{ end }}
+
+{{ return $authorImage.RelPermalink }}
