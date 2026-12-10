@@ -1,0 +1,24 @@
+# 첫 화면 "웹앱" 섹션 (layouts/partials/sections/apps.html)
+# 글 하단 웹앱 안내 상자(layouts/partials/misc/post-footer.html)도 이 목록을 쓴다.
+section:
+  name: 웹앱
+  id: apps
+  enable: true
+  weight: 5
+  # 상단 메뉴의 "웹앱"은 data/ko/site.yaml customMenus 로 순서를 맞춘다
+  showOnNavbar: false
+  template: sections/apps.html
+
+apps:
+- name: 폰 교체 손익계산기
+  url: /phone-switch-calc/
+  icon: fas fa-mobile-alt
+  summary: 통신사 약정·자급제·알뜰폰의 24개월 총액을 한 화면에서 비교합니다.
+- name: 아기 육아 리포트
+  url: /baby-care-report/
+  icon: fas fa-baby
+  summary: 분유·수면·기저귀 기록을 모아 날짜별로 비교합니다.
+- name: 우리집 약장
+  url: /home-medicine-box/
+  icon: fas fa-first-aid
+  summary: 상비약 재고와 유통기한을 관리합니다.

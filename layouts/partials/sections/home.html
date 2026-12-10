@@ -1,0 +1,59 @@
+{{/*
+  테마 sections/home.html 덮어쓰기.
+  - 전체 화면 히어로 대신 낮은 히어로(높이는 assets/styles/override.scss)
+  - 제목은 사이트 이름, 부제는 author.subtitle. 타이핑 문구는 뺐다.
+  - 배경은 테마와 같은 크기별 리사이즈를 쓴다.
+*/}}
+{{ $author:= hugo.Data.author }}
+{{ if (index hugo.Data site.Language.Lang).author }}
+  {{ $author = (index hugo.Data site.Language.Lang).author }}
+{{ end }}
+
+{{ $backgroundImage:= "/images/default-background.jpg" }}
+{{ if site.Params.background }}
+  {{ $backgroundImage = site.Params.background }}
+{{ end }}
+
+{{ $authorImage:= "/images/default-avatar.png" }}
+{{ if $author.image }}
+  {{ $authorImage = $author.image }}
+{{ end }}
+{{ $authorImage = resources.Get $authorImage }}
+{{ if and $authorImage (ne $authorImage.MediaType.SubType "svg") }}
+  {{ $authorImage = $authorImage.Fit "148x148 webp q75" }}
+{{ end }}
+
+{{ $src := resources.Get $backgroundImage }}
+{{ $tiny := $src }}
+{{ $small := $src }}
+{{ $medium := $src }}
+{{ $large := $src }}
+{{ if gt $src.Width 500 }}{{ $tiny = $src.Resize "500x webp q75" }}{{ end }}
+{{ if gt $src.Width 800 }}{{ $small = $src.Resize "800x webp q75" }}{{ end }}
+{{ if gt $src.Width 1200 }}{{ $medium = $src.Resize "1200x webp q75" }}{{ end }}
+{{ if gt $src.Width 1600 }}{{ $large = $src.Resize "1600x webp q75" }}{{ end }}
+
+<div class="container-fluid home" id="home">
+  <style>
+    #homePageBackgroundImageDivStyled { background-image: url('{{ $tiny.RelPermalink }}'); }
+    @media (min-width: 500px) and (max-width: 800px) {
+      #homePageBackgroundImageDivStyled { background-image: url('{{ $small.RelPermalink }}'); }
+    }
+    @media (min-width: 801px) and (max-width: 1200px) {
+      #homePageBackgroundImageDivStyled { background-image: url('{{ $medium.RelPermalink }}'); }
+    }
+    @media (min-width: 1201px) {
+      #homePageBackgroundImageDivStyled { background-image: url('{{ $large.RelPermalink }}'); }
+    }
+  </style>
+  <div id="homePageBackgroundImageDivStyled" class="background container-fluid"></div>
+  <div class="container content text-center">
+    {{ with $authorImage }}
+    <img src="{{ .RelPermalink }}" class="rounded-circle mx-auto d-block img-fluid" alt="{{ site.Title }}" width="104" height="104" />
+    {{ end }}
+    <h1 class="greeting">{{ site.Title }}</h1>
+    {{ with $author.subtitle }}
+      <p class="greeting-subtitle">{{ . }}</p>
+    {{ end }}
+  </div>
+</div>

@@ -1,10 +1,11 @@
 # section information
 section:
-  name: About
+  name: 소개
   id: about
   enable: true
   weight: 1
-  showOnNavbar: true
+  # 상단 메뉴의 "소개"는 /about/ 페이지로 간다(data/ko/site.yaml customMenus)
+  showOnNavbar: false
   template: sections/about.html
 
 # your designation
@@ -12,8 +13,8 @@ designation: Software Engineer
 # your company information
 
 # a summary about you
-summary: '**CodeXlog is a technology blog** focused on real-world experiences in **DevOps and Cloud**, offering practical guides and insights for professional developers and engineers.
-Built from hands-on experience, **CodeXlog** shares **engineering knowledge**, **actionable solutions**, and technical deep dives to help software engineers, system architects, and DevOps practitioners tackle **complex challenges in modern infrastructure and software development environments**.'
+summary: 'CodeXlog는 **DevOps와 클라우드 현장**에서 부딪힌 문제와 해결 과정을 기록하는 기술 블로그입니다.
+직접 만들어 쓰는 생활 웹앱도 함께 공개합니다.'
 
 # your social links
 # give as many as you want. use font-awesome for the icons.
@@ -29,30 +30,3 @@ socialLinks:
 - name: LinkedIn
   icon: "fab fa-linkedin"
   url: "https://www.linkedin.com/in/dongju-son"
-
-# Show your badges
-# You can show your verifiable certificates from https://www.credly.com.
-# You can also show a circular bar indicating the level of expertise on a certain skill
-badges:
-
-- type: soft-skill-indicator
-  name: Leadership
-  percentage: 85
-  color: blue
-
-- type: soft-skill-indicator
-  name: Team Work
-  percentage: 90
-  color: yellow
-
-- type: soft-skill-indicator
-  name: Hard Working
-  percentage: 85
-  color: orange
-
-# Sample
-# you can also provide color code instead of the color name
-# - type: soft-skill-indicator
-#   name: Example 1
-#   percentage: 75
-#   color: "#00adb5"

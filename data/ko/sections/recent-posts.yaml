@@ -1,10 +1,13 @@
 # section information
 section:
-  name: Recent Posts
+  name: 최근 글
   id: recent-posts
   enable: true
   weight: 8
-  showOnNavbar: true
+  showOnNavbar: false
+  # 첫 화면에 보여 줄 글 수 (테마 기본 3)
+  numShow: 6
+  showMoreButton: true
   # Can optionally hide the title in sections
   # hideTitle: true
 
