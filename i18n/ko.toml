@@ -52,3 +52,9 @@ other = "웹앱"
 
 [web_apps_hint]
 other = "직접 만들어 쓰는 생활 웹앱도 둘러보세요."
+
+[prev_post]
+other = "이전 글"
+
+[next_post]
+other = "다음 글"

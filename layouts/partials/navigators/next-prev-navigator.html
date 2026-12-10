@@ -1,0 +1,41 @@
+{{/*
+  테마 next-prev-navigator.html 덮어쓰기.
+  - 테마 원본은 사이드바 메뉴 트리 순서로 이전/다음을 골라, 분류 끝 글에서 다른 분류
+    (예: 알고리즘 문제)로 넘어갔다. 버튼도 제목 길이에 따라 크기가 달랐다.
+  - 글(posts) 전체를 날짜순으로 놓고 이전 = 바로 전에 쓴 글, 다음 = 바로 다음에 쓴 글.
+  - 두 칸을 같은 너비로 고정하고, 없는 쪽은 빈 칸으로 둔다.
+*/}}
+{{ $cur := . }}
+{{ $older := false }}
+{{ $newer := false }}
+{{ if eq .Type "posts" }}
+  {{ $pages := where (where site.RegularPages "Type" "posts") "Params.private" "!=" true }}
+  {{ $pages = $pages.ByDate }}
+  {{ range $i, $p := $pages }}
+    {{ if eq $p.RelPermalink $cur.RelPermalink }}
+      {{ if gt $i 0 }}{{ $older = index $pages (sub $i 1) }}{{ end }}
+      {{ if lt (add $i 1) (len $pages) }}{{ $newer = index $pages (add $i 1) }}{{ end }}
+    {{ end }}
+  {{ end }}
+{{ end }}
+
+{{ if or $older $newer }}
+<nav class="post-nav" aria-label="{{ i18n "prev" }} / {{ i18n "next" }}">
+  <div class="post-nav-cell">
+    {{ with $older }}
+    <a class="post-nav-link prev" href="{{ .RelPermalink }}" title="{{ .Title }}">
+      <span class="post-nav-label"><i class="fas fa-arrow-left" aria-hidden="true"></i> {{ i18n "prev_post" }}</span>
+      <span class="post-nav-title">{{ .Title }}</span>
+    </a>
+    {{ end }}
+  </div>
+  <div class="post-nav-cell">
+    {{ with $newer }}
+    <a class="post-nav-link next" href="{{ .RelPermalink }}" title="{{ .Title }}">
+      <span class="post-nav-label">{{ i18n "next_post" }} <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
+      <span class="post-nav-title">{{ .Title }}</span>
+    </a>
+    {{ end }}
+  </div>
+</nav>
+{{ end }}
