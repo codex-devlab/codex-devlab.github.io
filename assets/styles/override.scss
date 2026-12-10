@@ -1,0 +1,169 @@
+/* 블로그 전용 스타일 (테마 assets/styles/override.scss 덮어쓰기) */
+
+/* ---------- 첫 화면 히어로: 전체 화면 -> 낮은 히어로 ---------- */
+.home {
+  position: relative;
+  height: 50vh;
+  min-height: 360px;
+  max-height: 560px;
+
+  .background {
+    position: absolute;
+    inset: 0;
+  }
+
+  .content {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    height: auto;
+    width: 100%;
+    padding-top: 48px; /* 투명 상단 메뉴 높이만큼 */
+  }
+
+  img {
+    width: 104px;
+    height: 104px;
+    padding: 4px;
+  }
+
+  .greeting {
+    font-size: 2.6rem;
+    font-weight: 700;
+    margin-bottom: 0.25rem;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.55);
+  }
+
+  .greeting-subtitle {
+    font-size: 1.15rem;
+    margin: 0;
+    text-align: center;
+    text-shadow: 0 1px 8px rgba(0, 0, 0, 0.6);
+  }
+
+  @include media('<=small') {
+    height: 40vh;
+    min-height: 300px;
+
+    .content {
+      top: 50%;
+      height: auto;
+    }
+
+    img {
+      width: 80px;
+      height: 80px;
+      max-width: none;
+    }
+
+    .greeting {
+      font-size: 2rem;
+    }
+
+    .greeting-subtitle {
+      font-size: 1rem;
+    }
+  }
+}
+
+/* 소개 섹션: 뱃지를 뺐으니 빈 오른쪽 칸은 숨긴다 */
+.about-section .col-sm-6.pt-5:has(> .row:empty) {
+  display: none;
+}
+
+/* ---------- 첫 화면 웹앱 섹션 ---------- */
+.apps-section {
+  h1 > span {
+    margin-top: -55px; /* 고정 상단 메뉴 높이 */
+    padding-bottom: 55px;
+    display: block;
+  }
+
+  .app-card {
+    text-decoration: none !important;
+    color: get-light-color('text-color');
+    border: 1px solid get-light-color('bg-secondary');
+
+    .card-title {
+      color: get-light-color('heading-color');
+    }
+
+    i {
+      color: get-light-color('accent-color');
+    }
+
+    &:hover,
+    &:focus {
+      border-color: get-light-color('accent-color');
+    }
+  }
+}
+
+/* ---------- 글 하단: 관련 글 + 웹앱 안내 ---------- */
+.post-footer-extra {
+  margin: 1.5rem 0 0.5rem;
+  padding: 0 1rem;
+
+  h5 {
+    font-size: 1.1rem;
+    font-weight: 600;
+  }
+
+  ul {
+    padding-left: 1.2rem;
+    margin-bottom: 0;
+  }
+
+  li {
+    margin-bottom: 0.3rem;
+  }
+
+  .related-posts {
+    margin-bottom: 1.25rem;
+  }
+
+  .post-apps-box {
+    padding: 0.9rem 1.1rem;
+    border-radius: 0.5rem;
+    background: get-light-color('bg-secondary');
+
+    h6 {
+      font-weight: 600;
+      margin-bottom: 0.2rem;
+    }
+
+    ul {
+      list-style: none;
+      padding-left: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem 1.2rem;
+    }
+
+    i {
+      color: get-light-color('accent-color');
+    }
+  }
+}
+
+html[data-theme='dark'] {
+  .apps-section .app-card {
+    background: get-dark-color('bg-card');
+    color: get-dark-color('text-color');
+    border-color: get-dark-color('bg-secondary');
+
+    .card-title {
+      color: get-dark-color('heading-color');
+    }
+
+    &:hover,
+    &:focus {
+      border-color: get-dark-color('accent-color');
+    }
+  }
+
+  .post-footer-extra .post-apps-box {
+    background: get-dark-color('bg-secondary');
+  }
+}
