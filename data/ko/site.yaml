@@ -2,7 +2,7 @@
 copyright: © 2026 CodeXlog
 
 # Meta description for your site.  This will help the search engines to find your site.
-description: Portfolio and personal blog of Codex.
+description: DevOps·클라우드 현장에서 겪은 문제와 해결 과정을 기록하는 기술 블로그입니다. 직접 만들어 쓰는 생활 웹앱도 함께 공개합니다.
 
 # specify the list of custom menus that you want to show in the top navbar.
 # they will be separated by a divider from the main menus.
@@ -42,8 +42,8 @@ customMenus:
 
 # Specify OpenGraph Headers
 openGraph:
-  title: Codex's Blog
+  title: CodeXlog
   type: website
-  description: Portfolio and personal blog of Codex
+  description: DevOps·클라우드 현장에서 겪은 문제와 해결 과정을 기록하는 기술 블로그입니다. 직접 만들어 쓰는 생활 웹앱도 함께 공개합니다.
   image: images/author/pigeon.png
   url: https://codex-devlab.github.io

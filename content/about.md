@@ -38,6 +38,7 @@ url: /about/
 ## 연락처
 
 - 이메일: codex.devlab@gmail.com
-- GitHub: [ehdwn1991](https://github.com/ehdwn1991)
+- GitHub: [codex-devlab](https://github.com/codex-devlab) (블로그·웹앱)
+- 이전 작업: [ehdwn1991](https://github.com/ehdwn1991)
 
 글의 오류 제보, 질문, 제안은 이메일로 보내 주세요.
