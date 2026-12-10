@@ -39,7 +39,7 @@ Name  InterfaceDescription                Status  LinkSpeed
 
 ---
 
-## 1단계: 드라이버부터 의심하기
+## 첫 단계: 드라이버부터 의심하기
 
 가장 먼저 확인한 건 NIC 드라이버였습니다.
 
@@ -68,7 +68,7 @@ Name  Status  LinkSpeed
 
 ---
 
-## 2단계: 설정과 로그를 뒤지다
+## 두 번째 단계: 설정과 로그를 뒤지다
 
 드라이버가 원인이 아니라면 남은 용의자는 셋 중 하나입니다.
 
@@ -110,7 +110,7 @@ Get-VMSwitch | Select-Object Name, SwitchType, NetAdapterInterfaceDescription
 
 ---
 
-## 3단계: 범인은 공유기? (이후 오진으로 정정)
+## 세 번째 단계: 범인은 공유기? (이후 오진으로 정정)
 
 소프트웨어/드라이버 쪽에서 할 수 있는 조치를 다 해봤는데도 안 풀린다는 건, 협상이 **물리 계층(케이블 또는 공유기 포트)**에서 막히고 있다는 뜻이었습니다.
 
