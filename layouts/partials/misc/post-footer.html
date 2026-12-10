@@ -1,0 +1,40 @@
+{{/*
+  글 본문 아래(댓글 위) "관련 글" + 웹앱 안내 상자.
+  호출: layouts/_default/single.html (글(posts)에서만)
+*/}}
+{{ $related := site.RegularPages.Related . | first 3 }}
+{{ if lt (len $related) 3 }}
+  {{/* 관련 글이 모자라면 같은 섹션의 최근 글로 채운다 */}}
+  {{ $more := where (where site.RegularPages "Section" .Section) "Permalink" "ne" .Permalink }}
+  {{ $more = $more.ByDate.Reverse }}
+  {{ $related = $related | append $more | uniq | first 3 }}
+{{ end }}
+
+<div class="post-footer-extra">
+  {{ with $related }}
+  <div class="related-posts">
+    <h5>{{ i18n "related_posts" }}</h5>
+    <ul>
+      {{ range . }}
+      <li>
+        <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+        <span class="text-muted small ms-1">{{ .Date | time.Format "2006-01-02" }}</span>
+      </li>
+      {{ end }}
+    </ul>
+  </div>
+  {{ end }}
+
+  {{ $apps := (index hugo.Data site.Language.Lang).sections.apps.apps }}
+  {{ with $apps }}
+  <div class="post-apps-box">
+    <h6>{{ i18n "web_apps" }}</h6>
+    <p class="text-muted small mb-2">{{ i18n "web_apps_hint" }}</p>
+    <ul>
+      {{ range . }}
+      <li><a href="{{ .url | relURL }}"><i class="{{ .icon }} me-1" aria-hidden="true"></i>{{ .name }}</a></li>
+      {{ end }}
+    </ul>
+  </div>
+  {{ end }}
+</div>
