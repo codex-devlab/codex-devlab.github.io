@@ -11,6 +11,9 @@ module:
     target: static/files
   - source: static/ads.txt
     target: static/ads.txt
+  # Google Search Console 소유권 확인 파일
+  - source: static/googleae0aa609903fd394.html
+    target: static/googleae0aa609903fd394.html
   # 웹앱(각 앱 레포 release 워크플로우가 static/apps/<name>/index.html 로 푸시) -> /<name>/
   - source: static/apps
     target: static
