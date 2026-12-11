@@ -11,6 +11,13 @@
       {{ end }}
     {{ end }}
     <meta name="description" content="{{ $siteDescription }}" />
+
+    <!-- 사이트 SEO 공통 (canonical, 네이버·구글 소유 확인, 구조화 데이터). 테마 index.html 은 이 partial 을 부르지 않았다 -->
+    {{ with site.Params.seoTemplate }}
+      {{ if templates.Exists (printf "partials/%s" .) }}
+        {{ partial . $ }}
+      {{ end }}
+    {{ end }}
     
     <!-- import common headers -->
     {{- partial "header.html" . -}}
