@@ -1,5 +1,5 @@
 ---
-title: Hugo
+title: "[Hugo] Jekyll 에서 Hugo 로 블로그 이전 - Toha 테마 포크와 로컬 개발"
 date: 2025-01-01T08:06:25+06:00
 description: Hugo 블로그 이전
 menu:

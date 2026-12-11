@@ -1,5 +1,8 @@
 <meta http-equiv="X-UA-Compatible" content="ie=edge" />
 
+<!-- 검색 제외 글 (front matter noindex: true) -->
+{{ if .Params.noindex }}<meta name="robots" content="noindex, follow">{{ end }}
+
 <!-- Canonical URL (중복 방지) -->
 <link rel="canonical" href="{{ .Permalink }}">
 

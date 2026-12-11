@@ -98,7 +98,10 @@
 {{ end }}
 
 <!-- Google AdSense (site override: added on top of theme v4.7.4 analytics.html) -->
+{{/* noindex 글(짧은 문제 풀이 등)에는 광고를 넣지 않는다 */}}
+{{ if not .Params.noindex }}
 {{ with site.Params.adsense.client }}
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={{ . }}"
      crossorigin="anonymous"></script>
+{{ end }}
 {{ end }}

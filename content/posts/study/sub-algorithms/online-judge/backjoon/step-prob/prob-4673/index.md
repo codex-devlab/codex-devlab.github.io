@@ -12,6 +12,8 @@ tags:
 - C
 - Backjoon
 - Online-Judge
+# 짧은 문제 풀이(코드 위주): 검색·사이트맵·광고에서 제외 (2026-12-11 글 품질 점검)
+noindex: true
 ---
 
 [모든 내용은 Git Hub에도 있습니다.](https://github.com/ehdwn1991/Coding-Interview/blob/master/Code_Interview_Prep_Platform/backjoon/Level_5/4673.c)
