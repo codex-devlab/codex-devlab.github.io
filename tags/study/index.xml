@@ -256,7 +256,7 @@ In 6X6
 &lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;}
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h2 id="refference"&gt;Refference&lt;/h2&gt;
-&lt;p&gt;&lt;a href="https://people.eecs.berkeley.edu/~vazirani/algorithms/chap1.pdf" target="_blank" rel="noopener"&gt;숫자 알고리즘&lt;/a&gt;&lt;/p&gt;</description></item><item><title>시스템프로그래밍 FTW 구현</title><link>https://codex-devlab.github.io/posts/study/sub-computer-science/embedded-system/</link><pubDate>Fri, 10 Aug 2018 10:25:23 +0600</pubDate><guid>https://codex-devlab.github.io/posts/study/sub-computer-science/embedded-system/</guid><description>&lt;h2 id="embedded-system"&gt;Embedded System?&lt;/h2&gt;
+&lt;p&gt;&lt;a href="https://people.eecs.berkeley.edu/~vazirani/algorithms/chap1.pdf" target="_blank" rel="noopener"&gt;숫자 알고리즘&lt;/a&gt;&lt;/p&gt;</description></item><item><title>[CS] 임베디드 시스템 기초 정리</title><link>https://codex-devlab.github.io/posts/study/sub-computer-science/embedded-system/</link><pubDate>Fri, 10 Aug 2018 10:25:23 +0600</pubDate><guid>https://codex-devlab.github.io/posts/study/sub-computer-science/embedded-system/</guid><description>&lt;h2 id="embedded-system"&gt;Embedded System?&lt;/h2&gt;
 &lt;blockquote&gt;
 &lt;p&gt;An embedded system is a computer system &amp;mdash; 작은 컴퓨터 라고 생각하자.&lt;/p&gt;
 &lt;p&gt;Dedicated function &amp;mdash; 시스템에 맞춰 특정 동작을 한다.&lt;/p&gt;

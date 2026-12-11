@@ -134,7 +134,7 @@ completed failure Merge pull request #1 ... Deploy to Github Pages main push 202
 &lt;/tbody&gt;
 &lt;/table&gt;
 &lt;p&gt;Terraform은 클라우드 제공자의 API와 직접 상호작용하며, Ansible은 SSH 또는 WinRM을 통해 서버에 직접 접속하여 구성 작업을 수행합니다.&lt;br&gt;
-하지만 Terraform은 On-Prem 환경에서 클라우드 서버를 다루는건 적절한 Provider가 있다면 문제없지만, 어플리케이션을 베포하기 위한 설정 부터 패키지 설치를 수행해야 한다면 Ansible 처럼 SSH로 접속 해야 합니다.&lt;/p&gt;</description></item><item><title>Hugo</title><link>https://codex-devlab.github.io/posts/blog-migration/sub-hugo/</link><pubDate>Wed, 01 Jan 2025 08:06:25 +0600</pubDate><guid>https://codex-devlab.github.io/posts/blog-migration/sub-hugo/</guid><description>&lt;h2 id="development"&gt;Development&lt;/h2&gt;
+하지만 Terraform은 On-Prem 환경에서 클라우드 서버를 다루는건 적절한 Provider가 있다면 문제없지만, 어플리케이션을 베포하기 위한 설정 부터 패키지 설치를 수행해야 한다면 Ansible 처럼 SSH로 접속 해야 합니다.&lt;/p&gt;</description></item><item><title>[Hugo] Jekyll 에서 Hugo 로 블로그 이전 - Toha 테마 포크와 로컬 개발</title><link>https://codex-devlab.github.io/posts/blog-migration/sub-hugo/</link><pubDate>Wed, 01 Jan 2025 08:06:25 +0600</pubDate><guid>https://codex-devlab.github.io/posts/blog-migration/sub-hugo/</guid><description>&lt;h2 id="development"&gt;Development&lt;/h2&gt;
 &lt;details&gt;
 &lt;summary&gt;Running the forked theme against your own site&lt;/summary&gt;
 &lt;h3 id="running-the-forked-theme-against-your-own-site"&gt;Running the forked theme against your own site&lt;/h3&gt;
@@ -253,7 +253,7 @@ Fork 받은 Custom Theme을 사용하고자 한다면, Hugo 블로그 저장소�
 &lt;/ol&gt;
 &lt;p&gt;정상적으로 동작이 되는지 확인하고 싶으면 직접 실행해 보는것도 좋습니다.&lt;br&gt;
 직접 Git 명령어로 커밋 할때만 echo로 작성된 안내메시지가 나오니까 Vscode같은 IDE를 통해 커밋하시면 메세지는 안나옵니다.&lt;/p&gt;
-&lt;/details&gt;</description></item><item><title>GitLab Upgrade</title><link>https://codex-devlab.github.io/posts/tools/sub-gitlab/gitlab-upgrade/</link><pubDate>Wed, 22 Mar 2023 08:12:43 +0500</pubDate><guid>https://codex-devlab.github.io/posts/tools/sub-gitlab/gitlab-upgrade/</guid><description>&lt;h1 id="gitlab-upgrade-history"&gt;Gitlab Upgrade History&lt;/h1&gt;
+&lt;/details&gt;</description></item><item><title>[GitLab] 업그레이드 경로와 절차 - Jira 연동·Git 버전 이슈</title><link>https://codex-devlab.github.io/posts/tools/sub-gitlab/gitlab-upgrade/</link><pubDate>Wed, 22 Mar 2023 08:12:43 +0500</pubDate><guid>https://codex-devlab.github.io/posts/tools/sub-gitlab/gitlab-upgrade/</guid><description>&lt;h1 id="gitlab-upgrade-history"&gt;Gitlab Upgrade History&lt;/h1&gt;
 &lt;p&gt;Gitlab의 업그레이드 과정은 하단의 Upgrade Path(&lt;a href="https://docs.gitlab.com/ee/update/#upgrade-paths" target="_blank" rel="noopener"&gt;https://docs.gitlab.com/ee/update/#upgrade-paths&lt;/a&gt;)를 준수 하며 진행해야 합니다.&lt;/p&gt;
 &lt;p&gt;위 경로대로 업그레이드를 진행하지 않으면, 하위 호완성의 문제로 구동이 불가능 하거나 데이터 베이스 오류등 다양한 에러가 발생 할 수 있습니다.&lt;/p&gt;
 &lt;p&gt;None Stop 업그레이드는 이중화 구성이 되어있지 않은 인스턴스에서는 불가능 하기에, 업그레이드 과정중에는 반드시 서비스의 중단을 공지한 후 진행하시기 바랍니다.&lt;/p&gt;
@@ -277,7 +277,7 @@ Fork 받은 Custom Theme을 사용하고자 한다면, Hugo 블로그 저장소�
 &lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#ae81ff"&gt;1&lt;/span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#ae81ff"&gt;2&lt;/span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#ae81ff"&gt;2&lt;/span&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;우리가 1을 입력후 엔터를 치면 1이 출력되고 그다음 2를 입력하면 2가 출력 될것이라고 예상할것이다.&lt;/p&gt;</description></item><item><title>CentOS 7</title><link>https://codex-devlab.github.io/posts/os/sub-linux/rhel-based/centos-7-setting/</link><pubDate>Sat, 21 Mar 2020 09:12:43 +0500</pubDate><guid>https://codex-devlab.github.io/posts/os/sub-linux/rhel-based/centos-7-setting/</guid><description>&lt;h1 id="centos-7-dvd"&gt;CentOS 7 DVD&lt;/h1&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;우리가 1을 입력후 엔터를 치면 1이 출력되고 그다음 2를 입력하면 2가 출력 될것이라고 예상할것이다.&lt;/p&gt;</description></item><item><title>[Linux] CentOS 7 설치 후 초기 설정 - 파티션, 개발 환경, 커널·그래픽 드라이버, GNOME</title><link>https://codex-devlab.github.io/posts/os/sub-linux/rhel-based/centos-7-setting/</link><pubDate>Sat, 21 Mar 2020 09:12:43 +0500</pubDate><guid>https://codex-devlab.github.io/posts/os/sub-linux/rhel-based/centos-7-setting/</guid><description>&lt;h1 id="centos-7-dvd"&gt;CentOS 7 DVD&lt;/h1&gt;
 &lt;h2 id="partion--setting"&gt;Partion &amp;amp; Setting&lt;/h2&gt;
 &lt;h3 id="partioning"&gt;Partioning&lt;/h3&gt;
 &lt;blockquote&gt;
@@ -545,7 +545,7 @@ In 6X6
 &lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;}
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h2 id="refference"&gt;Refference&lt;/h2&gt;
-&lt;p&gt;&lt;a href="https://people.eecs.berkeley.edu/~vazirani/algorithms/chap1.pdf" target="_blank" rel="noopener"&gt;숫자 알고리즘&lt;/a&gt;&lt;/p&gt;</description></item><item><title>시스템프로그래밍 FTW 구현</title><link>https://codex-devlab.github.io/posts/study/sub-computer-science/embedded-system/</link><pubDate>Fri, 10 Aug 2018 10:25:23 +0600</pubDate><guid>https://codex-devlab.github.io/posts/study/sub-computer-science/embedded-system/</guid><description>&lt;h2 id="embedded-system"&gt;Embedded System?&lt;/h2&gt;
+&lt;p&gt;&lt;a href="https://people.eecs.berkeley.edu/~vazirani/algorithms/chap1.pdf" target="_blank" rel="noopener"&gt;숫자 알고리즘&lt;/a&gt;&lt;/p&gt;</description></item><item><title>[CS] 임베디드 시스템 기초 정리</title><link>https://codex-devlab.github.io/posts/study/sub-computer-science/embedded-system/</link><pubDate>Fri, 10 Aug 2018 10:25:23 +0600</pubDate><guid>https://codex-devlab.github.io/posts/study/sub-computer-science/embedded-system/</guid><description>&lt;h2 id="embedded-system"&gt;Embedded System?&lt;/h2&gt;
 &lt;blockquote&gt;
 &lt;p&gt;An embedded system is a computer system &amp;mdash; 작은 컴퓨터 라고 생각하자.&lt;/p&gt;
 &lt;p&gt;Dedicated function &amp;mdash; 시스템에 맞춰 특정 동작을 한다.&lt;/p&gt;
@@ -933,19 +933,7 @@ In 6X6
 &lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; &lt;span style="color:#a6e22e"&gt;printf&lt;/span&gt;(&lt;span style="color:#e6db74"&gt;&amp;#34;&lt;/span&gt;&lt;span style="color:#ae81ff"&gt;\n&lt;/span&gt;&lt;span style="color:#e6db74"&gt;&amp;#34;&lt;/span&gt;);
 &lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; }
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h2 id="applied-multiplication"&gt;Applied multiplication&lt;/h2&gt;
-&lt;p&gt;&lt;code&gt;구구단 이쁘게 출력&lt;/code&gt;&lt;/p&gt;</description></item><item><title>Git 설치 및 초기설정</title><link>https://codex-devlab.github.io/posts/os/sub-window/window-git-setting/</link><pubDate>Mon, 11 Jun 2018 08:12:43 +0500</pubDate><guid>https://codex-devlab.github.io/posts/os/sub-window/window-git-setting/</guid><description>&lt;blockquote&gt;
-&lt;p&gt;사실 이제는 WSL이 너무 잘되어 있어서 굳이 쓸 필요는 없어요!
-하지만, 간혹 제한적인 환경에서는 가볍고 사용하기 편한 Git Bash 추천드립니다!&lt;/p&gt;
-&lt;/blockquote&gt;
-&lt;blockquote&gt;
-&lt;p&gt;Window 환경에서의 설정이에요. MinGW를 쓰는 Git bash를 사용했습니다.
-&lt;a href="https://gitforwindows.org/" target="_blank" rel="noopener"&gt;Git for Window&lt;/a&gt;&lt;/p&gt;
-&lt;/blockquote&gt;
-&lt;p&gt;다들 Git-Hub를 사용해보려 하는데 힘든 부분들이 많죠?ㅠㅠ&lt;/p&gt;
-&lt;p&gt;저도 처음 접할때는 어떻게 동작하는지도 모르고 무작정 맨땅에 헤딩&amp;hellip;&lt;/p&gt;
-&lt;p&gt;아무튼 지금쯤 검색하셔서 들어오신거면, 깃허브에 가입은 완료 했고&lt;/p&gt;
-&lt;p&gt;아마 repository 까지는 생성 하셨을거 같아요.&lt;/p&gt;
-&lt;p&gt;이제 본격적으로 로컬에서 깃허브에 파일을 업로드 하는 방법을 포스팅 하려고 합니다.&lt;/p&gt;</description></item><item><title>Jekyll</title><link>https://codex-devlab.github.io/posts/blog-migration/sub-jekyll/</link><pubDate>Mon, 11 Jun 2018 08:12:43 +0500</pubDate><guid>https://codex-devlab.github.io/posts/blog-migration/sub-jekyll/</guid><description>&lt;h1 id="working-in-hydejack"&gt;Working in Hydejack&lt;/h1&gt;
+&lt;p&gt;&lt;code&gt;구구단 이쁘게 출력&lt;/code&gt;&lt;/p&gt;</description></item><item><title>[Jekyll] Hydejack 테마 적용기 - 이해한 것과 부딪힌 문제</title><link>https://codex-devlab.github.io/posts/blog-migration/sub-jekyll/</link><pubDate>Mon, 11 Jun 2018 08:12:43 +0500</pubDate><guid>https://codex-devlab.github.io/posts/blog-migration/sub-jekyll/</guid><description>&lt;h1 id="working-in-hydejack"&gt;Working in Hydejack&lt;/h1&gt;
 &lt;ul&gt;
 &lt;li&gt;
 &lt;p&gt;_config.yml, Gemfile 의 초기 설정&lt;/p&gt;
@@ -987,7 +975,19 @@ In 6X6
 &lt;p&gt;하지만, _config.yml에 다른 Collection이 명시되어 있다면 해당 Collection은&lt;/p&gt;
 &lt;p&gt;_post Collection을 먼저 rendering 하여 보여준다.&lt;/p&gt;
 &lt;/li&gt;
-&lt;/ul&gt;</description></item><item><title>C언어 스터디</title><link>https://codex-devlab.github.io/posts/study/sub-programming-language/study-c-language/</link><pubDate>Mon, 11 Jun 2018 04:22:12 +0600</pubDate><guid>https://codex-devlab.github.io/posts/study/sub-programming-language/study-c-language/</guid><description>&lt;h1 id="c언어"&gt;C언어&lt;/h1&gt;
+&lt;/ul&gt;</description></item><item><title>Git 설치 및 초기설정</title><link>https://codex-devlab.github.io/posts/os/sub-window/window-git-setting/</link><pubDate>Mon, 11 Jun 2018 08:12:43 +0500</pubDate><guid>https://codex-devlab.github.io/posts/os/sub-window/window-git-setting/</guid><description>&lt;blockquote&gt;
+&lt;p&gt;사실 이제는 WSL이 너무 잘되어 있어서 굳이 쓸 필요는 없어요!
+하지만, 간혹 제한적인 환경에서는 가볍고 사용하기 편한 Git Bash 추천드립니다!&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;blockquote&gt;
+&lt;p&gt;Window 환경에서의 설정이에요. MinGW를 쓰는 Git bash를 사용했습니다.
+&lt;a href="https://gitforwindows.org/" target="_blank" rel="noopener"&gt;Git for Window&lt;/a&gt;&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;다들 Git-Hub를 사용해보려 하는데 힘든 부분들이 많죠?ㅠㅠ&lt;/p&gt;
+&lt;p&gt;저도 처음 접할때는 어떻게 동작하는지도 모르고 무작정 맨땅에 헤딩&amp;hellip;&lt;/p&gt;
+&lt;p&gt;아무튼 지금쯤 검색하셔서 들어오신거면, 깃허브에 가입은 완료 했고&lt;/p&gt;
+&lt;p&gt;아마 repository 까지는 생성 하셨을거 같아요.&lt;/p&gt;
+&lt;p&gt;이제 본격적으로 로컬에서 깃허브에 파일을 업로드 하는 방법을 포스팅 하려고 합니다.&lt;/p&gt;</description></item><item><title>C언어 스터디</title><link>https://codex-devlab.github.io/posts/study/sub-programming-language/study-c-language/</link><pubDate>Mon, 11 Jun 2018 04:22:12 +0600</pubDate><guid>https://codex-devlab.github.io/posts/study/sub-programming-language/study-c-language/</guid><description>&lt;h1 id="c언어"&gt;C언어&lt;/h1&gt;
 &lt;p&gt;프로그램이란? 컴퓨터에서 실행될때 특정 작업을 수행 하는 일련의 명령어들의 모음이다.&lt;/p&gt;
 &lt;h2 id="소프트웨어-공학"&gt;소프트웨어 공학&lt;/h2&gt;
 &lt;ul&gt;

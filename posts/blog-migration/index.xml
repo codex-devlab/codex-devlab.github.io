@@ -51,7 +51,7 @@
 &lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; &lt;span style="color:#75715e"&gt;{{&lt;/span&gt; &lt;span style="color:#a6e22e"&gt;partial&lt;/span&gt; &lt;span style="color:#a6e22e"&gt;.&lt;/span&gt; &lt;span style="color:#a6e22e"&gt;$&lt;/span&gt; &lt;span style="color:#75715e"&gt;}}&lt;/span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; &lt;span style="color:#75715e"&gt;{{&lt;/span&gt; &lt;span style="color:#66d9ef"&gt;end&lt;/span&gt; &lt;span style="color:#75715e"&gt;}}&lt;/span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#75715e"&gt;{{&lt;/span&gt; &lt;span style="color:#66d9ef"&gt;end&lt;/span&gt; &lt;span style="color:#75715e"&gt;}}&lt;/span&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;&lt;code&gt;hugo.yaml&lt;/code&gt;에 &lt;code&gt;seoTemplate: &amp;quot;custom-seo.html&amp;quot;&lt;/code&gt;을 지정해 두었으니 여기에 넣으면 될 것 같았습니다. 그런데 실제 사이트를 확인해 보니 &lt;strong&gt;첫 화면에는 이 파셜이 들어가지 않았습니다.&lt;/strong&gt;&lt;/p&gt;</description></item><item><title>Hugo</title><link>https://codex-devlab.github.io/posts/blog-migration/sub-hugo/</link><pubDate>Wed, 01 Jan 2025 08:06:25 +0600</pubDate><guid>https://codex-devlab.github.io/posts/blog-migration/sub-hugo/</guid><description>&lt;h2 id="development"&gt;Development&lt;/h2&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;&lt;code&gt;hugo.yaml&lt;/code&gt;에 &lt;code&gt;seoTemplate: &amp;quot;custom-seo.html&amp;quot;&lt;/code&gt;을 지정해 두었으니 여기에 넣으면 될 것 같았습니다. 그런데 실제 사이트를 확인해 보니 &lt;strong&gt;첫 화면에는 이 파셜이 들어가지 않았습니다.&lt;/strong&gt;&lt;/p&gt;</description></item><item><title>[Hugo] Jekyll 에서 Hugo 로 블로그 이전 - Toha 테마 포크와 로컬 개발</title><link>https://codex-devlab.github.io/posts/blog-migration/sub-hugo/</link><pubDate>Wed, 01 Jan 2025 08:06:25 +0600</pubDate><guid>https://codex-devlab.github.io/posts/blog-migration/sub-hugo/</guid><description>&lt;h2 id="development"&gt;Development&lt;/h2&gt;
 &lt;details&gt;
 &lt;summary&gt;Running the forked theme against your own site&lt;/summary&gt;
 &lt;h3 id="running-the-forked-theme-against-your-own-site"&gt;Running the forked theme against your own site&lt;/h3&gt;
@@ -170,7 +170,7 @@ Fork 받은 Custom Theme을 사용하고자 한다면, Hugo 블로그 저장소�
 &lt;/ol&gt;
 &lt;p&gt;정상적으로 동작이 되는지 확인하고 싶으면 직접 실행해 보는것도 좋습니다.&lt;br&gt;
 직접 Git 명령어로 커밋 할때만 echo로 작성된 안내메시지가 나오니까 Vscode같은 IDE를 통해 커밋하시면 메세지는 안나옵니다.&lt;/p&gt;
-&lt;/details&gt;</description></item><item><title>Jekyll</title><link>https://codex-devlab.github.io/posts/blog-migration/sub-jekyll/</link><pubDate>Mon, 11 Jun 2018 08:12:43 +0500</pubDate><guid>https://codex-devlab.github.io/posts/blog-migration/sub-jekyll/</guid><description>&lt;h1 id="working-in-hydejack"&gt;Working in Hydejack&lt;/h1&gt;
+&lt;/details&gt;</description></item><item><title>[Jekyll] Hydejack 테마 적용기 - 이해한 것과 부딪힌 문제</title><link>https://codex-devlab.github.io/posts/blog-migration/sub-jekyll/</link><pubDate>Mon, 11 Jun 2018 08:12:43 +0500</pubDate><guid>https://codex-devlab.github.io/posts/blog-migration/sub-jekyll/</guid><description>&lt;h1 id="working-in-hydejack"&gt;Working in Hydejack&lt;/h1&gt;
 &lt;ul&gt;
 &lt;li&gt;
 &lt;p&gt;_config.yml, Gemfile 의 초기 설정&lt;/p&gt;
