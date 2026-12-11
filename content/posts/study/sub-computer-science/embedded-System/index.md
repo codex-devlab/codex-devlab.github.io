@@ -1,10 +1,10 @@
 ---
-title: "시스템프로그래밍 FTW 구현"
+title: "[CS] 임베디드 시스템 기초 정리"
 date: 2018-08-10T10:25:23+06:00
-description: 알고리즘 문제풀이시 참고 할 수 있는 Tip 모음입니다.
+description: 임베디드 시스템의 정의와 특징, 구성 요소를 공부하며 정리한 노트
 menu:
   sidebar:
-    name: 시스템프로그래밍 FTW 구현
+    name: 임베디드 시스템 기초
     identifier: embedded-System
     parent: sub-computer-science
     weight: 10

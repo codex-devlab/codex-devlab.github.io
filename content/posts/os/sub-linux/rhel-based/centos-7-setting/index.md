@@ -1,7 +1,7 @@
 ---
-title: CentOS 7
+title: "[Linux] CentOS 7 설치 후 초기 설정 - 파티션, 개발 환경, 커널·그래픽 드라이버, GNOME"
 date: 2020-03-21T09:12:43+05:00
-description: Ubuntu & OSX 간단한 기본 설정. 해당 문서는 예전 markdown inline link 방식으로 작성됨.
+description: CentOS 7 설치 직후 파티션 구성, 개발 도구, 커널 업데이트, 그래픽 카드 드라이버, GNOME·한글 설정까지 정리한 기록
 menu:
   sidebar:
     name: CentOS 7

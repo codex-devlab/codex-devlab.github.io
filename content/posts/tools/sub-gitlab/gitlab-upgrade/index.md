@@ -1,5 +1,5 @@
 ---
-title: GitLab Upgrade
+title: "[GitLab] 업그레이드 경로와 절차 - Jira 연동·Git 버전 이슈"
 date: 2023-03-22T08:12:43+05:00
 description:
 hero : /images/posts/gitlab_logo.png
