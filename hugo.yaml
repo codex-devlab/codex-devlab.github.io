@@ -256,13 +256,17 @@ params:
       enable: false
 
 
+    # 아래 embedpdf·flowchart·math·videoPlayer 는 지금 어떤 글에도 쓰지 않아 껐다 (2026-12-11).
+    # 켜 두면 mermaid·KaTeX·Plyr 가 모든 페이지의 application.js 에 들어가고(약 3.3MB),
+    # embedpdf 는 모든 페이지에서 CDN 의 pdf.js 를 따로 받는다. 필요한 글이 생기면 다시 true 로 켠다.
+
     # Enable this to use `embed-pdf` shortcode.
     embedpdf:
-      enable: true
+      enable: false
 
     # Enable this to create flowcharts using shortcodes.
     flowchart:
-      enable: true
+      enable: false
       services:
         # Uncomment for `mermaid` shortcode.
         mermaid:
@@ -271,7 +275,7 @@ params:
 
     # Enable this to create mathematic expressions using `$$` blocks
     math:
-      enable: true
+      enable: false
       services:
         # https://katex.org/docs/autorender.html#api for more configurations
         katex:
@@ -309,7 +313,7 @@ params:
 
     # Enable to use `video-player` shortcode
     videoPlayer:
-      enable: true
+      enable: false
       services:
         # convert .js-player class into video player via https://plyr.io/
         # Can play HTML5 Video, Audio, Youtube, Vimeo.
