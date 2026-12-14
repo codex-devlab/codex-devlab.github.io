@@ -5,7 +5,7 @@ go 1.21
 toolchain go1.22.10
 
 // For Future costom update
-require github.com/codex-devlab/customs_theme/v4 v4.7.5 // indirect
+require github.com/codex-devlab/customs_theme/v4 v4.7.6 // indirect
 
 // replace(
 //     // For remote custom theme
