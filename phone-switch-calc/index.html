@@ -96,6 +96,7 @@
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-FSLRPDG57K"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-FSLRPDG57K');</script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4045415130790405" crossorigin="anonymous"></script>
+
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{
@@ -283,6 +284,45 @@ a.btn{
 }
 .prompt-note{font-size:11.5px;color:var(--ink3);margin:8px 0 0;text-align:center}
 
+/* ---------- 요금제 카드 ---------- */
+.plan-filter{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.plan-filter .chip{flex-direction:row;align-items:center;gap:6px;padding:7px 11px}
+.plan-filter .chip b{font-size:12px}
+.plan-filter .chip span{font-size:10.5px}
+.plan-group{margin-top:16px}
+.plan-group:first-child{margin-top:4px}
+.plan-group-h{display:flex;align-items:baseline;gap:7px;margin:0 0 8px;flex-wrap:wrap}
+.plan-group-h b{font-size:13px;font-weight:800;letter-spacing:-.02em}
+.plan-group-h span{font-size:11px;color:var(--ink3)}
+.plans-grid{display:grid;gap:8px;grid-template-columns:1fr}
+@media(min-width:720px){.plans-grid{grid-template-columns:1fr 1fr}}
+.plan{position:relative;text-align:left;appearance:none;font:inherit;color:inherit;cursor:pointer;
+  border:1px solid var(--line);border-radius:13px;padding:11px 12px;background:var(--bg);
+  display:flex;flex-direction:column;gap:7px;transition:border-color .15s,background .15s}
+.plan:hover{border-color:var(--line2)}
+.plan.on{border-color:var(--accent);background:var(--accent-soft);box-shadow:0 0 0 1px var(--accent) inset}
+.plan:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.plan-top{display:flex;align-items:flex-start;gap:5px;flex-wrap:wrap}
+.plan-name{flex:1 1 auto;min-width:0;font-size:13.5px;font-weight:800;letter-spacing:-.02em;line-height:1.3}
+.badge{font-size:9.5px;font-weight:800;letter-spacing:.01em;padding:2px 6px;border-radius:99px;
+  border:1px solid var(--line2);background:var(--card);color:var(--ink2);white-space:nowrap}
+.badge.free{color:var(--good);border-color:var(--good);background:var(--good-soft)}
+.badge.promo{color:var(--warn);border-color:var(--warn);background:var(--warn-soft)}
+.badge.online{color:var(--accent);border-color:var(--accent);background:var(--accent-soft)}
+.badge.lack{color:var(--bad);border-color:var(--bad);background:var(--bad-soft)}
+.plan-spec{font-size:11px;color:var(--ink3);line-height:1.45}
+.plan-price{display:flex;align-items:baseline;gap:4px;flex-wrap:wrap}
+.plan-price b{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:20px;font-weight:700;letter-spacing:-.03em}
+.plan-price i{font-style:normal;font-size:10.5px;color:var(--ink3)}
+.plan-price s{font-size:10.5px;color:var(--ink3);text-decoration:line-through;margin-left:auto}
+.plan-kv{display:grid;grid-template-columns:1fr 1fr;gap:3px 10px;padding-top:7px;border-top:1px dashed var(--line2)}
+.plan-kv div{min-width:0}
+.plan-kv span{display:block;font-size:10px;color:var(--ink3)}
+.plan-kv b{font-size:12px;font-weight:700;font-family:"JetBrains Mono",ui-monospace,monospace;letter-spacing:-.02em}
+.plan-note{font-size:10.5px;color:var(--ink3);line-height:1.45}
+.plan-cta{font-size:11.5px;font-weight:800;color:var(--accent);margin-top:1px}
+.hint a{color:var(--accent);text-decoration:none;border-bottom:1px solid currentColor}
+
 /* ---------- layout ---------- */
 .calc-layout{display:flex;flex-direction:column}
 .summary-out{order:-3}
@@ -319,8 +359,6 @@ a.btn{
 table.sise tr.grp th{background:var(--bg);color:var(--ink3);font-size:11px;letter-spacing:.04em;text-align:left;padding-top:10px}
 table.sise td b.med{color:var(--ink)}
 table.sise td small.wrap{white-space:normal}
-
-/* ---------- info / footer ---------- */
 .backlink{display:inline-block;font-size:12px;font-weight:600;color:var(--ink3);text-decoration:none;margin-bottom:6px}
 .backlink:hover{color:var(--accent)}
 .info-sec{margin-top:12px}
@@ -342,12 +380,14 @@ footer.site p{margin:0}
 <header class="top"><div class="wrap">
   <a class="backlink" href="https://codex-devlab.github.io/">← CodeXlog</a>
   <h1>폰 교체 손익계산기</h1>
-  <p>현재 요금·위약금·기기값·알뜰폰 요금을 넣고 24개월 총액으로 비교합니다 · 기본값은 예시이니 내 조건으로 바꿔 쓰세요</p>
+  <p>기기값·요금·위약금·결합 할인 손실까지 넣고 24개월 총액으로 비교 · 요금제 31종 · 성지 시세 22개 채널(2026-12-17) · 기본값은 예시이니 내 조건으로 바꿔 쓰세요</p>
 </div></header>
 
 <nav class="tabs"><div class="wrap" role="tablist">
   <button class="tab on" data-tab="calc" role="tab" aria-selected="true">손익계산기</button>
-  <button class="tab" data-tab="guide" role="tab" aria-selected="false">비교 가이드</button>
+  <button class="tab" data-tab="plans" role="tab" aria-selected="false">요금제</button>
+  <button class="tab" data-tab="sise" role="tab" aria-selected="false">성지 시세표</button>
+  <button class="tab" data-tab="lines" role="tab" aria-selected="false">회선 현황</button>
 </div></nav>
 
 <main class="wrap">
@@ -364,42 +404,48 @@ footer.site p{margin:0}
       <div class="card-h"><h2>기기 선택</h2><span class="muted" id="retail-out">—</span></div>
       <div class="chips" id="model-chips"></div>
       <p class="hint" id="model-note"></p>
+      <div class="sub-h" style="margin:12px 0 6px">12/14~12/17 성지 시세 <span class="muted" style="font-weight:500">중앙값 · 괄호 최저~최고 (만원)</span></div>
+      <div class="tbl-wrap"><table class="tbl sise" id="sise-ref"></table></div>
       <div class="two" style="margin-top:10px;grid-template-columns:1fr">
         <label class="fld"><span>자급제 구매가</span><input type="text" inputmode="numeric" data-r="jaje" data-f="device" id="device-jaje" aria-label="자급제 구매가"><b>원</b></label>
       </div>
-      <p class="hint">자급제 구매가는 알뜰폰·기존폰 유지 경로에만 쓰입니다. 통신사 경로의 기기값은 아래 ‘경로별 조건’에서 따로 넣으세요(현금완납가, 페이백은 음수).</p>
+      <p class="hint">자급제 구매가는 알뜰폰과 조합할 때만 쓰입니다. 성지 기기값은 아래 ‘경로별 조건’에서 통신사별로 넣습니다(현금완납가, 페이백은 음수).</p>
     </div>
 
     <div class="card">
-      <div class="card-h"><h2>알뜰폰 월 요금</h2><span class="muted">자급제·기존폰 경로에 적용</span></div>
+      <div class="card-h"><h2>알뜰폰·무약정 월 요금</h2><span class="muted">자급제·기존폰 경로에 적용</span></div>
       <div class="mvno-big"><b id="mvno-out" class="mono">22,900</b><s>원/월</s><span class="muted" style="font-size:12px;margin-left:auto" id="mvno-24"></span></div>
-      <input type="range" id="mvno-range" min="3000" max="60000" step="100" aria-label="알뜰폰 월 요금">
+      <input type="range" id="mvno-range" min="5000" max="60000" step="100" aria-label="알뜰폰 월 요금">
       <div class="chips" id="mvno-chips" style="margin-top:6px"></div>
-      <p class="hint">영상·스트리밍을 많이 보면 <b>3Mbps 이상(11GB+ 일 2GB)</b> 구간을 권장합니다. 요금제는 자주 바뀌니 가입 전에 실제 조건을 확인하세요.</p>
+      <p class="hint">최근 3개월 평균 사용량을 통신사 앱에서 확인한 뒤, 그보다 한 단계 위 구간을 고르면 소진 걱정이 적습니다(<b>100GB+5Mbps</b>는 소진 후 1080p 영상 가능, 71GB(11GB+일2GB+3Mbps)는 가벼운 사용자용). 통신사별 전체 비교는 <button class="ghost" data-tab="plans" style="padding:3px 8px;font-size:11.5px;vertical-align:1px">요금제 탭</button></p>
     </div>
 
     <div class="card">
-      <div class="card-h"><h2>내 현재 상태</h2><span class="muted">지금 쓰는 회선 기준</span></div>
+      <div class="card-h"><h2>내 현재 상태</h2><span class="muted">청구서·약정 기준으로 입력</span></div>
       <div class="two">
         <label class="fld"><span>현재 월 요금</span><input id="current-fee" type="text" inputmode="numeric" aria-label="현재 월 요금"><b>원</b></label>
         <label class="fld"><span>해지 위약금</span><input id="penalty" type="text" inputmode="numeric" aria-label="해지 위약금"><b>원</b></label>
       </div>
-      <p class="hint">현재 월 요금은 각종 할인이 반영된 <b>실제 청구액</b>을 넣으세요. 위약금은 통신사 앱이나 114에서 확인한 오늘 해지 기준 금액입니다.</p>
+      <p class="hint" style="margin-top:8px">실납부액 = 요금제 정가 − 선택약정·결합 할인. 통신사 앱 청구서의 <b>실납부액</b>을 그대로 넣으세요.<br>위약금은 통신사 앱·114에서 <b>오늘 해지 기준</b>으로 조회한 금액(요금 약정 반환금 + 기기 지원금 반환금)을 넣습니다.</p>
 
-      <div class="sub-h">번호이동 시 잃는 결합·구독 할인</div>
-      <label class="fld"><span>월 할인 손실</span><input id="family-loss" type="text" inputmode="numeric" aria-label="월 할인 손실"><b>원/월</b></label>
-      <p class="hint">가족결합·인터넷 결합·구독 할인이 회선을 옮기면 끊기는 경우 그 월 금액. 24개월에 걸쳐 손실로 계산합니다. 모르면 0으로 두세요.</p>
+      <div class="sub-h">SKT를 떠날 때 가족결합 손실</div>
+      <div class="seg" id="fam-seg">
+        <button data-val="max" class="on">전부 상실 (최대)</button>
+        <button data-val="keepmom">가족 할인 유지</button>
+        <button data-val="none">미포함 (순수 비교)</button>
+      </div>
+      <p class="hint" id="fam-hint"></p>
 
       <div class="toggles">
-        <label class="sw"><input type="checkbox" id="skt-waived"><span></span>같은 통신사 기기변경 시 위약금 유예·면제</label>
-        <label class="sw"><input type="checkbox" id="show-keep"><span></span>기존폰 유지 + 알뜰폰 경로 포함</label>
+        <label class="sw"><input type="checkbox" id="skt-waived"><span></span>SKT 기변 시 기존 위약금 유예·면제</label>
+        <label class="sw"><input type="checkbox" id="show-keep"><span></span>기존폰 + 알뜰폰 경로 포함</label>
       </div>
     </div>
 
     <div class="card">
-      <div class="card-h"><h2>경로별 조건</h2><button class="ghost" id="reset-routes">예시값으로 되돌리기</button></div>
+      <div class="card-h"><h2>경로별 조건</h2><button class="ghost" id="reset-routes">시세 기본값으로</button></div>
       <div id="route-boxes"></div>
-      <p class="hint">기기값은 매장에서 받은 견적(현금완납가)을 넣으세요. 고가 요금제 유지 개월·부가서비스는 시세표 조건에 맞게 조정하면 24개월 총액이 실제와 가까워집니다.</p>
+      <p class="hint">고가 요금제 6개월은 업계 관행입니다(시세표에 명시된 건 회선 유지 240/200일). 부가서비스는 보험(T올케어·폰케어·폰교체패스)을 뺀 확인된 월액입니다.</p>
     </div>
 
   </div>
@@ -417,61 +463,303 @@ footer.site p{margin:0}
     <div class="card">
       <div class="card-h"><h2>누적 지출표</h2><span class="muted">원 · 개통 시점 위약금 포함</span></div>
       <div class="tbl-wrap" id="tbl"></div>
-      <p class="hint">현상유지 = 지금 그대로 24개월. 나머지 경로는 개통 첫 달에 위약금이 한 번에 들어가고, 결합 손실은 매달 나눠 반영됩니다. 24개월 값이 최종 비교액입니다.</p>
+      <p class="hint">현상유지 = 지금 그대로 24개월. 나머지 경로는 개통 첫 달에 위약금이 한 번에 들어가고, 결합 손실은 매달 나눠 반영됩니다. 24개월 값이 최종 비교액이고, 중간값은 앞서 본 ‘순수 기기+요금’ 표보다 위약금·결합손실 때문에 큽니다.</p>
     </div>
   </div>
 
 </div>
 </section>
 
-<!-- ================= TAB 2 : 가이드 ================= -->
-<section class="panel hide" id="tab-guide">
+<!-- ================= TAB : 요금제 ================= -->
+<section class="panel hide" id="tab-plans">
+
+  <div class="card" id="plans-hero">
+    <div class="card-h"><h2>80~100GB · 무제한 요금제 비교</h2><span class="muted">2026-12-12 조사 · 각 사 공식몰 기준</span></div>
+    <div class="kv-grid">
+      <div class="kv"><span>이 표의 범위</span><b>100GB+</b><i>무제한 · 100GB+5M · 71GB(11GB+일2GB)</i></div>
+      <div class="kv"><span>할인 반영 기준</span><b>선약 25%</b><i>SKT는 결합 할인 10%까지, 무약정은 정가 그대로</i></div>
+      <div class="kv"><span>이 표의 후보</span><b id="plan-hero-count">31종</b><i>무제한 · 100GB+ · 71GB(11GB+일2GB)</i></div>
+      <div class="kv"><span>24개월 순액 1위</span><b id="plan-hero-best">—</b><i id="plan-hero-best-sub">위약금·결합손실 포함</i></div>
+    </div>
+    <div class="callout info"><b>2026년 12월 기준 바뀐 것</b><br>
+    · SKT는 7/2 통합요금제로 개편 — <b>5GX 레귤러(69,000·110GB+5M)·레귤러플러스(79,000·250GB+5M)</b>는 신규 가입이 끝나고 <b>라이트 69·79</b>가 후속입니다.<br>
+    · LG U+는 6/1 통합요금제로 개편 — 5G 스탠다드(150GB) 등 53종이 5/31 신규 가입 종료, <b>데이터플랜 125GB=70,000원</b>이 후속입니다.<br>
+    · <b>만 34세 이하 청년 전용(SKT 라이트 청년 혜택·KT Y덤·LGU+ 유쓰)은 나이 조건이 있어</b> → 표에서 뺐습니다.</div>
+  </div>
 
   <div class="card">
-    <div class="card-h"><h2>24개월 총액으로 비교하세요</h2><span class="muted">기기값만 보면 순위가 뒤집힙니다</span></div>
-    <ul class="tight">
-      <li><b>기기값 + 요금 + 부가서비스 + 위약금 + 결합 손실</b>을 24개월로 합쳐야 실제 순위가 나옵니다. 기기값이 싼 경로가 부가서비스·고가 요금제 때문에 총액은 더 비싼 경우가 흔합니다.</li>
-      <li><b>고가 요금제 유지 개월</b>이 총액을 크게 바꿉니다. 6개월 유지 조건이면 그 뒤 저가 요금제로 내리는 것을 전제로 계산하세요.</li>
-      <li><b>페이백은 0으로 두고</b> 계산하는 게 안전합니다. 개통 후 지급이 늦어지거나 지급되지 않는 경우가 있습니다.</li>
-      <li>자급제 + 알뜰폰은 위약금이 거의 없고 6~12개월마다 갈아탈 수 있어, 같은 기기를 오래 쓰는 사람에게 유리한 경우가 많습니다.</li>
+    <div class="card-h"><h2>통신사별 요금제</h2><span class="muted">카드를 누르면 계산기에 반영</span></div>
+    <div class="plan-filter" id="plan-filter"></div>
+    <div class="seg" id="plan-sort" style="margin-bottom:10px">
+      <button data-sort="total" class="on">24개월 총액순</button>
+      <button data-sort="month">월 요금순</button>
+    </div>
+    <div id="plan-summary"></div>
+    <div id="plan-list"></div>
+    <p class="hint">금액은 <b>내 조건의 실납부</b>입니다. SKT는 선택약정 25% + 온가족할인 10%를, KT·LGU+는 선택약정 25%를 반영했고, 무약정(다이렉트·요고·너겟·알뜰폰)은 할인 없이 정가 그대로입니다. ‘현재 대비’는 24개월 요금 차이에서 이탈 시 위약금·가족결합 손실을 더한 값입니다.</p>
+  </div>
+
+  <div class="card">
+    <div class="card-h"><h2>고르기 전에 걸리는 것</h2><span class="muted">2026-12-12 확인</span></div>
+    <div class="callout warn"><b>① 위약금·결합 손실이 알뜰폰 절감액을 지울 수 있습니다</b><br>
+    알뜰폰 100GB+는 월 2만 원대까지 내려가지만, 지금 회선을 해지하면 <b>요금 약정 반환금 + 기기 지원금 반환금 + 끊기는 결합 할인</b>이 한 번에 붙습니다. 같은 통신사에서 요금제만 낮추는 경로는 이 돈이 들지 않으니, 위 두 값을 넣고 24개월로 비교해 보세요. 결합 상품 중에는 신규 가입이 끝나 해지 후 재가입이 안 되는 것도 있으니 114에서 확인해야 합니다.</div>
+    <div class="callout warn" style="margin-top:8px"><b>② 요금제를 낮추면 기기 반환금이 나올 수 있습니다</b><br>
+    기기 지원금 약정이 남아 있으면 그 전에 요금제를 하향할 때 <b>지원금 반환금</b>이 청구될 수 있습니다. 통신사 앱에서 약정 만료일과 반환금을 확인하고, 만료 후에는 위약금 없이 알뜰폰으로 옮길 수 있습니다.</div>
+    <div class="callout info" style="margin-top:8px"><b>③ 프로모션가는 7개월짜리입니다</b><br>
+    알뜰폰 ‘월 3,300원’은 첫 7개월만이고 8개월째부터 45,100~48,400원으로 오릅니다. 표의 24개월 총액은 특가×7 + 정가×17로 계산했습니다. <b>평생 할인</b>은 쉐이크 100GB+ 25,900원·SK7 40,900원·U+유 38,990원처럼 처음부터 끝까지 같은 가격입니다.</div>
+    <div class="callout info" style="margin-top:8px"><b>④ 다이렉트·요고·너겟은 ‘요금제만 변경’이 안 됩니다</b><br>
+    신규가입·번호이동·기기변경(자급제 확정기변)으로만 가입되고, 기존 약정은 해지(위약금)하거나 승계(이후 약정할인 포기)해야 합니다. LTE 요금제도 5G 단말에서 쓸 수 있습니다(속도는 요금제 기준).</div>
+    <p class="hint">출처 · <a href="https://www.tworld.co.kr">SKT T월드</a> · <a href="https://shop.tworld.co.kr/magazine/plan/tds-direct-plan.html">T 다이렉트샵</a> · <a href="https://product.kt.com/static/prodetail/1693/mobile/m_htmlUploadType_20260715191228.html">KT 베이직</a> · <a href="https://shop.kt.com/unify/yogo.do">KT 요고</a> · <a href="https://www.lguplus.com/support/service/notice/2000053617">LG U+ 개편 공지</a> · <a href="https://www.lguplus.com/direct/plan/mobile/5g">너겟49</a> · <a href="https://www.sk7mobile.com/prod/data/callingPlanView.do?prodCd=PC0RB00497">SK 7모바일</a> · <a href="https://www.ktmmobile.com/rate/rateProductDetail.do?rateAdsvcCd=PL2595298&rateAdsvcGdncSeq=517">KT M모바일</a> · <a href="https://www.moyoplan.com/plans/26262">U+유모바일</a> · <a href="https://pyungyo.com">평생요금제닷컴</a></p>
+    <p class="hint">가격은 2026-12-12에 확인한 값입니다. 프로모션·재고·가입 조건은 수시로 바뀌니 가입 직전에 공식몰에서 한 번 더 확인하세요.</p>
+  </div>
+
+</section>
+
+<!-- ================= TAB 2 : 시세표 ================= -->
+<section class="panel hide" id="tab-sise">
+
+  <div class="card" id="sise-hero">
+    <div class="card-h"><h2>성지 시세표 · 2026-12-17 수집</h2><span class="muted" id="sise-hero-meta"></span></div>
+    <div class="kv-grid" id="sise-hero-kv"></div>
+    <p class="hint" id="sise-hero-note"></p>
+  </div>
+
+  <div class="card">
+    <div class="card-h"><h2>카톡 시세표 12곳 — 조건부터 구분</h2><span class="muted">2026-12-15~16 갱신 · 아셀폰 12/15</span></div>
+    <p class="hint" style="margin-top:0">웹에서 로그인 없이 숫자를 읽을 수 있는 카톡 채널 12곳을 모두 반영했습니다. 값은 전부 <b>현금완납·256GB</b> 기준이고, 이미지형은 <b>일반/현금완납 칸</b>만 썼습니다(카드제휴·유심단독 칸 제외).</p>
+    <div class="kv-grid">
+      <div class="kv"><span style="color:var(--warn);font-weight:700">결합형 — 인터넷+TV·3인 결합 포함가</span><b style="font-size:13px">호갱노노 · 직폰 분당 · 폰사이소 부산사하 · 순진 용인 · 폰장군 안성</b><i>모바일+인터넷+TV 동시가입 지원금이 가격에 들어 있음(폰장군은 3인 결합 기준). 미가입 시 추가금 80만원(순진 +60만원, 폰장군 SK+30·KT+20·LG+20만). 5곳 모두 ‘결합’ 표시</i></div>
+      <div class="kv"><span style="color:var(--good);font-weight:700">무결합·무카드</span><b style="font-size:13px">국밥폰 신도림 · 폰킹 신월 · 설탕텔레콤 부산대 · 테크노마트 · 직폰 별내 · 아셀폰 잠실 · 판다폰 탕정</b><i>인터넷 결합·기기반납·제휴카드 조건 없음 명시. 부가서비스는 미가입 시 추가금(3~7만)</i></div>
+      <div class="kv"><span style="font-weight:700">걸리는 조건 하나씩</span><b style="font-size:13px">SJ여서</b><i>SJ여서 KT·LG 갤럭시는 워치 개통 포함(미개통 +5만). 폰장군은 12/13부터 3인 결합 기준으로 바뀌어 결합형으로 옮겼고, 17에어·17프로 일부 칸은 소진</i></div>
+    </div>
+    <div class="callout warn"><b>상담 때 확인할 것</b><br>
+    ① 결합형 5곳은 <b>인터넷+TV(폰장군은 3인)를 같이 안 하면 표값이 아님</b> — 아래 ‘결합 제외’로 중앙값을 따로 볼 수 있습니다.<br>
+    ② 부가서비스는 대부분 “필수 아님”이지만 <b>미가입 시 +3~8만원</b>이 붙습니다(국밥폰 SK+3/KT+4/LG+5, 아셀폰 SK최대 6/KT 8/LG 15).<br>
+    ③ 요금제 유지 <b>186~191일</b>(6개월)이 표준이고, 폰킹·SJ는 SK만 짧게 잡습니다. 선택약정은 공시만큼 추가됩니다.<br>
+    ④ 호갱노노는 시세표가 두 장 — <b>왼쪽 ‘기기값 최대 할인 조건’</b> 값만 넣었습니다(오른쪽은 4~20만원 비쌈).</div>
+  </div>
+
+  <div class="card">
+    <div class="card-h"><h2>아이폰 18 Pro 256 · 채널별</h2><span class="muted">단위 만원 · 12/14~12/17</span></div>
+    <div class="chips" style="margin-bottom:8px">
+      <button type="button" class="chip sm on" data-sise-view="all"><b>A군 전체 22곳</b><span>중앙값 그대로</span></button>
+      <button type="button" class="chip sm" data-sise-view="clean"><b>결합 제외 17곳</b><span>인터넷+TV 미가입 기준</span></button>
+    </div>
+    <div class="tbl-wrap"><table class="tbl sise" id="sise-ip18p"></table></div>
+    <p class="hint">굵은 값은 그 조건의 최저가입니다. A군은 공시지원금+판매점 추가지원금 기준의 현금완납가(부가서비스 별도/명시), B군은 부가서비스·제휴카드를 포함했거나 조건을 밝히지 않은 호가라 <b>같은 줄에서 비교하면 안 됩니다</b>. <span style="color:var(--warn)">결합</span> 표시는 인터넷+TV 지원금이 가격에 포함된 채널입니다.</p>
+  </div>
+
+  <div class="card">
+    <div class="card-h"><h2>기종별 성지 시세 범위</h2><span class="muted">굵게 = 중앙값 · 작게 = 최저~최고·평균(만원)</span></div>
+    <div class="tbl-wrap"><table class="tbl sise" id="sise-range"></table></div>
+    <p class="hint">같은 날·같은 조건에서도 아이폰 18 Pro 256은 LG번이 <b>30만~83.1만</b>(53만원 차이), KT번이 <b>35만~105만</b>, SKT번이 <b>75만~101.1만</b>까지 벌어집니다. 중앙값이 “오늘 흔히 부르는 값”, 최저가는 특정 매장 재고에 걸린 값입니다. 음수(차비)는 기기값 0원에 현금을 받는 조건입니다.</p>
+  </div>
+
+  <div class="card">
+    <div class="card-h"><h2>지역·채널별 비교</h2><span class="muted">아이폰 18 Pro 256 · 만원</span></div>
+    <div class="tbl-wrap"><table class="tbl sise" id="sise-region"></table></div>
+    <p class="hint">같은 지역 안에서도 매장별 차이가 크고, <b>결합 지원금이 포함된 가격</b>인지가 가장 큰 변수입니다. 아래 ‘결합 제외’를 눌러 결합 없는 값과 나란히 보세요. 반대로 신도림(국밥폰·테크노마트)·양천(폰킹)·별내(직폰)는 결합·카드 없이 같은 값을 부릅니다. 같은 체인(봉이)인데도 수도권과 호남 가격이 다르니 지방 표를 수도권 기준으로 읽으면 안 됩니다.</p>
+  </div>
+
+  <div class="card">
+    <div class="card-h"><h2>성지 조건 — 12/2 확인</h2><span class="muted">아이폰 18 Pro 256 · 봉이·바른마켓·제로폰</span></div>
+    <div class="tbl-wrap">
+      <table class="tbl sise">
+        <thead><tr><th>항목</th><th>SKT</th><th>KT</th><th>LGU+</th></tr></thead>
+        <tbody>
+          <tr><th>기준 요금제</th><td>5G 베스트 109<br>109,000</td><td>초이스 110<br>110,000</td><td>플러스플랜 115<br>115,000</td></tr>
+          <tr><th>공시지원금</th><td colspan="3">450,000 (아이폰 18 Pro 256 · 세 통신사 동일)</td></tr>
+          <tr><th>판매점 추가지원금<br>(봉이 서울)</th><td>601,000</td><td>851,000</td><td>901,000</td></tr>
+          <tr><th>부가서비스<br>(봉이 기준)</th><td>T올케어6 i고급<br>+마이스마트콜3<br>월 13,300 · M+2</td><td>필수팩L+디즈니<br>+스타벅스+폰케어<br>월 31,300 · M+3</td><td>V컬러링+벨링<br>교보SAM+구글원<br>폰교체패스200<br>월 44,890 · M+4</td></tr>
+          <tr><th>부가 미가입<br>추가금(바른마켓)</th><td>+4만</td><td>+6만<br>(매장 최대 +16만)</td><td>+8만</td></tr>
+          <tr><th>회선 유지</th><td>240일</td><td>240일</td><td>200일</td></tr>
+          <tr><th>요금제 유지</th><td colspan="3">고가요금제 6개월 관행 · 매장에 따라 185일 표기</td></tr>
+          <tr><th>24개월 최소 총부담<br>(봉이 · 18P 256)</th><td>2,389,900</td><td>2,321,200</td><td>2,364,450</td></tr>
+          <tr><th>기변 시 기존폰<br>사용기간 조건</th><td>240일 미만 문의</td><td>1년 미만<br>온라인 +7만·매장 +5만</td><td>1년 미만 +7만</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout warn"><b>12/2에 새로 확인된 함정 5가지</b><br>
+    ① <b>기기값 순위와 24개월 총액 순위가 뒤집힙니다</b> — 봉이 LG번이 64만원이 KT 69만원보다 싼데, LG 부가서비스(월 4.4만×4개월) 때문에 24개월 총액은 KT가 4.3만원 더 쌉니다.<br>
+    ② <b>유지기간이 두 종류</b> — 회선 유지 240/200일(바른마켓·대동)과 요금제 유지 185일(광진구 매장)을 따로 물어야 합니다.<br>
+    ③ <b>부가서비스 유지기간이 통신사별로 다름</b> — SK M+1~M+2 / KT M+3 / LG M+3~M+4.<br>
+    ④ <b>제휴카드 포함 호가는 17~21만원까지</b> 내려갑니다(헤이좌표·블루폰성지). 카드를 안 만들면 그 가격은 없습니다.<br>
+    ⑤ <b>페이백은 개통 후 지급</b> — 봉이케어(200% 보상)는 봉이 한정이고 일반 매장은 지연·잠수 위험이 있습니다.</div>
+  </div>
+
+  <details class="prev-block" id="sise-prev">
+    <summary>12/1 이전 표본 — 기존 4개 출처 <span class="muted">(펼치기)</span></summary>
+  <div class="card">
+    <div class="card-h"><h2>아이폰 18 Pro 256GB · 성지 현금완납 시세</h2><span class="muted">2026-12-01 기준 · 단위 만원</span></div>
+    <div class="tbl-wrap">
+      <table class="tbl sise">
+        <thead><tr><th>조건</th><th>바른마켓<br>온라인</th><th>바른마켓<br>매장</th><th>봉이<br>11/30</th><th>대동폰지도<br>11/30</th></tr></thead>
+        <tbody>
+          <tr><th>SKT 번이</th><td>94</td><td>107</td><td><b class="min">84</b></td><td>96</td></tr>
+          <tr><th>SKT 기변</th><td>109</td><td>117</td><td>109</td><td><b class="min">108</b></td></tr>
+          <tr><th>KT 번이</th><td>125</td><td>87</td><td><b class="min">79</b></td><td>81</td></tr>
+          <tr><th>KT 기변</th><td>127</td><td>93</td><td><b class="min">89</b></td><td>89</td></tr>
+          <tr><th>LGU+ 번이</th><td>74</td><td>83</td><td><b class="min">59</b></td><td>71</td></tr>
+          <tr><th>LGU+ 기변</th><td>121</td><td>102</td><td>94</td><td><b class="min">91</b></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="hint">출고가 1,991,000원 (Apple KR). 최저는 <b>LGU+ 번이 59만원</b> — 출고가 대비 140만원(70%) 할인. 같은 조건에서 출처 간 15~40만원 벌어집니다.</p>
+  </div>
+
+  
+
+<div class="sise-grid">
+
+    <div class="card">
+      <div class="card-h"><h2>다른 기종 최저 시세</h2><span class="muted">괄호 = 출처 간 범위</span></div>
+      <div class="tbl-wrap">
+        <table class="tbl sise">
+          <thead><tr><th>기종</th><th>출고가</th><th>SKT<br>번이</th><th>KT<br>번이</th><th>LGU+<br>번이</th><th>SKT<br>기변</th></tr></thead>
+          <tbody>
+            <tr><th>아이폰 17 256</th><td>145.0만</td><td><b class="min">38</b><small>38~62</small></td><td><b class="min">10</b><small>10~50</small></td><td><b class="min">0</b><small>0~43</small></td><td>42<small>42~72</small></td></tr>
+            <tr><th>아이폰 18 Pro Max 256</th><td>220.0만</td><td>129<small>129~186</small></td><td>124<small>124~170</small></td><td><b class="min">104</b><small>104~129</small></td><td>149<small>149~190</small></td></tr>
+            <tr><th>갤럭시 S26 256</th><td>140.4만</td><td>차비 15<small>1.1~15</small></td><td>차비 25<small>10~25</small></td><td><b class="min">차비 40</b><small>13~40</small></td><td>13<small>1~15</small></td></tr>
+            <tr><th>갤럭시 S26 울트라 256</th><td>194.7만</td><td>39<small>39~67</small></td><td>34<small>34~56</small></td><td><b class="min">19</b><small>19~80</small></td><td>49<small>49~71</small></td></tr>
+            <tr><th>갤럭시 Z 플립8 256</th><td>168.3만</td><td><b class="min">29</b><small>29~60</small></td><td>49<small>49~60</small></td><td>34<small>34~62</small></td><td>44<small>44~64</small></td></tr>
+            <tr><th>갤럭시 Z 폴드8 256</th><td>227.8만</td><td>94<small>94~110</small></td><td>84<small>84~108</small></td><td><b class="min">79</b><small>79~136</small></td><td><b class="min">79</b><small>79~103</small></td></tr>
+            <tr><th>갤럭시 Z 폴드8 울트라 256</th><td>257.7만</td><td>119<small>119~155</small></td><td>139<small>139~150</small></td><td><b class="min">124</b><small>124~176</small></td><td>134<small>134~154</small></td></tr>
+            <tr><th>아이폰 17 에어 256</th><td>미확인</td><td><b class="min">차비 2</b><small>-2~57</small></td><td>18<small>18~32</small></td><td>34<small>25~51</small></td><td>3<small>3~86</small></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="hint">‘차비’는 개통 후 돌려받는 페이백입니다. S26은 번이 기준 차비가 나오는 유일한 주력 기종이고, <b>새 폰이 필요하면 S26+성지가 24개월 총액 최저</b>입니다. ⚠️ 일부 S26·S25 칸은 9만~9.5만원 요금제 조건이 붙어 있어 다른 칸과 직접 비교할 수 없습니다.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-h"><h2>성지 필수 조건</h2><span class="muted">바른마켓 12/1 시세표 원문</span></div>
+      <div class="tbl-wrap">
+        <table class="tbl sise">
+          <thead><tr><th>항목</th><th>SKT</th><th>KT</th><th>LGU+</th></tr></thead>
+          <tbody>
+            <tr><th>기준 요금제</th><td>5G베스트<br>109,000</td><td>초이스110<br>110,000</td><td>플러스플랜<br>115,000</td></tr>
+            <tr><th>부가서비스 미가입<br>추가금(온라인)</th><td>+4만</td><td>+6만</td><td>+8만</td></tr>
+            <tr><th>부가서비스 미가입<br>추가금(매장)</th><td>+4만</td><td>최대 +17만</td><td>+8만</td></tr>
+            <tr><th>회선 유지기간</th><td>240일</td><td>240일</td><td>200일</td></tr>
+            <tr><th>지원금 기준</th><td colspan="3">공시지원금(공통지원금) · 선택약정은 별도 문의</td></tr>
+            <tr><th>할부 구매 시</th><td colspan="3">할부수수료 2만 + 연 5.9%</td></tr>
+            <tr><th>기변 시 기존폰<br>사용기간 조건</th><td>240일 미만<br>사전 문의</td><td>1년 미만<br>+7만/+5만</td><td>1년 미만<br>+7만</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout warn"><b>시세표의 함정 4가지</b><br>
+      ① ‘실구매가 0원’은 선택약정·제휴카드·중고 반납을 빼서 만든 숫자 → 실제 기기값이 아닙니다.<br>
+      ② 부가서비스 미가입 시 추가금이 붙습니다(KT 매장은 최대 +17만, KT신한카드 발급 조건 포함).<br>
+      ③ 페이백은 개통 후 지급이라 잠수·지연 위험이 있어 0으로 두고 계산하는 게 안전합니다.<br>
+      ④ 공시 vs 선택약정 — 기기값 차액이 65만원보다 작으면 선택약정이 유리합니다.</div>
+    </div>
+
+  </div>
+
+  
+  </details>
+
+<div class="card">
+    <div class="card-h"><h2>알뜰폰 요금제 · 24개월 합계</h2><span class="muted">2026-12-01 00:26 · 3,841개 중 주요</span></div>
+    <div class="tbl-wrap">
+      <table class="tbl sise">
+        <thead><tr><th>구간</th><th>사업자 · 요금제</th><th>스펙</th><th>월 요금</th><th>24개월</th></tr></thead>
+        <tbody>
+          <tr><th rowspan="3">5GB 이하</th><td>프리티 5G 든든한200분5G</td><td>5GB·200분</td><td class="mono">990</td><td class="mono"><b class="min">23,760</b></td></tr>
+          <tr><td>LG헬로모바일 슬림 500MB</td><td>0.5GB·50분</td><td class="mono">1,900</td><td class="mono">45,600</td></tr>
+          <tr><td>KT엠모바일 초알뜰 1GB</td><td>1GB·100분</td><td class="mono">2,900</td><td class="mono">69,600</td></tr>
+
+          <tr><th rowspan="4">7GB+ 1Mbps</th><td>A모바일 A 갓성비 유독 7GB+</td><td>7GB·1M</td><td class="mono">5,000</td><td class="mono"><b class="min">120,000</b></td></tr>
+          <tr><td>아이즈모바일 [L]아이즈팩 7GB+</td><td>7GB·1M</td><td class="mono">9,900→24,200</td><td class="mono">237,600</td></tr>
+          <tr><td>프리티 프리티데이터 7G+1M</td><td>7GB·1M</td><td class="mono">13,970→20,900</td><td class="mono">335,280</td></tr>
+          <tr><td>U+유모바일 LTE 7GB+</td><td>7GB·1M</td><td class="mono">15,900</td><td class="mono">381,600</td></tr>
+
+          <tr><th rowspan="5">11GB+일2GB<br>3Mbps ★</th><td>Well WELL 71GB+</td><td>11GB+2GB·3M</td><td class="mono">22,000→49,500</td><td class="mono"><b class="min">528,000</b></td></tr>
+          <tr><td>찬스모바일 음성기본 11GB+</td><td>11GB+2GB·3M</td><td class="mono">22,500→38,500</td><td class="mono">540,000</td></tr>
+          <tr><td>아이즈모바일 [L] 11GB+일2GB</td><td>11GB+2GB·3M</td><td class="mono">22,900→45,100</td><td class="mono">549,600</td></tr>
+          <tr><td>쉐이크모바일 LTE 11GB+</td><td>11GB+2GB·3M</td><td class="mono">23,900 평생</td><td class="mono">573,600</td></tr>
+          <tr><td>U+유모바일 LTE 스페셜</td><td>11GB+2GB·3M</td><td class="mono">32,990</td><td class="mono">791,760</td></tr>
+
+          <tr><th rowspan="4">100GB+ 5Mbps</th><td>이지모바일 125GB+5M</td><td>125GB·5M</td><td class="mono">22,400→48,400</td><td class="mono"><b class="min">537,600</b></td></tr>
+          <tr><td>A모바일 A 5G 스페셜 150GB+</td><td>150GB·5M</td><td class="mono">23,000→52,800</td><td class="mono">552,000</td></tr>
+          <tr><td>아이즈모바일 [L]150GB+</td><td>150GB·5M</td><td class="mono">25,000 평생</td><td class="mono">600,000</td></tr>
+          <tr><td>U+유모바일 LTE 스페셜 플러스</td><td>100GB·5M</td><td class="mono">38,200</td><td class="mono">916,800</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="hint">같은 스펙(11GB+일2GB+3Mbps)에서 52.8만 ~ 82.1만으로 <b>1.55배 차이</b>. 1군 브랜드(SK7·KT엠·U+유·헬로)는 비싼 대신 사은품이 이를 일부 상쇄합니다. 기간할인 요금제는 24개월 합계로 비교해야 하고, 3~4년 쓰면 순위가 뒤집힙니다.</p>
+    <div class="callout info"><b>12월 프로모션 (사은품이 실질 월 요금을 바꿉니다)</b><br>
+    · SK 7mobile (12/16~12/31 2차): 코드 <span class="mono">무제한찬스</span> → 신세계상품권 20만원(2만×10개월, 7GB+ 40종) · <span class="mono">10개월프리</span> → 12만원(1만×12개월, 1만원 이상 40종) · <b>유심 0원(무상·무료배송) · 번개포인트 최대 20만원(신규)</b>. 세븐픽플러스·12/15 1차 행사는 종료<br>
+    · kt M모바일 (12/16~12/31 연장): <span class="mono">롱타임</span> 대용량 4종 M마켓포인트 2만×24개월(최대 48만, 코드+유심 50만) · 22GB+ 맘껏 월 18,500원(매월 5천원 쿠폰 → 체감 13,500원) · <b>1만원대 1Mbps 실속 요금제 3GB+ 11,900 / 5GB+ 12,900 / 7GB+ 13,900원(신규)</b>. [파티]는 종료<br>
+    · U+유모바일: <b>[역대급] 더알뜰플랜2 24개월 매월 N페이 3,000원 + 월 2,200원 할인(12/14~12/22)</b> · 타임딜·데이터 10GB 더·무제한 체감가 0원(12/9~12/17, 오늘 마감) · N페이 받는 요금제(8/4~12/31)<br>
+    · LG헬로모바일 (12월 2차, 12/11~12/17): 프로모션 코드 <span class="mono">셀프개통</span> → N페이 12만원(15,900원 이상) · 친구추천 → N페이 9만원(1.5만×6개월) · eSIM 다운로드비 0원(~12/31)<br>
+    · 알뜰폰끼리 번호이동은 위약금이 거의 없어 6~12개월마다 갈아타며 사은품을 반복 수령하는 게 실제 최대 이득 루트입니다.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-h"><h2>시세 다시 조사</h2><span class="muted">성지 시세는 하루에도 여러 번 바뀝니다</span></div>
+    <p class="hint" style="margin-top:0">이 화면의 금액은 2026-12-17 10시에 확인한 공개 시세 <b>27개 채널(카톡 12곳 포함)·1,265건</b>입니다. 성지 시세는 하루에도 여러 번 바뀌니, 매장 실시간 호가·요금제 유지 개월·부가서비스 조건은 방문 전 카카오톡으로 문자 확인하세요.</p>
+    <p class="hint" style="margin:0 0 6px">이 표는 <b>2026-12-17</b>에 공개된 시세를 모은 것입니다. 성지 시세는 하루에도 여러 번 바뀌니, 방문 전에 매장에 카카오톡으로 <b>오늘 현금완납가·요금제 유지 개월·부가서비스 조건</b>을 문자로 확인하세요.</p>
+  </div>
+
+</section>
+
+<!-- ================= TAB 3 : 회선 현황 ================= -->
+<section class="panel hide" id="tab-lines">
+
+  <div class="card">
+    <div class="card-h"><h2>월 청구 요약</h2><span class="muted">예시 값 · 청구서를 보고 고쳐 쓰세요</span></div>
+    <div class="two">
+      <label class="fld"><span>휴대폰 월 요금</span><input id="ln-in-phone" type="text" inputmode="numeric" value="55000" aria-label="휴대폰 월 요금"><b>원</b></label>
+      <label class="fld"><span>인터넷 월 요금</span><input id="ln-in-net" type="text" inputmode="numeric" value="22000" aria-label="인터넷 월 요금"><b>원</b></label>
+      <label class="fld"><span>IPTV 월 요금</span><input id="ln-in-tv" type="text" inputmode="numeric" value="11000" aria-label="IPTV 월 요금"><b>원</b></label>
+      <label class="fld"><span>합계</span><b id="ln-total" class="mono" style="font-size:18px">88,000원</b></label>
+    </div>
+    <div class="kv-grid" style="margin-top:10px">
+      <div class="kv"><span>휴대폰</span><b id="ln-phone">55,000원</b><i>요금제 정가 − 약정·결합 할인</i></div>
+      <div class="kv"><span>유선(인터넷·TV)</span><b id="ln-wire">33,000원</b><i>결합 할인 반영 후 실납부</i></div>
+    </div>
+    <p class="hint">휴대폰은 통신사 앱, 인터넷·TV는 유선 청구서에서 확인합니다. 결합 할인이 붙어 있으면 정가와 실납부액이 크게 다르니 청구서의 <b>실납부액</b>을 넣으세요.</p>
+    <div style="margin-top:10px"><button class="btn" type="button" id="ln-apply">휴대폰 요금을 손익계산기에 넣기</button></div>
+  </div>
+
+  <div class="card">
+    <div class="card-h"><h2>약정 · 위약금</h2><span class="muted">오늘 해지 기준으로 조회</span></div>
+    <div class="lineitem"><span>요금 약정 할인 반환금</span><b>통신사 앱·114</b></div>
+    <div class="lineitem"><span>기기 지원금 반환금</span><b>통신사 앱·114</b></div>
+    <div class="lineitem"><span>인터넷 · TV 할인반환금</span><b>유선 106</b></div>
+    <div class="lineitem"><span>단말기 할부 잔액</span><b>통신사 앱</b></div>
+    <p class="hint">요금제를 <b>낮추는 것만으로도</b> 기기 지원금 반환금이 나올 수 있습니다. 조회한 합계를 ‘손익계산기’의 <b>해지 위약금</b>에 넣으면 비교에 반영됩니다.</p>
+  </div>
+
+  <div class="card">
+    <div class="card-h"><h2>가족결합 · 구독</h2><span class="muted">번호이동 시 끊기는 항목</span></div>
+    <div class="tbl-wrap">
+      <table class="tbl">
+        <thead><tr><th style="text-align:left">항목</th><th style="text-align:left">확인 방법</th></tr></thead>
+        <tbody>
+          <tr><th style="text-align:left">가족결합 할인</th><td style="text-align:left;white-space:normal">통신사 앱의 결합 할인 내역 — 내 회선 할인과 가족 회선 할인을 따로 확인</td></tr>
+          <tr><th style="text-align:left">인터넷·TV 결합 할인</th><td style="text-align:left;white-space:normal">유선 청구서의 결합 할인 줄. 휴대폰을 옮기면 함께 사라질 수 있음</td></tr>
+          <tr><th style="text-align:left">구독·멤버십</th><td style="text-align:left;white-space:normal">통신사 앱의 구독 목록과 다음 결제일</td></tr>
+          <tr><th style="text-align:left">재가입 가능 여부</th><td style="text-align:left;white-space:normal">신규 가입이 끝난 결합 상품은 해지 후 되돌릴 수 없음 → 114 확인</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="hint">번호이동·알뜰폰으로 옮기면 이 할인들이 끊깁니다. 월 할인액 × 남은 개월을 ‘가족결합 손실’로 두면 24개월 총액 비교가 정확해집니다.</p>
+  </div>
+
+  <div class="card">
+    <div class="card-h"><h2>옮기기 전에 확인할 것</h2></div>
+    <ul class="tight" style="margin-top:0">
+      <li>오늘 해지 기준 위약금 → 통신사 앱 · 휴대폰 114</li>
+      <li>인터넷·IPTV 할인반환금 → 유선 106</li>
+      <li>가족결합 유지·재가입 가능 여부 → 114</li>
+      <li>구독·멤버십 다음 결제일과 잔여 혜택</li>
+      <li>단말기 할부 잔액·할부 수수료</li>
+      <li>기변 시 기존 위약금 유예·면제 조건 → 매장 · 114</li>
     </ul>
+    <div class="callout info">정확한 당일 정산액은 휴대폰 <b>114</b>, 유선 <b>106</b>(모두 무료)에서 확정하는 것이 안전합니다.</div>
   </div>
-
-  <div class="card">
-    <div class="card-h"><h2>시세표에서 확인할 것</h2><span class="muted">상담 전에 물어보면 좋은 항목</span></div>
-    <div class="tbl-wrap">
-      <table class="tbl">
-        <thead><tr><th>항목</th><th style="text-align:left">확인 포인트</th></tr></thead>
-        <tbody>
-          <tr><th>실구매가</th><td style="text-align:left;white-space:normal">선택약정·제휴카드·기기반납을 빼서 만든 숫자인지. 실제 기기값(할부원금)과 다릅니다.</td></tr>
-          <tr><th>부가서비스</th><td style="text-align:left;white-space:normal">가입 조건인지, 미가입 시 추가금이 얼마인지, 유지 개월은 몇 개월인지.</td></tr>
-          <tr><th>요금제 유지</th><td style="text-align:left;white-space:normal">회선 유지 기간과 요금제 유지 기간은 별개입니다. 둘 다 확인하세요.</td></tr>
-          <tr><th>결합 조건</th><td style="text-align:left;white-space:normal">인터넷·TV 동시가입 지원금이 가격에 포함돼 있으면, 미가입 시 추가금이 붙습니다.</td></tr>
-          <tr><th>지원금 종류</th><td style="text-align:left;white-space:normal">공시지원금 기준인지 선택약정 기준인지. 같은 칸이어도 조건이 다르면 비교할 수 없습니다.</td></tr>
-          <tr><th>위약금·반환금</th><td style="text-align:left;white-space:normal">기변 시 기존 위약금이 유예되는지, 실제로 면제되는지.</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </div>
-
-  <div class="card">
-    <div class="card-h"><h2>알뜰폰 요금 구간 (참고)</h2><span class="muted">가입 전 실제 요금제 확인 필수</span></div>
-    <div class="tbl-wrap">
-      <table class="tbl">
-        <thead><tr><th>데이터 구간</th><th>속도 제한</th><th>월 요금대</th><th style="text-align:left">쓰임</th></tr></thead>
-        <tbody>
-          <tr><th>1~5GB</th><td>1Mbps</td><td class="mono">3,000~10,000</td><td style="text-align:left;white-space:normal">통화·메신저 위주, 지도·음악 가끔</td></tr>
-          <tr><th>7GB+</th><td>1Mbps</td><td class="mono">5,000~20,000</td><td style="text-align:left;white-space:normal">짧은 영상, SNS</td></tr>
-          <tr><th>11GB+ 일 2GB</th><td>3Mbps</td><td class="mono">15,000~35,000</td><td style="text-align:left;white-space:normal">영상 스트리밍 무리 없음</td></tr>
-          <tr><th>100GB+</th><td>5Mbps</td><td class="mono">20,000~45,000</td><td style="text-align:left;white-space:normal">데이터를 거의 무제한으로</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="hint">금액대는 참고용입니다. 같은 스펙도 사업자·프로모션에 따라 차이가 크고, 기간 할인 요금제는 24개월 합계로 비교해야 순위가 정확합니다.</p>
-  </div>
-
-  <div class="callout info"><b>이 계산기는 참고 도구입니다.</b> 기본값은 특정 개인·매장의 조건이 아닌 예시이며, 실제 위약금·할인·요금제 조건은 통신사 고객센터(휴대폰 114)와 판매점에서 확인한 값으로 바꿔 넣으세요.</div>
-
 </section>
 
 </main>
@@ -528,49 +816,439 @@ footer.site p{margin:0}
 </div>
 
 <script>
+/* ===== 성지 시세 확장 수집 데이터 (2026-12-17) ===== */
+/* A군(가격 공개 채널) 값만 모아 기종·조건별 최저/중앙/최고/평균을 계산한다 */
+function buildSiseStats(S, opts){
+  opts = opts || {};
+  var keys = ['sk_m','sk_c','kt_m','kt_c','lg_m','lg_c'];
+  var aIds = {};
+  S.sources.forEach(function(src){
+    if(src.grp !== 'A') return;
+    if(opts.excludeCombo && src.combo) return;
+    aIds[src.id] = true;
+  });
+  var out = {};
+  S.models.forEach(function(m){
+    var o = {};
+    keys.forEach(function(k, i){
+      var vals = [];
+      Object.keys(m.rows).forEach(function(sid){
+        if(!aIds[sid]) return;
+        var v = m.rows[sid][i];
+        if(v === null || v === undefined) return;
+        vals.push(v);
+      });
+      if(!vals.length){ o[k] = null; return; }
+      vals.sort(function(a,b){ return a - b; });
+      var n = vals.length, sum = 0;
+      vals.forEach(function(v){ sum += v; });
+      var mid = (n % 2) ? vals[(n - 1) / 2] : (vals[n / 2 - 1] + vals[n / 2]) / 2;
+      o[k] = {min: vals[0], mean: Math.round(sum / n), med: mid, max: vals[n - 1], n: n};
+    });
+    out[m.id] = o;
+  });
+  return out;
+}
+
+var SISE = {
+  asOf: '2026-12-17 10:10',
+  dateLabel: '2026-12-17',
+  sourceCount: 22,
+  sources: [
+    {id:"hogang", name:"호갱노노(스마트폰좌표공유)", region:"서울 신도림·카카오톡 채널", date:"2026-12-14", kind:"매장 공개 시세표(카톡 고정게시 이미지)", grp:"A", combo:true, cond:"공시지원금·현금완납 기준 · 제휴카드X·기존폰 반납X·36/48개월 사기X · 왼쪽 \"기기값 최대 할인 조건\" 값(부가·요금 최소화 조건은 +4~20만) · 인터넷+TV 동시 진행 시 최대 지원 — 미가입 시 추가금은 상담 확인(채널 상세안내에 80만원 문구) · 선택약정 별도 문의 · 제휴카드 진행 시 시세표에서 최소 40만원 추가 할인", url:"https://pf.kakao.com/_xkbfRK/110899923"},
+    {id:"barun_o", name:"바른마켓 온라인", region:"전국·온라인(택배)", date:"2026-12-17", kind:"판매점 공개 시세표", grp:"A", cond:"만원 단위 반올림 · 공시지원금 기준 · 부가서비스 미가입 시 추가금(SKT +4만 / KT +6만 / LGU+ +8만) · 회선유지 SKT·KT 240일, LGU+ 200일", url:"https://barunmarket.com/sise"},
+    {id:"barun_s", name:"바른마켓 매장", region:"전국·매장 방문", date:"2026-12-17", kind:"판매점 공개 시세표", grp:"A", cond:"매장 방문가 · 부가 미가입 추가금(SKT +4만 / KT 최대 +16만(카드 +3만 포함) / LGU+ +8만)", url:"https://barunmarket.com/sise"},
+    {id:"bongee_s", name:"봉이 직영(서울·경기·인천 5곳)", region:"서울·경기·인천 매장", date:"2026-12-16 11:40", kind:"직영매장 공개가", grp:"A", cond:"공시지원금 + 봉이 추가지원금 · 고가요금제 6개월 · 부가서비스 SKT 월13,300원(M+2) / KT 월31,300원(M+3) / LGU+ 월44,890원(M+4) · 12/16 11:40 갱신", url:"https://bongee.ai/answers/prices/today"},
+    {id:"bongee_g", name:"봉이 직영(광주·전남·전북 8곳)", region:"광주·전남·전북 매장", date:"2026-12-16 11:40", kind:"직영매장 공개가", grp:"A", cond:"위와 동일 조건, 권역 가격만 다름 · 12/16 11:40 갱신", url:"https://bongee.ai/answers/prices/today"},
+    {id:"daedong", name:"대동폰지도", region:"전국 매장 수집", date:"2026-12-16", kind:"전국 시세 수집(평균/최저)", grp:"A", cond:"공시지원금 기준 · 전국 성지 매장 시세 일괄 수집 · 부가 유지 3~4개월 관행 · 12/16 갱신", url:"https://sungjimap.kr/prices"},
+    {id:"histation", name:"하이스테이션", region:"경기 가산(온라인·매장)", date:"2026-12-17", kind:"판매점 공개 시세표", grp:"A", cond:"부가서비스 없음·제휴카드 없음·반납 없음·인터넷 결합 없음 · 요금제는 칸별 표기(SK 베스트109/KT 초이스110/LGU+ 플러스플랜115 등) · 12/17자 공지 \"어제(12/16)와 같아요 — 바뀐 값이 없어요\"(아이폰18프로 마지막 변동 12/4, S26은 12/12 13:55, S26U·폴드8U·플립8은 12/16) · 18 프로맥스·에어는 선택약정/512GB 값뿐이라 미반영", url:"https://hi-phone.kr/price/daily/2026-12-17"},
+    {id:"zeropon", name:"제로폰(온라인 셀프개통)", region:"경북 김천·온라인", date:"2026-12-17", kind:"온라인 셀프가입", grp:"A", cond:"개통 요금제 6개월 유지 · KT 미취급 · 공통지원금+추가지원금 상세 공개 · 아이폰17프로는 이번 회차 미게시", url:"https://zeropon.co.kr/price"},
+    {id:"allda", name:"올다", region:"온라인(경기 의정부)", date:"2026-12-17", kind:"판매점 공개 시세표(기종별 6조건)", grp:"A", cond:"기종별 페이지에 통신사·가입유형 6조건 전부 공개 — 공통지원금 값만 사용(선택약정 제외) · 할부원금+월납부액 공개 · 요금제 6개월 유지 · LG U+만 필수 부가(벨링모아 월2,200원·96일)", url:"https://allda.shop/price"},
+    {id:"mania", name:"성지매니아 기준가", region:"전국 기준가(평균 성격)", date:"2026-12-15", kind:"기준가(매장·온라인 정책 종합)", grp:"A", cond:"여러 시세표를 모아 만든 \"기준가\" — 최저가가 아니라 판독 기준값 · 번호이동·공시·256GB · 열 순서 SK/KT/LG로 해석 · 12/15자로 갱신됨", url:"https://xn--9i1bv8kgqgjpe6zg.com/ref"},
+    {id:"ppom_sb", name:"뽐뿌 sb가즈아(빠삭한시세)", region:"전국(업체)", date:"2026-12-01 00:31", kind:"업체 게시글", grp:"B", cond:"요금제 10.9만(SK)/11만(KT)/11.5만(LG) 공시 6개월 · 부가서비스 있음 · 선약은 공시만큼 추가", url:"https://www.ppomppu.co.kr/zboard/view.php?divpage=313&id=pmarket2&no=1562521&page=1"},
+    {id:"ppom_hey", name:"뽐뿌 헤이좌표·블루폰성지", region:"전국(업체 네트워크)", date:"2026-11-30~12-01", kind:"업체 게시글", grp:"B", cond:"표 머리에 \"부가, 제휴\" 명시 — 부가서비스·제휴카드 포함 조건 · 현금시세는 지역별 별도 전달", url:"https://www.ppomppu.co.kr/zboard/view.php?divpage=89&id=phone3&no=633242&page=1"},
+    {id:"ppom_jik", name:"뽐뿌 직폰 사직점", region:"부산 연제구", date:"2026-12-01 14:36", kind:"매장 게시글", grp:"B", cond:"부가서비스 SK M+1 / KT M+3 / LGU+ M+3 · 제휴카드·캡스·신분증보관·워치필수 없음", url:"https://www.ppomppu.co.kr/zboard/view.php?divpage=89&id=phone3&no=633300&page=1"},
+    {id:"ppom_yeonsu", name:"뽐뿌 연수폰맛집", region:"인천 연수구", date:"2026-12-01 17:58", kind:"매장 게시글", grp:"B", cond:"요금제 109,000/110,000/115,000 6개월(공시) · 부가서비스 SK M+1, KT·LGU+ M+3 · 일부 칸은 120요금제 조건", url:"https://www.ppomppu.co.kr/zboard/view.php?divpage=89&id=phone3&no=633350&page=1"},
+    {id:"danggeun", name:"당근 휴대폰성지 대구점", region:"대구 중구 삼덕동", date:"2026-12-02(활동)", kind:"매장 프로필 공개가", grp:"B", cond:"가입유형·요금제·부가 조건 미표기(차비=기기값 0원+현금 페이백) · 조건 확인 필요", url:"https://www.daangn.com/kr/local-profile/%ED%9C%B4%EB%8C%80%ED%8F%B0%EC%84%B1%EC%A7%80-%EB%8C%80%EA%B5%AC%EC%A0%90-ks9yog27ws94/"},
+    {id:"jik_bundang", name:"직폰 분당점", region:"경기 성남 분당", date:"2026-12-16", kind:"카톡 공지 텍스트 시세표(현금완납)", grp:"A", combo:true, cond:"현금완납 · 공시+전환지원금+인터넷+TV 결합 지원금이 포함된 가격 — 모바일+인터넷(1G)+TV 3년약정 동시가입 조건, 미가입 시 추가금 80만원 · 부가서비스는 필수 아님(선택) · 요금제 SK 109,000 M+6 / KT 110,000 / LG 115,000 · KT는 BC바로 SUPER+카드 24개월 48만원 추가할인 별도 · 선택약정은 공시만큼 추가", url:"https://pf.kakao.com/_JZexlG"},
+    {id:"ponking", name:"폰킹 신월점", region:"서울 양천", date:"2026-12-16", kind:"카톡 공지 텍스트 시세표(현금완납)", grp:"A", cond:"현금완납 · 인터넷 미가입 추가금 없음·기기반납 없음·허위부가서비스 없음 명시 · 부가서비스는 선택(강제 아님) · 요금제 SK 109,000 M+6→43,000 / KT 110,000 185일→47,000 / LG 115,000 185일→47,000 · 부가서비스 SK·KT 4개월, LG 95일", url:"https://pf.kakao.com/_jCxbzX"},
+    {id:"ponsaiso", name:"폰사이소 부산사하점", region:"부산 사하", date:"2026-12-16", kind:"카톡 '오늘의 시세' 텍스트(현금완납)", grp:"A", combo:true, cond:"현금완납 · 공통+유통망 지원금 포함 · 인터넷+TV 동시가입(3년약정) 지원금이 포함된 가격, 미가입 시 추가금 80만원 · KT는 BC바로 SUPER+카드 48만원 추가할인 별도 · 부가서비스 선택 · 6기종만 게시", url:"https://pf.kakao.com/_MKIen"},
+    {id:"seoltang", name:"설탕텔레콤 부산대본점", region:"부산 금정", date:"2026-12-16", kind:"카톡 게시글 텍스트(현금완납)", grp:"A", cond:"현금완납 · 기기반납 X·제휴카드 X·상조가입 X 명시 · 공통지원금 또는 선택약정 조건(칸 구분 없음) · 부가서비스 상세는 채널 안내 링크 · 아이폰17에어 미게시", url:"https://pf.kakao.com/_htFtxb"},
+    {id:"sj_yeoseo", name:"SJ여서점", region:"전남 여수", date:"2026-12-16", kind:"카톡 공지 텍스트(현금완납)", grp:"A", cond:"현금완납 · 공시지원금 기준(선택약정 별도 문의)·256GB · 할부 시 +5만 · 부가서비스 SK 2개월 / KT 4개월 / LG 100일(미가입 시 추가금) · KT·LG 갤럭시는 워치 개통 포함 금액(미개통 시 +5만) · SK 18프로맥스 163은 선택약정 값 · 휴대폰+인터넷+TV 가입 시 최대지원 별도", url:"https://pf.kakao.com/_xbPxnyn"},
+    {id:"pandapon", name:"판다폰 탕정점", region:"충남 아산(탕정)", date:"2026-12-16", kind:"카톡 공지 텍스트 시세표", grp:"A", cond:"출고가에서 통신사 공통·추가지원금+매장지원금을 차감한 금액 · 표에 적힌 부가서비스 외 추가 없음 명시 · 같은 통신사로 여러 회선 이동 시 현금사은품 별도 · 12/16자 갱신(17에어 SK 11/17로 정상 범위)", url:"https://pf.kakao.com/_xgTXBX"},
+    {id:"gukbap", name:"국밥폰 신도림점", region:"서울 구로(신도림)", date:"2026-12-16", kind:"카톡 고정게시 이미지(현금완납)", grp:"A", cond:"현금완납 표(오른쪽 카드제휴 적용가 아님) · 인터넷+TV·제휴카드·기기반납·36/48개월 조건 없음 명시 · 부가서비스(보험) 미가입 시 SK +3 / KT +4 / LG +5만 · 요금제 SK 베스트109(109,000)·KT 초이스120(120,000)·LG 플러스115(115,000) 6개월 · SK S26+는 표에 가려져 미판매", url:"https://pf.kakao.com/_yzPZG/106981095"},
+    {id:"technomart", name:"서울 테크노마트성지", region:"서울 구로(신도림)", date:"2026-12-16", kind:"카톡 고정게시 이미지(현금완납)", grp:"A", cond:"현금완납·당일개통·당일수령 · 요금제 109,000/110,000/115,000 6개월 유지 · 하단 기재 부가서비스 외 없음 · 예약 후 방문 필수(미예약 구매 불가) · 할부 시 +5만(할부이자 별도) · 선택약정 시 공통지원금만큼 추가", url:"https://pf.kakao.com/_qUgsX/113440492"},
+    {id:"assel", name:"아셀폰 잠실점", region:"서울 송파(잠실)", date:"2026-12-15", kind:"카톡 게시글 이미지(일반 시세)", grp:"A", cond:"일반 시세 칸 사용(카드제휴 시세 제외) · 요금제 6개월(189일) 유지 · 부가서비스 미가입 시 추가금(SK 최대 6만 / KT 최대 8만 / LG 최대 15만) · 12/15자 시세(12/16 \"연말특가\" 게시물) · 채널명이 \"휴대폰성지 파인애플상가점\"으로 바뀜", url:"https://pf.kakao.com/_vwxaun/115463060"},
+    {id:"jik_byeolnae", name:"직폰 별내점", region:"경기 남양주(별내)", date:"2026-12-16", kind:"카톡 게시글 이미지(현금완납)", grp:"A", cond:"현금완납 · 요금제 유지 186일(공통지원금 기준)·약정 24개월 · 부가서비스 선택(필수 아님, 미가입 시 통신사별 +5~7만) · 선택약정 별도 · SK 아이폰17에어 미판매(X)", url:"https://pf.kakao.com/_HnxjEs/114546089"},
+    {id:"soonjin", name:"순진 용인점", region:"경기 용인", date:"2026-12-16", kind:"카톡 고정게시 이미지(현금완납)", grp:"A", combo:true, cond:"공시+추가지원금 · 요금제 191일 유지·약정 24개월 · 제휴카드·기존폰반납 없음 · 다만 시세표는 모바일+인터넷+TV 동시가입 지원금(최대 100만원, 미가입 시 +60만원)을 포함한 금액 — 결합 없이 사면 60만원 추가 · 부가서비스 미가입 시 추가금 · S26+ KT는 NEW 줄에 24/47, 구 줄 SK 24/30·LG -10/15", url:"https://pf.kakao.com/_llpFG/105648853"},
+    {id:"phonejanggun", name:"폰장군 안성", region:"경기 안성", date:"2026-12-16", kind:"카톡 고정게시 이미지(현금완납)", grp:"A", combo:true, cond:"현금/할부(연 5.9%) · 공시지원금 기준, 선택약정 시 공시만큼 추가 · **3인 결합 기준 가격** — 유무선 미결합 시 SK +30만·KT +20만·LG +20만, 인터넷+TV 추가 진행 시 최대 100만원 별도 지원 · 일부 기종 소진(17에어 LG, 17프로 SK) · 유심단독 표는 제외", url:"https://pf.kakao.com/_bTGxfG/107057340"}],
+  models: [
+    {id:"ip18p", label:"아이폰 18 Pro 256", retail:1991000, rows:{
+      "hogang":[910000, 1150000, 630000, 880000, 680000, 960000],
+      "barun_o":[940000, 1090000, 980000, 1040000, 760000, 1210000],
+      "barun_s":[1000000, 1150000, 800000, 910000, 720000, 1010000],
+      "bongee_s":[840000, 1040000, 740000, 890000, 640000, 990000],
+      "bongee_g":[790000, 990000, 890000, 1040000, 690000, 990000],
+      "daedong":[860000, 1010000, 750000, 870000, 570000, 900000],
+      "histation":[1001000, 1151000, 1036000, 1096000, 831000, 1211000],
+      "zeropon":[1011000, 1191000, null, null, 830000, 1250000],
+      "allda":[990000, 1140000, 1050000, 1100000, 810000, 1250000],
+      "mania":[920000, null, 800000, null, 640000, null],
+      "ppom_sb":[650000, 710000, 670000, 710000, 700000, 750000],
+      "ppom_hey":[170000, 220000, 180000, 270000, 30000, 120000],
+      "ppom_jik":[650000, 890000, 490000, 790000, 490000, 750000],
+      "ppom_yeonsu":[750000, 940000, 660000, 820000, 620000, 920000],
+      "danggeun":[310000, null, 360000, null, 210000, null],
+      "jik_bundang":[850000, 1000000, 740000, 890000, 630000, 890000],
+      "ponking":[1000000, 1150000, 800000, 910000, 660000, 950000],
+      "ponsaiso":[890000, 1060000, 780000, 910000, 570000, 940000],
+      "seoltang":[750000, 890000, 350000, 650000, 450000, 750000],
+      "sj_yeoseo":[890000, 1100000, 730000, 990000, 680000, 930000],
+      "pandapon":[770000, 960000, 620000, 900000, 570000, 880000],
+      "gukbap":[990000, 1150000, 730000, 900000, 610000, 920000],
+      "technomart":[900000, 1070000, 670000, 860000, 570000, 920000],
+      "assel":[970000, 1110000, 890000, 1020000, 730000, 1020000],
+      "jik_byeolnae":[980000, 1120000, 790000, 920000, 620000, 890000],
+      "soonjin":[790000, 940000, 670000, 860000, 550000, 860000],
+      "phonejanggun":[830000, 1010000, 500000, 700000, 300000, 600000]
+    }},
+    {id:"ip18pm", label:"아이폰 18 Pro Max 256", retail:2200000, rows:{
+      "hogang":[1890000, 1940000, 1070000, 1320000, 1120000, 1400000],
+      "barun_o":[1380000, 1530000, 1440000, 1490000, 1210000, null],
+      "barun_s":[1890000, 1940000, 1260000, 1370000, 1180000, 1470000],
+      "bongee_s":[1340000, 1490000, 1190000, 1340000, 1090000, 1440000],
+      "bongee_g":[1440000, 1590000, 1340000, 1490000, 1190000, 1490000],
+      "daedong":[null, null, 1200000, 1320000, 1040000, 1370000],
+      "histation":[null, null, null, null, null, null],
+      "zeropon":[1450000, 1680000, null, null, 1300000, 1702000],
+      "allda":[1430000, 1580000, 1510000, 1560000, 1270000, 1710000],
+      "mania":[1810000, null, 1260000, null, 1120000, null],
+      "ppom_sb":[910000, 1020000, 990000, 1100000, 1010000, 1100000],
+      "ppom_hey":[370000, 420000, 370000, 460000, 230000, 330000],
+      "ppom_yeonsu":[1230000, 1430000, 1120000, 1270000, 1070000, 1360000],
+      "danggeun":[510000, null, 550000, null, 420000, null],
+      "jik_bundang":[1290000, 1450000, 1190000, 1340000, 1090000, 1350000],
+      "ponking":[1740000, 1640000, 1450000, 1560000, 1310000, 1600000],
+      "ponsaiso":[null, null, null, null, null, null],
+      "seoltang":[1590000, 1650000, 850000, 1150000, 990000, 1190000],
+      "sj_yeoseo":[1710000, 1630000, 1200000, 1460000, 1130000, 1380000],
+      "pandapon":[1290000, 1440000, 1050000, 1410000, 1020000, 1350000],
+      "gukbap":[1880000, 1940000, 1170000, 1340000, 1080000, 1380000],
+      "technomart":[1460000, 1360000, 1120000, 1310000, 1020000, 1350000],
+      "assel":[1530000, 1640000, 1540000, 1670000, 1350000, 1640000],
+      "jik_byeolnae":[1860000, 1930000, 1240000, 1390000, 1090000, 1370000],
+      "soonjin":[1240000, 1380000, 1130000, 1320000, 1010000, 1320000],
+      "phonejanggun":[1730000, 1770000, 990000, 1150000, 750000, 1040000]
+    }},
+    {id:"ip17", label:"아이폰 17 256", retail:1452000, rows:{
+      "barun_o":[380000, 720000, 130000, 800000, 130000, 670000],
+      "barun_s":[580000, 530000, 280000, 360000, 400000, 730000],
+      "bongee_s":[490000, 490000, 90000, 340000, 50000, 540000],
+      "bongee_g":[540000, 490000, 240000, 390000, 40000, 590000],
+      "daedong":[470000, 420000, 280000, 350000, 190000, 540000],
+      "histation":[612000, 922000, null, null, 182000, 672000],
+      "zeropon":[632000, 932000, null, null, 190000, 708000],
+      "allda":[610000, 930000, 200000, 570000, 170000, 740000],
+      "mania":[480000, null, null, null, 260000, null],
+      "ppom_sb":[-670000, -470000, -550000, -480000, -640000, -570000],
+      "ppom_hey":[-650000, -560000, -670000, -540000, null, null],
+      "ppom_jik":[390000, 350000, -100000, 190000, 0, 390000],
+      "ppom_yeonsu":[470000, 340000, -150000, 420000, -20000, 510000],
+      "jik_bundang":[590000, 540000, 270000, 330000, 200000, 550000],
+      "ponking":[null, null, null, null, null, null],
+      "ponsaiso":[null, null, null, null, null, null],
+      "seoltang":[450000, 350000, 90000, 190000, 0, 350000],
+      "sj_yeoseo":[540000, 490000, 290000, 520000, 320000, 630000],
+      "pandapon":[390000, 410000, 40000, 300000, -20000, 560000],
+      "gukbap":[610000, 570000, 300000, 360000, 100000, 570000],
+      "technomart":[550000, 500000, 240000, 290000, 110000, 510000],
+      "assel":[570000, 580000, 190000, 480000, 120000, 640000],
+      "jik_byeolnae":[610000, 550000, 320000, 390000, 190000, 560000],
+      "soonjin":[510000, 510000, null, null, 230000, 590000],
+      "phonejanggun":[450000, 400000, 100000, 200000, -80000, 260000],
+      "hogang":[570000, 540000, 280000, 330000, 290000, 650000]
+    }},
+    {id:"ip17p", label:"아이폰 17 Pro 256", retail:1782000, rows:{
+      "barun_o":[870000, 1190000, 530000, 640000, null, null],
+      "barun_s":[null, null, 650000, 650000, 710000, 1040000],
+      "bongee_s":[840000, 690000, 540000, 640000, 340000, 890000],
+      "bongee_g":[990000, 690000, 590000, 690000, 390000, 940000],
+      "daedong":[null, null, 610000, 610000, 520000, 870000],
+      "histation":[942000, 1242000, 557000, 667000, 512000, 1002000],
+      "zeropon":[null, null, null, null, null, null],
+      "allda":[940000, 1260000, 580000, 690000, 500000, null],
+      "mania":[null, null, 650000, null, 590000, null],
+      "ppom_sb":[-30000, 0, -60000, -20000, -150000, -100000],
+      "ppom_hey":[-80000, -40000, -180000, 0, -150000, -100000],
+      "ppom_jik":[750000, 690000, 290000, 550000, 290000, 750000],
+      "jik_bundang":[1200000, 1200000, 670000, 680000, 690000, 890000],
+      "ponking":[null, null, null, null, null, null],
+      "ponsaiso":[null, null, null, null, null, null],
+      "seoltang":[750000, 690000, 450000, 550000, 290000, 690000],
+      "sj_yeoseo":[null, null, 550000, 730000, 650000, 960000],
+      "pandapon":[770000, 690000, 440000, 640000, 340000, 930000],
+      "gukbap":[1240000, 1260000, 680000, 690000, 430000, 920000],
+      "technomart":[null, null, 600000, 600000, 450000, 840000],
+      "assel":[900000, 1220000, 570000, 680000, 450000, 1010000],
+      "jik_byeolnae":[1360000, 1380000, 690000, 690000, 550000, 890000],
+      "soonjin":[840000, 1160000, 650000, 650000, 660000, 920000],
+      "phonejanggun":[null, null, 480000, 480000, 290000, 570000],
+      "hogang":[null, null, 660000, 690000, null, null]
+    }},
+    {id:"ip17a", label:"아이폰 17 에어 256", retail:1584000, rows:{
+      "barun_o":[570000, 210000, 110000, null, null, null],
+      "barun_s":[90000, 140000, 220000, 220000, 510000, 840000],
+      "bongee_s":[90000, 90000, 140000, 140000, -250000, 690000],
+      "bongee_g":[690000, 240000, 140000, 240000, -100000, 740000],
+      "daedong":[30000, 30000, 110000, 110000, 320000, 670000],
+      "histation":[null, null, null, null, null, null],
+      "zeropon":[614000, 249000, null, null, null, null],
+      "allda":[650000, 280000, 240000, 460000, 0, 880000],
+      "mania":[40000, null, 250000, null, 390000, null],
+      "ppom_sb":[-460000, -430000, -490000, -460000, -580000, -550000],
+      "ppom_jik":[0, 150000, -350000, 0, 90000, 550000],
+      "ppom_yeonsu":[null, null, 180000, 160000, -180000, null],
+      "jik_bundang":[null, null, 150000, 150000, 330000, 630000],
+      "ponking":[null, null, null, null, null, null],
+      "ponsaiso":[null, null, null, null, null, null],
+      "seoltang":[150000, 190000, -200000, 0, 90000, 490000],
+      "sj_yeoseo":[null, null, 50000, 230000, 450000, 760000],
+      "pandapon":[110000, 170000, 40000, 250000, -290000, 730000],
+      "gukbap":[960000, 970000, 180000, 190000, -210000, 1160000],
+      "technomart":[100000, 100000, 90000, 90000, 310000, 660000],
+      "assel":[370000, 370000, 370000, 580000, -200000, 810000],
+      "jik_byeolnae":[null, null, 280000, 280000, 350000, 690000],
+      "soonjin":[210000, 210000, 250000, 250000, null, null],
+      "phonejanggun":[180000, 270000, 100000, 50000, null, null],
+      "hogang":[null, null, 260000, 260000, 420000, 780000]
+    }},
+    {id:"s26", label:"갤럭시 S26 256", retail:1254000, rows:{
+      "hogang":[-170000, -110000, -350000, -130000, -320000, -130000],
+      "barun_o":[40000, 30000, -170000, 40000, -230000, 170000],
+      "barun_s":[30000, 100000, -170000, -100000, -240000, -80000],
+      "bongee_s":[-100000, -50000, -250000, -150000, -350000, -150000],
+      "bongee_g":[-150000, -50000, -150000, 0, -200000, -100000],
+      "daedong":[-130000, -60000, -200000, -110000, -430000, -220000],
+      "histation":[63600, 73600, 0, 88600, 0, 274000],
+      "zeropon":[104000, 95000, null, null, 0, 210000],
+      "allda":[90000, 90000, 0, 110000, 0, 230000],
+      "mania":[-90000, null, -140000, null, -360000, null],
+      "ppom_sb":[-480000, -350000, -460000, -350000, -440000, -330000],
+      "ppom_hey":[-500000, -350000, -600000, -600000, -700000, -500000],
+      "ppom_jik":[-350000, -150000, -500000, -200000, -500000, -300000],
+      "ppom_yeonsu":[-200000, -100000, -350000, -240000, -380000, -150000],
+      "danggeun":[-390000, null, -530000, null, -600000, null],
+      "jik_bundang":[-50000, -50000, -250000, -100000, -350000, -150000],
+      "ponking":[-40000, -30000, -170000, -100000, -340000, -150000],
+      "ponsaiso":[-40000, 50000, -180000, -70000, -380000, -180000],
+      "seoltang":[-200000, -150000, -550000, -300000, -500000, -350000],
+      "sj_yeoseo":[0, 100000, -260000, 30000, -250000, -100000],
+      "pandapon":[-170000, -80000, -340000, -40000, -440000, -210000],
+      "gukbap":[-10000, 70000, -220000, -90000, -400000, -190000],
+      "technomart":[-90000, -20000, -290000, -160000, -360000, -170000],
+      "assel":[10000, 50000, -140000, 10000, -80000, -80000],
+      "jik_byeolnae":[-50000, -50000, -150000, -80000, -350000, -150000],
+      "soonjin":[-50000, 0, -240000, -100000, -400000, -210000],
+      "phonejanggun":[-150000, -70000, -450000, -250000, -680000, -500000]
+    }},
+    {id:"s26p", label:"갤럭시 S26 플러스 256", retail:1452000, rows:{
+      "hogang":[null, null, 100000, 330000, -120000, 180000],
+      "barun_o":[null, null, 70000, null, 460000, 520000],
+      "barun_s":[null, null, 110000, 240000, -30000, 280000],
+      "bongee_s":[140000, 190000, 50000, 190000, -150000, 190000],
+      "bongee_g":[290000, 290000, 40000, 190000, 0, 290000],
+      "daedong":[200000, 270000, 120000, 250000, -200000, 110000],
+      "histation":[null, null, null, null, 412000, 492000],
+      "zeropon":[null, null, null, null, 560000, 558000],
+      "allda":[280000, 280000, 280000, 460000, 520000, 570000],
+      "mania":[null, null, null, null, -130000, null],
+      "ppom_sb":[-290000, -160000, -200000, -130000, -250000, -150000],
+      "ppom_hey":[-450000, -150000, -500000, -400000, -550000, -490000],
+      "ppom_jik":[-100000, 50000, -200000, 150000, -300000, 0],
+      "ppom_yeonsu":[190000, 290000, -50000, 140000, 260000, 330000],
+      "jik_bundang":[null, null, 120000, 250000, 0, 150000],
+      "ponking":[null, null, null, null, -120000, 200000],
+      "ponsaiso":[160000, 250000, 120000, 290000, -180000, 150000],
+      "seoltang":[-50000, 50000, -250000, 50000, -300000, -50000],
+      "sj_yeoseo":[160000, 320000, 110000, 420000, -150000, 160000],
+      "pandapon":[250000, 330000, -40000, 240000, -250000, 130000],
+      "gukbap":[null, null, 60000, 280000, -190000, 120000],
+      "technomart":[300000, 300000, 20000, 190000, -160000, 180000],
+      "assel":[250000, 250000, 120000, 280000, -60000, 280000],
+      "jik_byeolnae":[null, null, 140000, 290000, -50000, 200000],
+      "soonjin":[240000, 300000, 240000, 470000, -100000, 150000],
+      "phonejanggun":[120000, 20000, -50000, 150000, -450000, -150000]
+    }},
+    {id:"s26u", label:"갤럭시 S26 울트라 256", retail:1797400, rows:{
+      "hogang":[370000, 430000, 330000, 570000, 220000, 520000],
+      "barun_o":[580000, 580000, 390000, 580000, 810000, 870000],
+      "barun_s":[570000, 640000, 460000, 590000, 260000, 580000],
+      "bongee_s":[440000, 490000, 340000, 490000, 140000, 490000],
+      "bongee_g":[390000, 490000, 390000, 590000, 190000, 490000],
+      "daedong":[410000, 480000, 440000, 590000, 110000, 450000],
+      "histation":[607400, 617400, 472400, 632400, 737400, 817400],
+      "zeropon":[647400, 657400, null, null, 900000, 903400],
+      "allda":[630000, 630000, 620000, 800000, 870000, 920000],
+      "mania":[450000, null, 510000, null, 190000, null],
+      "ppom_sb":[60000, 150000, 100000, 190000, 140000, 220000],
+      "ppom_hey":[40000, 120000, -110000, -30000, -150000, -60000],
+      "ppom_jik":[250000, 390000, 150000, 550000, 50000, 350000],
+      "ppom_yeonsu":[340000, 450000, 280000, 460000, 250000, 450000],
+      "danggeun":[110000, null, 60000, null, 20000, null],
+      "jik_bundang":[490000, 490000, 390000, 580000, 200000, 480000],
+      "ponking":[500000, 570000, 470000, 600000, 200000, 520000],
+      "ponsaiso":[510000, 600000, 470000, 640000, 170000, 500000],
+      "seoltang":[290000, 390000, 50000, 390000, 50000, 290000],
+      "sj_yeoseo":[500000, 650000, 350000, 660000, 250000, 450000],
+      "pandapon":[370000, 470000, 290000, 580000, 110000, 440000],
+      "gukbap":[530000, 610000, 420000, 610000, 140000, 480000],
+      "technomart":[480000, 550000, 240000, 530000, 150000, 500000],
+      "assel":[560000, 570000, 460000, 620000, 260000, 590000],
+      "jik_byeolnae":[490000, 560000, 490000, 640000, 150000, 490000],
+      "soonjin":[420000, 420000, 380000, 590000, 140000, 430000],
+      "phonejanggun":[400000, 480000, 250000, 450000, -150000, 170000]
+    }},
+    {id:"fold8", label:"갤럭시 Z 폴드8 256", retail:2278100, rows:{
+      "hogang":[920000, 790000, 770000, 910000, 830000, 770000],
+      "barun_o":[1050000, 950000, 1070000, 1330000, 1360000, 1170000],
+      "barun_s":[1100000, 970000, 900000, 950000, 940000, 850000],
+      "bongee_s":[990000, 890000, 840000, 890000, 790000, 740000],
+      "bongee_g":[990000, 890000, 940000, 1090000, 890000, 840000],
+      "daedong":[940000, 810000, 880000, 930000, 770000, 700000],
+      "histation":[1088100, 998100, 1123100, 1383100, 998100, 1248100],
+      "zeropon":[1128100, 1008100, null, null, 1384100, 1210000],
+      "allda":[1110000, 1010000, 1140000, 1270000, 1370000, 1210000],
+      "mania":[980000, null, 950000, null, 850000, null],
+      "ppom_sb":[550000, 540000, 670000, 700000, 550000, 630000],
+      "ppom_hey":[290000, 380000, 270000, 360000, 450000, 500000],
+      "ppom_jik":[750000, 690000, 650000, 890000, 590000, 650000],
+      "ppom_yeonsu":[860000, 750000, 740000, 810000, 780000, 790000],
+      "danggeun":[470000, null, 450000, null, 460000, null],
+      "jik_bundang":[980000, 890000, 850000, 940000, 850000, 750000],
+      "ponking":[1030000, 900000, 910000, 960000, 860000, 770000],
+      "ponsaiso":[1040000, 900000, 930000, 1000000, 820000, 770000],
+      "seoltang":[850000, 690000, 550000, 750000, 590000, 550000],
+      "sj_yeoseo":[1040000, 930000, 790000, 1030000, 840000, 760000],
+      "pandapon":[900000, 770000, 790000, 1000000, 750000, 700000],
+      "gukbap":[1060000, 940000, 860000, 970000, 770000, 740000],
+      "technomart":[990000, 860000, 760000, 880000, 780000, 730000],
+      "assel":[1070000, 960000, 1020000, 1070000, 920000, 840000],
+      "jik_byeolnae":[1020000, 890000, 910000, 970000, 840000, 750000],
+      "soonjin":[930000, 800000, 780000, 920000, 730000, 660000],
+      "phonejanggun":[920000, 800000, 630000, 760000, 510000, 420000]
+    }},
+    {id:"fold8u", label:"갤럭시 Z 폴드8 울트라 256", retail:2577300, rows:{
+      "hogang":[1070000, 1240000, 1200000, 1270000, 1090000, 1150000],
+      "barun_o":[1500000, 1400000, 1370000, 1560000, 1560000, 1430000],
+      "barun_s":[1260000, 1430000, 1330000, 1310000, 1200000, 1230000],
+      "bongee_s":[1140000, 1290000, 1240000, 1240000, 1040000, 1140000],
+      "bongee_g":[1240000, 1390000, 1390000, 1440000, 1190000, 1240000],
+      "daedong":[1100000, 1270000, 1300000, 1280000, 1030000, 1080000],
+      "histation":[1537300, 1447300, 1422300, 1612300, 1317300, 1457300],
+      "zeropon":[1577300, 1457300, null, null, 1583300, 1480000],
+      "allda":[1560000, 1460000, 1430000, 1570000, 1570000, 1480000],
+      "mania":[1130000, null, 1380000, null, 1110000, null],
+      "ppom_sb":[1030000, 1030000, 920000, 960000, 920000, 960000],
+      "ppom_hey":[590000, 690000, 570000, 690000, 660000, 750000],
+      "ppom_jik":[1050000, 1250000, 1190000, 1450000, 1090000, 1150000],
+      "ppom_yeonsu":[1150000, 1290000, 1260000, 1370000, 1250000, 1300000],
+      "danggeun":[780000, null, 780000, null, 770000, null],
+      "jik_bundang":[1190000, 1290000, 1290000, 1300000, 1100000, 1100000],
+      "ponking":[1180000, 1350000, 1340000, 1320000, 1120000, 1150000],
+      "ponsaiso":[null, null, null, null, null, null],
+      "seoltang":[990000, 1150000, 990000, 1090000, 890000, 950000],
+      "sj_yeoseo":[1220000, 1370000, 1220000, 1390000, 1090000, 1120000],
+      "pandapon":[1140000, 1260000, 1200000, 1350000, 990000, 1090000],
+      "gukbap":[1210000, 1390000, 1290000, 1330000, 1040000, 1130000],
+      "technomart":[1140000, 1310000, 1180000, 1240000, 1020000, 1120000],
+      "assel":[1240000, 1410000, 1410000, 1420000, 1180000, 1220000],
+      "jik_byeolnae":[1190000, 1390000, 1350000, 1340000, 1100000, 1130000],
+      "soonjin":[1160000, 1250000, 1210000, 1280000, 990000, 1050000],
+      "phonejanggun":[1070000, 1240000, 1050000, 1120000, 770000, 800000]
+    }},
+    {id:"flip8", label:"갤럭시 Z 플립8 256", retail:1683000, rows:{
+      "hogang":[180000, 340000, 310000, 380000, 200000, 270000],
+      "barun_o":[430000, 440000, 480000, 660000, 420000, 530000],
+      "barun_s":[360000, 530000, 430000, 410000, 300000, 340000],
+      "bongee_s":[240000, 440000, 390000, 390000, 140000, 240000],
+      "bongee_g":[340000, 490000, 490000, 540000, 290000, 290000],
+      "daedong":[210000, 380000, 410000, 390000, 140000, 190000],
+      "histation":[493000, 513000, 528000, 718000, 473000, 533000],
+      "zeropon":[533000, 523000, null, null, 460000, 580000],
+      "allda":[520000, 530000, 540000, 680000, 460000, 590000],
+      "mania":[240000, null, 480000, null, 210000, null],
+      "ppom_sb":[-10000, 70000, -100000, 0, 50000, 50000],
+      "ppom_hey":[-230000, -140000, -120000, -10000, -100000, 0],
+      "ppom_jik":[150000, 350000, 150000, 550000, 250000, 250000],
+      "ppom_yeonsu":[250000, 390000, 370000, 480000, 350000, 410000],
+      "danggeun":[-50000, null, -60000, null, -60000, null],
+      "jik_bundang":[300000, 350000, 390000, 390000, 200000, 240000],
+      "ponking":[290000, 460000, 450000, 430000, 230000, 270000],
+      "ponsaiso":[310000, 440000, 460000, 460000, 170000, 260000],
+      "seoltang":[90000, 250000, 90000, 190000, 0, 50000],
+      "sj_yeoseo":[330000, 490000, 330000, 500000, 200000, 240000],
+      "pandapon":[240000, 370000, 300000, 450000, 120000, 200000],
+      "gukbap":[320000, 500000, 400000, 440000, 150000, 240000],
+      "technomart":[250000, 420000, 200000, 260000, 120000, 220000],
+      "assel":[350000, 470000, 520000, 530000, 290000, 340000],
+      "jik_byeolnae":[290000, 490000, 450000, 440000, 210000, 250000],
+      "soonjin":[260000, 310000, 310000, 380000, 90000, 150000],
+      "phonejanggun":[180000, 370000, 170000, 230000, -120000, -70000]
+    }}
+  ]
+};;;
+SISE.stats = buildSiseStats(SISE);
+SISE.statsNoCombo = buildSiseStats(SISE, {excludeCombo:true});
+</script>
+
+<script>
 (function(){
 'use strict';
 
 /* ============ 데이터 ============ */
-function round10(n){ return Math.round(n/10000)*10000; }
+var MODELS = {
+  ip18p:{label:'아이폰 18 Pro 256', retail:1991000, jaje:1991000, dev:{lg:640000,kt:750000,skt:1090000},
+    note:'출고가 199.1만 · 12/17 중앙값 LG번이 64만 / KT번이 75만 / SKT기변 109만 (A군 최저 30·35·89) — SKT기변 104→109만(5만↑), 카톡·공개 채널이 일제히 올림'},
+  ip18pm:{label:'아이폰 18 Pro Max 256', retail:2200000, jaje:2200000, dev:{lg:1105000,kt:1200000,skt:1635000},
+    note:'출고가 220만 · 12/17 중앙값 LG번이 110.5만 / KT번이 120만 / SKT기변 163.5만 (A군 최저 75·85·136) — SKT번이 159→153만으로 내림'},
+  ip17:{label:'아이폰 17 256', retail:1452000, jaje:1452000, dev:{lg:176000,kt:240000,skt:530000},
+    note:'출고가 145.2만 · 12/17 중앙값 LG번이 17.6만 / KT번이 24만 / SKT기변 53만 (A군 최저 차비 LG 8만·KT 4만·SK기변 35만)'},
+  ip17p:{label:'아이폰 17 Pro 256', retail:1782000, jaje:1782000, dev:{lg:500000,kt:590000,skt:1195000},
+    note:'출고가 178.2만 · 12/17 중앙값 LG번이 50만 / KT번이 59만 / SKT기변 119.5만 (A군 최저 29·44·69)'},
+  s26:{label:'갤럭시 S26 256', retail:1254000, jaje:959900, dev:{lg:-350000,kt:-200000,skt:-20000},
+    note:'출고가 125.4만 → 2026-10-01 140.36만으로 인상(설탕텔레콤·폰사이소 시세표 표기, 자급제 계산 확인 필요) · 12/17 중앙값 LG번이 차비 35만(A군 최저 차비 68만=폰장군) · KT번이 차비 20만(최저 55만=설탕) · SKT기변 차비 2만 — SKT번이 차비가 10→5만으로 줄어듦'},
+  s26u:{label:'갤럭시 S26 울트라 256', retail:1797400, jaje:1797400, dev:{lg:190000,kt:390000,skt:560000},
+    note:'출고가 179.7만 · 12/17 중앙값 LG번이 19만 / KT번이 39만 / SKT기변 56만 (A군 최저 차비 LG 15만·KT 5만) — SK 43→49·50→56만으로 6만↑'},
+  fold8:{label:'갤럭시 Z 폴드8 256', retail:2278100, jaje:2278100, dev:{lg:840000,kt:880000,skt:890000},
+    note:'출고가 227.8만 · 12/17 중앙값 LG번이 84만 / KT번이 88만 / SKT기변 89만 (A군 최저 51·55·69) — SKT기변이 82→89만으로 올라 번이(100.5)보다 여전히 쌈'},
+  flip8:{label:'갤럭시 Z 플립8 256', retail:1683000, jaje:1683000, dev:{lg:200000,kt:410000,skt:440000},
+    note:'출고가 168.3만 · 12/17 중앙값 LG번이 20만 / KT번이 41만 / SKT기변 44만 (A군 최저 차비 LG 12만·KT 9만) — 아셀폰·올다가 -10만 내림, SKT기변 41→44만'},
+  custom:{label:'직접 입력', retail:1991000, jaje:1991000, dev:null,
+    note:'기기값을 직접 넣으세요. 성지·자급제 가격을 아는 대로 조정하면 됩니다.'}
+};
 
-var MODEL_DEFS = [
-  {id:'ip17',   label:'아이폰 17 256',        retail:1452000},
-  {id:'ip17p',  label:'아이폰 17 Pro 256',    retail:1782000},
-  {id:'s26',    label:'갤럭시 S26 256',       retail:1254000},
-  {id:'s26u',   label:'갤럭시 S26 울트라 256', retail:1797400},
-  {id:'fold8',  label:'갤럭시 Z 폴드8 256',   retail:2278100},
-  {id:'flip8',  label:'갤럭시 Z 플립8 256',   retail:1683000},
-  {id:'custom', label:'직접 입력',            retail:1000000}
-];
-
-var MODELS = {};
-MODEL_DEFS.forEach(function(m){
-  if(m.id === 'custom'){
-    MODELS[m.id] = {label:m.label, retail:m.retail, dev:null,
-      note:'출고가와 기기값을 직접 넣으세요. 시세표나 매장 견적을 아는 대로 조정하면 됩니다.'};
-  }else{
-    MODELS[m.id] = {label:m.label, retail:m.retail,
-      dev:{lg:round10(m.retail*0.70), kt:round10(m.retail*0.72), skt:round10(m.retail*0.85), jaje:m.retail},
-      note:'출고가 ' + Math.round(m.retail/10000) + '만원 · 기기값 기본값은 출고가의 70~85% 수준인 예시입니다. 실제 견적을 넣으세요.'};
-  }
-});
+/* 결합 할인은 예시값입니다. 본인 청구서의 할인액으로 계산하려면 아래 숫자를 바꾸세요. */
+var FAM = {
+  max:{momRate:5500,momMo:24,netRate:11000,netMo:24},
+  keepmom:{momRate:0,momMo:0,netRate:11000,netMo:24},
+  none:{momRate:0,momMo:0,netRate:0,netMo:0}
+};
 
 var RC = {
-  lg:{label:'LG 번호이동', sub:'고가 요금제 → 하향 요금제', high:115000, low:45000},
-  kt:{label:'KT 번호이동', sub:'고가 요금제 → 하향 요금제', high:110000, low:47000},
-  skt:{label:'같은 통신사 기기변경', sub:'고가 요금제 → 하향 요금제', high:109000, low:42000}
+  lg:{label:'LG 번호이동', sub:'플러스플랜 115,000 → 하향 45,000', high:115000, low:45000, addon:31900},
+  kt:{label:'KT 번호이동', sub:'초이스110 110,000 → 하향 47,000', high:110000, low:47000, addon:23800},
+  skt:{label:'SKT 기기변경', sub:'5G베스트109 109,000 → 하향 42,000', high:109000, low:42000, addon:3500}
 };
 
 var COLORS = {current:'var(--c-cur)',skt:'var(--c-skt)',lg:'var(--c-lg)',kt:'var(--c-kt)',jaje:'var(--c-jaje)',keep:'var(--c-keep)'};
 var MONTHS = [1,3,6,12,18,24];
 var MVNO_PRESETS = [
-  {v:4900,  a:'1~5GB', b:'통화·메신저'},
-  {v:9900,  a:'7GB+', b:'1Mbps'},
-  {v:15900, a:'11GB+', b:'3Mbps'},
-  {v:22900, a:'11GB+일2GB', b:'3Mbps'},
-  {v:32900, a:'100GB+', b:'5Mbps'},
-  {v:44000, a:'완전 무제한', b:'5Mbps+' }
+  {v:22400, a:'이지모바일', b:'125GB+5M · 24개월'},
+  {v:23900, a:'쉐이크·티플', b:'71GB+3M 평생'},
+  {v:25900, a:'쉐이크', b:'100GB+5M 평생'},
+  {v:38990, a:'U+유모바일', b:'100GB+5M 평생'},
+  {v:40900, a:'SK 7모바일', b:'100GB+5M 평생'},
+  {v:41700, a:'KT M모바일', b:'100GB+5M'}
 ];
 
 /* ============ 저장 / 포맷 ============ */
@@ -590,30 +1268,31 @@ function each(nl,fn){ Array.prototype.forEach.call(nl,fn); }
 
 /* ============ 상태 ============ */
 var S = {
-  model: ld('psc_model','ip17'),
-  currentFee: nm(ld('psc_current_fee','55000'),55000),
-  penalty: nm(ld('psc_penalty','0'),0),
-  familyLoss: nm(ld('psc_family_loss','0'),0),
-  sktWaived: ld('psc_skt_waived','0')==='1',
-  mvno: nm(ld('psc_mvno','22900'),22900),
-  showKeep: ld('psc_show_keep','1')==='1'
+  model: ld('calc_model','ip18p'),
+  currentFee: nm(ld('calc_current_fee','55000'),55000),
+  penalty: nm(ld('calc_penalty','0'),0),
+  familyMode: ld('calc_family_mode','max'),
+  sktWaived: ld('calc_skt_waived','0')==='1',
+  mvno: nm(ld('calc_mvno','22900'),22900),
+  showKeep: ld('calc_show_keep','1')==='1'
 };
-if(!MODELS[S.model]) S.model='ip17';
+if(!MODELS[S.model]) S.model='ip18p';
+if(!FAM[S.familyMode]) S.familyMode='max';
 
 var P = {};
 
 function defFor(id){
+  if(id==='jaje'){ return {device:MODELS[S.model].jaje}; }
   var m = MODELS[S.model];
-  if(id==='jaje'){ return {device: m.dev ? m.dev.jaje : m.retail}; }
-  var base = {high:RC[id].high, low:RC[id].low, highMo:6, addon:0, addonMo:0, sim:0};
-  base.device = m.dev ? m.dev[id] : 0;
+  var base = {high:RC[id].high, low:RC[id].low, highMo:6, addon:RC[id].addon, addonMo:3, sim:0};
+  base.device = (m.dev ? m.dev[id] : (P[id] ? P[id].device : 0));
   return base;
 }
 function loadP(){
-  each(['lg','kt','skt','jaje'], function(id){
+  ['lg','kt','skt','jaje'].forEach(function(id){
     var d = defFor(id), o = {};
     Object.keys(d).forEach(function(f){
-      o[f] = nm(ld('psc_'+id+'_'+f, String(d[f])), d[f]);
+      o[f] = nm(ld('calc_'+id+'_'+f, String(d[f])), d[f]);
     });
     P[id] = o;
   });
@@ -624,42 +1303,48 @@ loadP();
 function cost(r,m){
   var plan = r.highFee*Math.min(m,r.highMo) + r.lowFee*Math.max(0,m-r.highMo);
   var addon = r.addonFee*Math.min(m,r.addonMo);
-  var fam = r.familyLoss*m;
+  var fam = r.momRate*Math.min(m,r.momMo) + r.netRate*Math.min(m,r.netMo);
   return r.device + r.sim + r.penalty + plan + addon + fam;
 }
 
 function buildList(){
-  var fam = S.familyLoss;
+  var f = FAM[S.familyMode];
+  var leave = {momRate:f.momRate, momMo:f.momMo, netRate:f.netRate, netMo:f.netMo};
+  var none = {momRate:0, momMo:0, netRate:0, netMo:0};
   var L = [];
   L.push({id:'current', label:'현상유지', short:'현상유지', color:COLORS.current,
     device:0, sim:0, penalty:0, highFee:S.currentFee, highMo:24, lowFee:0, addonFee:0, addonMo:0,
-    familyLoss:0, keep:true});
+    momRate:none.momRate, momMo:none.momMo, netRate:none.netRate, netMo:none.netMo, keep:true});
 
   var s = P.skt;
-  L.push({id:'skt', label:'같은 통신사 기기변경', short:'기기변경', color:COLORS.skt,
+  L.push({id:'skt', label:'SKT 기기변경', short:'SKT 기변', color:COLORS.skt,
     device:s.device, sim:s.sim, penalty:(S.sktWaived?0:S.penalty),
     highFee:s.high, highMo:s.highMo, lowFee:s.low, addonFee:s.addon, addonMo:s.addonMo,
-    familyLoss:0});
+    momRate:none.momRate, momMo:none.momMo, netRate:none.netRate, netMo:none.netMo});
 
-  each(['lg','kt'], function(id){
-    var r = P[id];
-    L.push({id:id, label:RC[id].label, short:(id==='lg'?'LG':'KT')+' 번이', color:COLORS[id],
-      device:r.device, sim:r.sim, penalty:S.penalty,
-      highFee:r.high, highMo:r.highMo, lowFee:r.low, addonFee:r.addon, addonMo:r.addonMo,
-      familyLoss:fam});
-  });
+  var l = P.lg;
+  L.push({id:'lg', label:'LG 번호이동', short:'LG 번이', color:COLORS.lg,
+    device:l.device, sim:l.sim, penalty:S.penalty,
+    highFee:l.high, highMo:l.highMo, lowFee:l.low, addonFee:l.addon, addonMo:l.addonMo,
+    momRate:leave.momRate, momMo:leave.momMo, netRate:leave.netRate, netMo:leave.netMo});
+
+  var k = P.kt;
+  L.push({id:'kt', label:'KT 번호이동', short:'KT 번이', color:COLORS.kt,
+    device:k.device, sim:k.sim, penalty:S.penalty,
+    highFee:k.high, highMo:k.highMo, lowFee:k.low, addonFee:k.addon, addonMo:k.addonMo,
+    momRate:leave.momRate, momMo:leave.momMo, netRate:leave.netRate, netMo:leave.netMo});
 
   var j = P.jaje;
-  L.push({id:'jaje', label:'자급제 + 알뜰폰', short:'자급제+알뜰', color:COLORS.jaje,
+  L.push({id:'jaje', label:'자급제+알뜰폰', short:'자급제+알뜰', color:COLORS.jaje,
     device:j.device, sim:0, penalty:S.penalty,
     highFee:S.mvno, highMo:24, lowFee:0, addonFee:0, addonMo:0,
-    familyLoss:fam});
+    momRate:leave.momRate, momMo:leave.momMo, netRate:leave.netRate, netMo:leave.netMo});
 
   if(S.showKeep){
     L.push({id:'keep', label:'기존폰 유지 + 알뜰폰', short:'기존폰+알뜰', color:COLORS.keep,
       device:0, sim:0, penalty:S.penalty,
       highFee:S.mvno, highMo:24, lowFee:0, addonFee:0, addonMo:0,
-      familyLoss:fam});
+      momRate:leave.momRate, momMo:leave.momMo, netRate:leave.netRate, netMo:leave.netMo});
   }
   L.forEach(function(r){ r.total = cost(r,24); });
   return L;
@@ -681,6 +1366,7 @@ function renderSummary(L){
   var diff = cur.total - best.total;
   var be = breakeven(best, cur);
   var beTxt = be===0 ? '기준' : (be>0 ? be+'개월차' : '24개월 내 없음');
+  var famTotal = FAM[S.familyMode].momRate*FAM[S.familyMode].momMo + FAM[S.familyMode].netRate*FAM[S.familyMode].netMo;
 
   var delta = '';
   if(best.id === 'current'){
@@ -703,7 +1389,11 @@ function renderSummary(L){
   h += '<div><span>월 환산</span><b>'+(best.id==='current'?'—':fmt(best.total/24)+'원')+'</b></div>';
   h += '<div><span>차선</span><b style="font-size:12px">'+(second?esc(second.short):'—')+'</b></div>';
   h += '</div>';
-  h += '<p class="sum-note">위약금 '+fmt(S.penalty)+'원 · 결합손실 '+fmt(S.familyLoss*24)+'원을 24개월에 반영했습니다. 기본값은 예시이니 내 조건으로 바꿔 확인하세요.</p>';
+  h += '<p class="sum-note">위약금 '+fmt(S.penalty)+'원 · 결합손실 '+fmt(famTotal)+'원을 24개월에 반영했습니다.';
+  if(S.familyMode==='max') h += ' (가족 할인 '+fmt(famTotal?FAM.max.momRate:0)+'×24 + 인터넷 '+fmt(FAM.max.netRate)+'×24 = 예시 가정)';
+  if(S.familyMode==='keepmom') h += ' (가족 할인 유지 가정)';
+  if(S.familyMode==='none') h += ' (결합손실 미포함)';
+  h += ' 인터넷·TV 해지 위약금(금액 미확인)은 빠져 있습니다.</p>';
   $('#summary').innerHTML = h;
 }
 
@@ -799,19 +1489,20 @@ function renderModelChips(){
   var h = '';
   Object.keys(MODELS).forEach(function(k){
     var m = MODELS[k];
-    var price = (k==='custom') ? '출고가 직접' : ('출고 ' + man(m.retail) + '만');
+    var price = (k==='custom') ? '직접 입력' : ('출고 ' + man(m.retail) + '만');
     h += '<button class="chip'+(S.model===k?' on':'')+'" data-model="'+k+'"><b>'+esc(m.label)+'</b><span>'+esc(price)+'</span></button>';
   });
   $('#model-chips').innerHTML = h;
+  $('#retail-out').textContent = MODELS[S.model].retail ? ('출고가 '+fmt(MODELS[S.model].retail)+'원') : '';
   $('#model-note').textContent = MODELS[S.model].note || '';
 }
 
 function renderRouteBoxes(){
   var h = '';
-  each(['lg','kt','skt'], function(id){
+  ['lg','kt','skt'].forEach(function(id){
     var c = RC[id];
     h += '<div class="route-box"><div class="rb-h"><span class="dot" style="background:'+COLORS[id]+'"></span>'+esc(c.label)+'<span class="muted">'+esc(c.sub)+'</span></div><div class="fields">';
-    each([['device','기기값','원'],['high','고가 요금제','원/월'],['highMo','고가 유지','개월'],['low','하향 요금제','원/월'],['addon','부가서비스','원/월'],['addonMo','부가 유지','개월'],['sim','유심비','원']], function(f){
+    [['device','기기값','원'],['high','고가 요금제','원/월'],['highMo','고가 유지','개월'],['low','하향 요금제','원/월'],['addon','부가서비스','원/월'],['addonMo','부가 유지','개월'],['sim','유심비','원']].forEach(function(f){
       h += '<label class="fld"><span>'+f[1]+'</span><input type="text" inputmode="numeric" data-r="'+id+'" data-f="'+f[0]+'" value="'+fmt(P[id][f[0]])+'" aria-label="'+esc(c.label+' '+f[1])+'"><b>'+f[2]+'</b></label>';
     });
     h += '</div></div>';
@@ -833,41 +1524,56 @@ function syncInputs(){
   });
   $('#current-fee').value = fmt(S.currentFee);
   $('#penalty').value = fmt(S.penalty);
-  $('#family-loss').value = fmt(S.familyLoss);
   $('#skt-waived').checked = S.sktWaived;
   $('#show-keep').checked = S.showKeep;
   $('#mvno-range').value = S.mvno;
   $('#mvno-out').textContent = fmt(S.mvno);
   $('#mvno-24').textContent = '24개월 ' + fmt(S.mvno*24) + '원';
+  each(document.querySelectorAll('#fam-seg button'), function(b){
+    b.classList.toggle('on', b.dataset.val === S.familyMode);
+  });
   each(document.querySelectorAll('#model-chips .chip'), function(b){
     b.classList.toggle('on', b.dataset.model === S.model);
   });
   each(document.querySelectorAll('#mvno-chips .chip'), function(b){
     b.classList.toggle('on', Number(b.dataset.mvno) === S.mvno);
   });
+  var f = FAM[S.familyMode];
+  var total = f.momRate*f.momMo + f.netRate*f.netMo;
+  var txt = '';
+  if(S.familyMode==='max') txt = '가족·인터넷 결합 할인 '+fmt(f.momRate)+'×24 + '+fmt(f.netRate)+'×24 = '+fmt(total)+'원을 손실로 계산합니다. (예시 금액 — 본인 청구서 기준으로 확인하세요)';
+  else if(S.familyMode==='keepmom') txt = '인터넷 결합할인 '+fmt(f.netRate)+'×24 = '+fmt(total)+'원만 손실로 봅니다. 가족 할인은 유지된다고 가정한 경우입니다.';
+  else txt = '가족결합 손실을 빼고 기기·요금만 순수 비교합니다.';
+  $('#fam-hint').textContent = txt;
   $('#retail-out').textContent = '출고가 ' + fmt(MODELS[S.model].retail) + '원';
 }
 
 function setModel(k){
-  S.model = k; sv('psc_model', k);
+  S.model = k; sv('calc_model', k);
   var m = MODELS[k];
   if(m && m.dev){
-    each(['lg','kt','skt'], function(id){
+    ['lg','kt','skt'].forEach(function(id){
       P[id].device = m.dev[id];
-      sv('psc_'+id+'_device', m.dev[id]);
+      sv('calc_'+id+'_device', m.dev[id]);
     });
-    P.jaje.device = m.dev.jaje;
-    sv('psc_jaje_device', m.jaje);
+    P.jaje.device = m.jaje;
+    sv('calc_jaje_device', m.jaje);
   }
   renderModelChips();
   syncInputs();
   recalc();
+  renderSiseRef();
 }
 
 /* ============ 이벤트 ============ */
 document.addEventListener('click', function(e){
+  var card = e.target.closest ? e.target.closest('[data-plan-card]') : null;
+  if(card && !(e.target.closest && e.target.closest('a'))){ applyPlan(card.getAttribute('data-plan-card')); return; }
   var t = e.target.closest ? e.target.closest('button') : null;
   if(!t) return;
+
+  if(t.dataset && t.dataset.planFilter){ PLANFILTER = t.dataset.planFilter; svs('plan_filter', PLANFILTER); renderPlans(); return; }
+  if(t.dataset && t.dataset.sort){ PLANSORT = t.dataset.sort; svs('plan_sort', PLANSORT); renderPlans(); return; }
 
   if(t.dataset && t.dataset.tab){
     each(document.querySelectorAll('.tab'), function(b){
@@ -883,16 +1589,29 @@ document.addEventListener('click', function(e){
   }
   if(t.dataset && t.dataset.model){ setModel(t.dataset.model); return; }
   if(t.dataset && t.dataset.mvno){
-    S.mvno = Number(t.dataset.mvno); sv('psc_mvno', S.mvno);
+    S.mvno = Number(t.dataset.mvno); sv('calc_mvno', S.mvno);
     $('#mvno-range').value = S.mvno;
     syncInputs(); recalc(); return;
   }
+  if(t.dataset && t.dataset.val){
+    S.familyMode = t.dataset.val; sv('calc_family_mode', S.familyMode);
+    syncInputs(); recalc(); return;
+  }
   if(t.id === 'reset-routes'){
-    each(['lg','kt','skt'], function(id){
+    ['lg','kt','skt'].forEach(function(id){
       var d = defFor(id);
-      Object.keys(d).forEach(function(f){ P[id][f] = d[f]; sv('psc_'+id+'_'+f, d[f]); });
+      Object.keys(d).forEach(function(f){ P[id][f] = d[f]; sv('calc_'+id+'_'+f, d[f]); });
     });
     syncInputs(); recalc(); return;
+  }
+});
+
+document.addEventListener('keydown', function(e){
+  if(e.key !== 'Enter' && e.key !== ' ') return;
+  var t = e.target;
+  if(t && t.getAttribute && t.getAttribute('data-plan-card')){
+    e.preventDefault();
+    applyPlan(t.getAttribute('data-plan-card'));
   }
 });
 
@@ -901,7 +1620,7 @@ document.addEventListener('input', function(e){
   if(!t) return;
 
   if(t.id === 'mvno-range'){
-    S.mvno = nm(t.value, S.mvno); sv('psc_mvno', S.mvno);
+    S.mvno = nm(t.value, S.mvno); sv('calc_mvno', S.mvno);
     $('#mvno-out').textContent = fmt(S.mvno);
     $('#mvno-24').textContent = '24개월 ' + fmt(S.mvno*24) + '원';
     each(document.querySelectorAll('#mvno-chips .chip'), function(b){
@@ -912,21 +1631,17 @@ document.addEventListener('input', function(e){
   }
   if(t.id === 'current-fee'){
     if(t.value.trim()==='') return;
-    S.currentFee = nm(t.value, S.currentFee); sv('psc_current_fee', S.currentFee); recalc(); return;
+    S.currentFee = nm(t.value, S.currentFee); sv('calc_current_fee', S.currentFee); recalc(); return;
   }
   if(t.id === 'penalty'){
     if(t.value.trim()==='') return;
-    S.penalty = nm(t.value, S.penalty); sv('psc_penalty', S.penalty); recalc(); return;
-  }
-  if(t.id === 'family-loss'){
-    if(t.value.trim()==='') return;
-    S.familyLoss = nm(t.value, S.familyLoss); sv('psc_family_loss', S.familyLoss); recalc(); return;
+    S.penalty = nm(t.value, S.penalty); sv('calc_penalty', S.penalty); recalc(); return;
   }
   if(t.dataset && t.dataset.r){
     if(t.value.trim()==='') return;
     var id = t.dataset.r, f = t.dataset.f;
     P[id][f] = nm(t.value, P[id][f]);
-    sv('psc_'+id+'_'+f, P[id][f]);
+    sv('calc_'+id+'_'+f, P[id][f]);
     recalc();
   }
 });
@@ -934,8 +1649,8 @@ document.addEventListener('input', function(e){
 document.addEventListener('change', function(e){
   var t = e.target;
   if(!t) return;
-  if(t.id === 'skt-waived'){ S.sktWaived = t.checked; sv('psc_skt_waived', t.checked?'1':'0'); recalc(); return; }
-  if(t.id === 'show-keep'){ S.showKeep = t.checked; sv('psc_show_keep', t.checked?'1':'0'); recalc(); return; }
+  if(t.id === 'skt-waived'){ S.sktWaived = t.checked; sv('calc_skt_waived', t.checked?'1':'0'); recalc(); return; }
+  if(t.id === 'show-keep'){ S.showKeep = t.checked; sv('calc_show_keep', t.checked?'1':'0'); recalc(); return; }
 });
 
 document.addEventListener('blur', function(e){
@@ -946,8 +1661,373 @@ document.addEventListener('blur', function(e){
     t.value = fmt(P[id][f]);
   }else if(t.id === 'current-fee'){ t.value = fmt(S.currentFee); }
   else if(t.id === 'penalty'){ t.value = fmt(S.penalty); }
-  else if(t.id === 'family-loss'){ t.value = fmt(S.familyLoss); }
 }, true);
+
+/* ============ 성지 시세 렌더 ============ */
+function siseStr(v){
+  if(v===null||v===undefined) return '–';
+  if(v<0) return '차비 '+Math.round(-v/10000);
+  return String(Math.round(v/10000));
+}
+function siseRange(s){
+  if(!s) return '–';
+  var lo = s.min<0 ? '차비 '+Math.round(-s.min/10000) : String(Math.round(s.min/10000));
+  var hi = s.max<0 ? '차비 '+Math.round(-s.max/10000) : ((s.min<0 && s.max>0) ? '+'+Math.round(s.max/10000) : String(Math.round(s.max/10000)));
+  return lo+'~'+hi;
+}
+function siseCell(s){
+  if(!s) return '<td>–</td>';
+  return '<td><b class="med">'+siseStr(s.med)+'</b><small>'+siseRange(s)+' · 평 '+siseStr(s.mean)+'</small></td>';
+}
+function siseCellsHtml(stats){
+  var out = '';
+  ['sk_m','sk_c','kt_m','kt_c','lg_m','lg_c'].forEach(function(k){ out += siseCell(stats[k]); });
+  return out;
+}
+var SISEVIEW = {mode:'all'};
+function siseStats(){ return (SISEVIEW.mode==='clean' && SISE.statsNoCombo) ? SISE.statsNoCombo : SISE.stats; }
+function siseViewName(){ return SISEVIEW.mode==='clean' ? '결합 조건 채널 제외' : 'A군 전체'; }
+function setSiseView(mode){
+  SISEVIEW.mode = mode;
+  each(document.querySelectorAll('[data-sise-view]'), function(b){
+    if(b.dataset.siseView === mode){ b.className = 'chip sm on'; } else { b.className = 'chip sm'; }
+  });
+  renderSiseHero(); renderSiseIp18p(); renderSiseRange(); renderSiseRegion(); renderSiseRef();
+}
+function renderSiseHero(){
+  var s = SISE, nA=0, nB=0, comboN=0, cellsAll=0, cellsView=0, models=0, dateMin='9999', dateMax='0000';
+  s.sources.forEach(function(x){
+    if(x.grp==='A'){ nA++; if(x.combo) comboN++; } else nB++;
+    var d = String(x.date).slice(0,10);
+    if(/^\d{4}-\d{2}-\d{2}$/.test(d)){ if(d<dateMin) dateMin=d; if(d>dateMax) dateMax=d; }
+  });
+  var aIds = {}; s.sources.forEach(function(x){ if(x.grp==='A') aIds[x.id]=true; });
+  s.models.forEach(function(m){
+    models++;
+    Object.keys(m.rows).forEach(function(sid){
+      var isA = !!aIds[sid], isCombo = false;
+      if(isA){ s.sources.forEach(function(x){ if(x.id===sid && x.combo) isCombo = true; }); }
+      m.rows[sid].forEach(function(v){ if(v!==null && v!==undefined){ if(isA) cellsAll++; if(isA && !isCombo) cellsView++; } });
+    });
+  });
+  var channels = nA + nB;
+  var st = siseStats();
+  function md(d){ return d.slice(5,7).replace(/^0/,'')+'/'+d.slice(8,10).replace(/^0/,''); }
+  var dateLabel = md(dateMin)+'~'+md(dateMax);
+  document.getElementById('sise-hero-meta').textContent = s.asOf + ' KST 기준';
+  var ip = st.ip18p;
+  var kv = '';
+  kv += '<div class="kv"><span>수집 채널</span><b>'+channels+'곳</b><i>가격 공개 '+nA+' + 업체글 '+nB+' · 카톡 채널 12곳</i></div>';
+  kv += '<div class="kv"><span>수집 규모</span><b>'+models+'기종 · '+cellsAll+'건</b><i>전부 256GB · '+dateLabel+'</i></div>';
+  kv += '<div class="kv"><span>아이폰 18 Pro 256 · LGU+번이</span><b>'+siseStr(ip.lg_m.med)+'만</b><i>'+siseRange(ip.lg_m)+'만 · '+ip.lg_m.n+'곳 · '+(SISEVIEW.mode==='clean'?'결합 제외':'전체')+'</i></div>';
+  kv += '<div class="kv"><span>아이폰 18 Pro 256 · SKT기변</span><b>'+siseStr(ip.sk_c.med)+'만</b><i>'+siseRange(ip.sk_c)+'만 · '+ip.sk_c.n+'곳 · '+(SISEVIEW.mode==='clean'?'결합 제외':'전체')+'</i></div>';
+  document.getElementById('sise-hero-kv').innerHTML = kv;
+  var note = '2026-12-17 10시 기준 '+channels+'개 채널(가격 공개 '+nA+' + 업체글 '+nB+')·'+models+'기종·'+cellsAll+'건입니다. 오늘 갱신된 곳은 바른마켓(12/17)·하이스테이션(12/17 "어제와 같음")·제로폰(12/17)·올다(12/17)·봉이 직영 2권역(12/16 11:40)·대동폰지도(12/16)·성지매니아(12/15)·카톡 12곳(12/14~12/16)이고, 뽐뿌 업체글 5곳(12/1~12/2)·당근은 그대로입니다. '
+    + '이 중 <b>'+comboN+'곳(호갱노노·직폰 분당·폰사이소 부산사하·순진 용인·폰장군 안성)</b>은 가격에 인터넷+TV(폰장군은 3인) 결합 지원금이 포함돼 있어(미가입 시 추가금 60만~100만원) 결합 없이 사면 그만큼 비쌉니다 — 위 <b>결합 제외</b>를 누르면 이 채널들을 빼고 중앙값을 다시 계산합니다. '
+    + '<b>오늘의 움직임</b>: 아이폰 18 프로 256 <b>SKT 기변 중앙값이 104→109만으로 5만 원 올랐습니다</b>(결합 제외 105→110.5만). 국밥폰 103→115, 폰킹 106→115, 테크노마트 99→107, 바른마켓 매장 112→115, 봉이 수도권 99→104, 대동 95→101가 올렸고 직폰 분당만 107→100으로 내렸습니다. 반대로 LG 번이는 67.5→64만으로 내렸습니다(국밥폰 70→61, 판다폰 60→57, 테크노마트 62→57, 바른마켓 매장 77→72). KT 번이는 75만 그대로, 최저는 설탕텔레콤 35만입니다. '
+    + '갤럭시는 SKT가 올랐습니다 — S26U 43→49·SK기변 50→56만, S26+ SK기변 19→27.5만, 폴드8 SK기변 82→89만, 플립8 SK기변 41→44만. S26는 SKT번이 차비가 10→5만으로 줄었고 LG번이 차비는 32→35만으로 커졌습니다. 아셀폰(12/15 시세)이 폴드8U·플립8을 10~19만 내렸고 올다도 폴드8U·플립8을 10만 내렸습니다.';
+  document.getElementById('sise-hero-note').innerHTML = note;
+}
+function renderSiseIp18p(){
+  var model = null;
+  SISE.models.forEach(function(m){ if(m.id==='ip18p') model = m; });
+  if(!model) return;
+  var keys = ['sk_m','sk_c','kt_m','kt_c','lg_m','lg_c'];
+  var labels = ['SKT 번이','SKT 기변','KT 번이','KT 기변','LGU+ 번이','LGU+ 기변'];
+  var byId = {};
+  SISE.sources.forEach(function(s){ byId[s.id] = s; });
+  var mins = {};
+  keys.forEach(function(k, i){
+    var mn = null;
+    Object.keys(model.rows).forEach(function(sid){
+      var src2 = byId[sid], v = model.rows[sid][i];
+      if(!src2 || src2.grp !== 'A' || v===null) return;
+      if(SISEVIEW.mode==='clean' && src2.combo) return;
+      if(mn===null || v<mn) mn = v;
+    });
+    mins[k] = mn;
+  });
+  var h = '<thead><tr><th>채널</th><th>기준</th>';
+  labels.forEach(function(l){ h += '<th>'+l+'</th>'; });
+  h += '</tr></thead><tbody>';
+  h += '<tr class="grp"><th colspan="8">가격 공개 채널 (A군) — 12/14~12/17 카톡 시세표 12곳 + 기존 10곳</th></tr>';
+  SISE.sources.forEach(function(src2){
+    if(src2.grp !== 'A') return;
+    var row = model.rows[src2.id];
+    if(!row) return;
+    h += '<tr><th>'+esc(src2.name)+(src2.combo?' <small style="color:var(--warn)">결합</small>':'')+'</th><td style="font-size:10.5px">'+esc(src2.date)+'</td>';
+    row.forEach(function(v, i){
+      var t = siseStr(v);
+      if(mins[keys[i]]!==null && v===mins[keys[i]]) t = '<b class="min">'+t+'</b>';
+      h += '<td>'+t+'</td>';
+    });
+    h += '</tr>';
+  });
+  var st = siseStats();
+  h += '<tr class="grp"><th colspan="8">A군 통계 (중앙값 · 최저~최고·평균) — '+siseViewName()+'</th></tr><tr><th>'+(st.ip18p.sk_m?st.ip18p.sk_m.n:'0')+'곳 표본</th><td>12/14~12/17</td>';
+  keys.forEach(function(k){
+    var s = st.ip18p[k];
+    h += siseCell(s);
+  });
+  h += '</tr>';
+  var bOpen = false;
+  SISE.sources.forEach(function(src2){
+    if(src2.grp !== 'B') return;
+    var row = model.rows[src2.id];
+    if(!row) return;
+    if(!bOpen){ h += '<tr class="grp"><th colspan="8">조건 포함·미표기 (B군) — 위 A군과 직접 비교 금지</th></tr>'; bOpen = true; }
+    h += '<tr><th>'+esc(src2.name)+'</th><td style="font-size:10.5px">'+esc(src2.date)+'</td>';
+    row.forEach(function(v){ h += '<td>'+siseStr(v)+'</td>'; });
+    h += '</tr>';
+  });
+  h += '</tbody>';
+  document.getElementById('sise-ip18p').innerHTML = h;
+}
+function renderSiseRange(){
+  var labels = ['SKT 번이','SKT 기변','KT 번이','KT 기변','LGU+ 번이','LGU+ 기변'];
+  var st = siseStats();
+  var h = '<thead><tr><th>기종 (256GB)</th><th>출고가</th>';
+  labels.forEach(function(l){ h += '<th>'+l+'</th>'; });
+  h += '</tr></thead><tbody>';
+  SISE.models.forEach(function(m){
+    h += '<tr><th>'+esc(m.label)+'</th><td>'+Math.round(m.retail/10000)+'만</td>';
+    h += siseCellsHtml(st[m.id]);
+    h += '</tr>';
+  });
+  h += '</tbody>';
+  document.getElementById('sise-range').innerHTML = h;
+}
+function renderSiseRegion(){
+  var byId = {};
+  SISE.sources.forEach(function(s){ byId[s.id] = s; });
+  var model = null;
+  SISE.models.forEach(function(m){ if(m.id==='ip18p') model = m; });
+  var labels = ['SKT 번이','SKT 기변','KT 번이','KT 기변','LGU+ 번이','LGU+ 기변'];
+  var h = '<thead><tr><th>채널 · 지역</th><th>기준</th>';
+  labels.forEach(function(l){ h += '<th>'+l+'</th>'; });
+  h += '</tr></thead><tbody>';
+  var groups = [
+    ['경기 남부', ['soonjin','jik_bundang']],
+    ['수도권', ['jik_byeolnae','phonejanggun','gukbap','technomart','assel','ponking','hogang','barun_o','bongee_s']],
+    ['지방', ['seoltang','ponsaiso','sj_yeoseo','pandapon','bongee_g','ppom_yeonsu','ppom_jik','danggeun']]
+  ];
+  groups.forEach(function(g){
+    h += '<tr class="grp"><th colspan="8">'+g[0]+'</th></tr>';
+    g[1].forEach(function(sid){
+      var s = byId[sid], row = model.rows[sid];
+      if(!s || !row) return;
+      h += '<tr><th>'+esc(s.name)+(s.combo?' <small style="color:var(--warn)">결합</small>':'')+'</th><td style="font-size:10.5px">'+esc(s.date)+'</td>';
+      row.forEach(function(v){ h += '<td>'+siseStr(v)+'</td>'; });
+      h += '</tr>';
+    });
+  });
+  h += '</tbody>';
+  document.getElementById('sise-region').innerHTML = h;
+}
+function renderSiseRef(){
+  var el = document.getElementById('sise-ref');
+  if(!el) return;
+  var stAll = siseStats();
+  var st = (stAll && stAll[S.model]) || null;
+  if(!st){ el.innerHTML = '<tbody><tr><td>이 기종은 수집 표본이 없습니다. 직접 입력으로 계산하세요.</td></tr></tbody>'; return; }
+  var h = '<thead><tr><th></th><th>SKT</th><th>KT</th><th>LGU+</th></tr></thead><tbody>';
+  h += '<tr><th>번호이동</th>'+siseCell(st.sk_m)+siseCell(st.kt_m)+siseCell(st.lg_m)+'</tr>';
+  h += '<tr><th>기기변경</th>'+siseCell(st.sk_c)+siseCell(st.kt_c)+siseCell(st.lg_c)+'</tr>';
+  h += '</tbody>';
+  el.innerHTML = h;
+}
+
+/* ============ 요금제 프리셋 (2026-12-12 조사) ============ */
+var CARRIERS = [
+  {k:'skt', label:'SKT', color:COLORS.skt, sub:'정규(선약 25%+온가족 10%) · 다이렉트',
+   note:'2026-07-02 5G/LTE 통합요금제 개편으로 5GX 레귤러(110GB)·레귤러플러스(250GB)·프라임(무제한)은 신규 가입이 끝났고, 라이트 69·79와 베스트 89·99·109가 이를 대신합니다. 다이렉트는 T 다이렉트샵 전용 무약정입니다.'},
+  {k:'kt', label:'KT', color:COLORS.kt, sub:'베이직(선약 25%) · 요고(무약정)',
+   note:'베이직은 기존 5G 베이직·심플을 대신하는 현행 라인업(5G 요금제는 신규 가입 중단)입니다. 요고는 KT닷컴 온라인 전용 무약정으로, 가입하려면 기존 약정을 해지해야 합니다(위약금 발생 가능).'},
+  {k:'lg', label:'LGU+', color:COLORS.lg, sub:'데이터플랜(선약 25%) · 너겟(무약정)',
+   note:'2026-06-01 통합요금제로 기존 5G 53종이 신규 가입 종료(5G 스탠다드 150GB 75,000원 포함). 너겟은 U+ 공식 온라인스토어 전용 무약정입니다.'},
+  {k:'mvno', label:'알뜰폰', color:COLORS.jaje, sub:'SKT·KT·LGU+ 망 · 프로모션 vs 평생',
+   note:'프로모션은 대부분 7개월입니다. 24개월 총액 = 특가×7 + 정가×17로 계산했고, 유심비(6,600원)는 빠져 있습니다. 알뜰폰끼리 번호이동은 위약금이 거의 없어 7개월마다 갈아타는 루트가 실제 최저입니다.'}
+];
+
+var PLANS = [
+  /* SKT */
+  {id:'skt_b89', c:'skt', name:'베스트 89', gb:0, qos:'무제한', fee:89000, type:'regular', note:'통합공유 60GB · OTT 선택형 혜택 · T멤버십 VIP'},
+  {id:'skt_b99', c:'skt', name:'베스트 99', gb:0, qos:'무제한', fee:99000, type:'regular', note:'통합공유 80GB · OTT 혜택'},
+  {id:'skt_b109', c:'skt', name:'베스트 109', gb:0, qos:'무제한', fee:109000, type:'regular', note:'5GX 프리미엄과 같은 가격대의 개편 후 이름 · 통합공유 100GB'},
+  {id:'skt_l79', c:'skt', name:'라이트 79', gb:250, qos:'5Mbps', fee:79000, type:'regular', note:'250GB 소진 후 5Mbps · 공유 54GB · 5GX 레귤러플러스 후속'},
+  {id:'skt_l69', c:'skt', name:'라이트 69', gb:110, qos:'5Mbps', fee:69000, type:'regular', note:'110GB 소진 후 5Mbps · 공유 48GB · 5GX 레귤러 후속'},
+  {id:'skt_d62', c:'skt', name:'다이렉트5G 62', gb:0, qos:'무제한', fee:62000, type:'online', note:'무약정 · 테더링 60GB · T멤버십 VIP'},
+  {id:'skt_d55', c:'skt', name:'다이렉트5G 55', gb:250, qos:'5Mbps', fee:55000, type:'online', note:'무약정 · 250GB+5Mbps · 공유 54GB'},
+  {id:'skt_d48', c:'skt', name:'다이렉트5G 48', gb:110, qos:'5Mbps', fee:48000, type:'online', note:'무약정 · 110GB+5Mbps · 공유 48GB · 기기변경·번호이동 시에만 가입'},
+  /* KT */
+  {id:'kt_b100', c:'kt', name:'베이직100', gb:0, qos:'무제한', fee:100000, type:'regular', note:'무제한 · VVIP · 스마트기기 1회선 무료'},
+  {id:'kt_b80', c:'kt', name:'베이직80', gb:0, qos:'무제한', fee:80000, type:'regular', note:'무제한 · VIP · 공유 50GB'},
+  {id:'kt_b110', c:'kt', name:'베이직 110GB', gb:110, qos:'5Mbps', fee:69000, type:'regular', note:'110GB+5Mbps · 34세 이하 Y덤은 데이터 2배(해당 없음)'},
+  {id:'kt_b90', c:'kt', name:'베이직 90GB', gb:90, qos:'5Mbps', fee:67000, type:'regular', note:'90GB+5Mbps'},
+  {id:'kt_y69', c:'kt', name:'요고 69', gb:0, qos:'무제한', fee:69000, type:'online', note:'무약정 · OTT 2개 선택 · 공유 70GB'},
+  {id:'kt_y61', c:'kt', name:'요고 61', gb:0, qos:'무제한', fee:61000, type:'online', note:'무약정 · OTT 1개 선택 · 공유 50GB'},
+  {id:'kt_y55', c:'kt', name:'요고 55', gb:200, qos:'5Mbps', fee:55000, type:'online', note:'무약정 · 200GB+5Mbps'},
+  {id:'kt_y49', c:'kt', name:'요고 49', gb:120, qos:'5Mbps', fee:49000, type:'online', note:'무약정 · 120GB+5Mbps · 기존 약정은 해지 필요'},
+  /* LGU+ */
+  {id:'lg_max', c:'lg', name:'데이터플랜 MAX', gb:0, qos:'무제한', fee:85000, type:'regular', note:'무제한 · 통합공유 70GB'},
+  {id:'lg_150', c:'lg', name:'데이터플랜 150GB', gb:150, qos:'5Mbps', fee:75000, type:'regular', note:'150GB+5Mbps · 5G 스탠다드 후속'},
+  {id:'lg_125', c:'lg', name:'데이터플랜 125GB', gb:125, qos:'5Mbps', fee:70000, type:'regular', note:'125GB+5Mbps · 5G 스탠다드 에센셜 후속'},
+  {id:'lg_95', c:'lg', name:'데이터플랜 95GB', gb:95, qos:'3Mbps', fee:68000, type:'regular', note:'95GB+3Mbps · 100GB 미만이지만 3Mbps 구간'},
+  {id:'lg_ng49', c:'lg', name:'너겟49', gb:120, qos:'5Mbps', fee:49000, type:'online', note:'무약정 · 120GB+5Mbps · 12/31까지 N pay 2만×12개월(체감 29,000)'},
+  /* 알뜰폰 */
+  {id:'mv_eg', c:'mvno', net:'KT', name:'이지모바일 오래쓰는 125GB+5M', gb:125, qos:'5Mbps', fee:22400, type:'mvno', promo:{fee:22400, mo:24}, after:48400, note:'24개월 22,400원 → 이후 48,400원 · 기간할인 24개월 총액 최저'},
+  {id:'mv_shake', c:'mvno', net:'KT', name:'쉐이크 LTE 100GB+', gb:100, qos:'5Mbps', fee:25900, type:'mvno', life:true, note:'평생 25,900원 · 밀리의서재 포함 · 평생 최저'},
+  {id:'mv_iyagi', c:'mvno', net:'LGU+', name:'이야기 ALL무제한 100GB+', gb:100, qos:'5Mbps', fee:4000, type:'mvno', promo:{fee:4000, mo:7}, after:45100, note:'7개월 4,000원 → 이후 45,100원 · 24개월 794,700원'},
+  {id:'mv_a', c:'mvno', net:'SKT', name:'A 넥스트 100GB+', gb:100, qos:'5Mbps', fee:7000, type:'mvno', promo:{fee:7000, mo:7}, after:45100, note:'7개월 7,000원 → 이후 45,100원 · 24개월 815,700원'},
+  {id:'mv_sk7', c:'mvno', net:'SKT', name:'SK 7모바일 [셀프] 100GB+', gb:100, qos:'5Mbps', fee:40900, type:'mvno', life:true, fee2:55000, note:'평생 40,900원(정가 55,000) · 테더링 30GB · 유심 6,600원 별도'},
+  {id:'mv_ktm', c:'mvno', net:'KT', name:'KT M모바일 모두다 맘껏 100GB+', gb:100, qos:'5Mbps', fee:41700, type:'mvno', fee2:66000, note:'정가 66,000원 → 41,700원 · PAY쿠폰 5,000P'},
+  {id:'mv_uu', c:'mvno', net:'LGU+', name:'U+유모바일 100GB+ (평생)', gb:100, qos:'5Mbps', fee:38990, type:'mvno', life:true, note:'평생 38,990원 · 부가통화 300분'},
+  {id:'mv_shake71', c:'mvno', net:'KT', name:'쉐이크 LTE 11GB+일2GB+', gb:71, qos:'3Mbps', fee:23900, type:'mvno', life:true, note:'평생 23,900원 · 71GB(11GB+매일 2GB)+3Mbps'},
+  {id:'mv_pretty71', c:'mvno', net:'SKT', name:'프리티 USIM데이터중심11G+', gb:71, qos:'3Mbps', fee:12980, type:'mvno', promo:{fee:12980, mo:7}, after:44990, note:'7개월 12,980원 → 이후 44,990원'},
+  {id:'mv_sk771', c:'mvno', net:'SKT', name:'SK 7모바일 [셀프] 11GB+', gb:71, qos:'3Mbps', fee:33000, type:'mvno', life:true, note:'평생 33,000원 · 71GB(11GB+매일 2GB)+3Mbps'}
+];
+
+var PLANFILTER = ss('plan_filter','all');
+var PLANSORT = ss('plan_sort','total');
+var PLANPICK = ss('plan_pick','');
+var PLANMSG = '';
+
+function ss(k,d){ try{ var v=sessionStorage.getItem(k); return v===null?d:v; }catch(e){ return d; } }
+function svs(k,v){ try{ sessionStorage.setItem(k,String(v)); }catch(e){} }
+function famLoss(){ var f=FAM[S.familyMode]||FAM.max; return f.momRate*f.momMo + f.netRate*f.netMo; }
+function planNet(p){
+  if(p.type!=='regular') return p.fee;
+  var v = p.fee*0.75 - (p.c==='skt' ? p.fee*0.10 : 0);
+  return Math.round(v/10)*10;
+}
+function planMonth(p){
+  if(p.promo) return (p.promo.fee*p.promo.mo + p.after*(24-p.promo.mo))/24;
+  return p.fee;
+}
+function planBase(p){ return p.type==='regular' ? planNet(p) : planMonth(p); }
+function planTotal(p){ return Math.round(planBase(p)*24); }
+function planDelta(p){
+  var add = (p.c==='skt') ? 0 : (S.penalty + famLoss());
+  return planTotal(p) + add - Math.round(S.currentFee*24);
+}
+function planById(id){ for(var i=0;i<PLANS.length;i++){ if(PLANS[i].id===id) return PLANS[i]; } return null; }
+function planBadges(p){
+  var b='';
+  if(!p.gb) b+='<span class="badge free">무제한</span>';
+  if(p.type==='online') b+='<span class="badge online">온라인 전용</span>';
+  if(p.promo && p.promo.mo<24) b+='<span class="badge promo">특가 '+p.promo.mo+'개월</span>';
+  if(p.life) b+='<span class="badge">평생</span>';
+  if(p.gb && p.gb<79.8) b+='<span class="badge lack">평균보다 적음</span>';
+  return b;
+}
+function planCardHtml(p){
+  var col = COLORS[p.c==='mvno' ? 'jaje' : p.c];
+  var net = planNet(p), mo = Math.round(planMonth(p)), tot = planTotal(p), d = planDelta(p);
+  var big, unit, strike='';
+  if(p.type==='regular'){
+    big = net; unit = '원/월 · 선약25%'+(p.c==='skt'?'+온가족10%':''); strike = '정가 '+fmt(p.fee);
+  }else if(p.promo && p.promo.mo<24){
+    big = p.promo.fee; unit = '원/월 · '+p.promo.mo+'개월'; strike = '이후 '+fmt(p.after);
+  }else{
+    big = p.fee; unit = '원/월 · '+(p.type==='online'?'무약정':'평생');
+    if(p.fee2) strike = '정가 '+fmt(p.fee2);
+  }
+  var spec = (p.gb ? p.gb+'GB' : '데이터 무제한') + (p.qos && p.qos!=='무제한' ? ' · 소진 후 '+p.qos : '') + (p.net ? ' · '+p.net+'망' : '');
+  var h = '<div class="plan'+(PLANPICK===p.id?' on':'')+'" data-plan-card="'+p.id+'" role="button" tabindex="0" aria-label="'+esc(p.name+' 계산기에 적용')+'">';
+  h += '<div class="plan-top"><span class="dot" style="background:'+col+'"></span><span class="plan-name">'+esc(p.name)+'</span>'+planBadges(p)+'</div>';
+  h += '<div class="plan-spec">'+esc(spec)+'</div>';
+  h += '<div class="plan-price"><b>'+fmt(big)+'</b><i>'+esc(unit)+'</i>'+(strike?'<s>'+esc(strike)+'</s>':'')+'</div>';
+  if(p.promo && p.promo.mo<24) h += '<div class="plan-note">24개월 평균 <b class="mono">'+fmt(mo)+'</b>원 · 24개월 '+fmt(tot)+'원</div>';
+  h += '<div class="plan-kv"><div><span>24개월 총액</span><b>'+fmt(tot)+'원</b></div>';
+  h += '<div><span>현재 대비 24개월</span><b class="'+(d<0?'good':'bad')+'">'+(d<0?'−':'+')+fmt(Math.abs(d))+'원</b></div></div>';
+  if(p.note) h += '<div class="plan-note">'+esc(p.note)+'</div>';
+  h += '<div class="plan-cta">'+(PLANPICK===p.id ? '✓ 적용됨 · 손익계산기에서 확인' : '계산기에 적용 →')+'</div>';
+  h += '</div>';
+  return h;
+}
+function renderPlanFilter(){
+  var counts = {all:PLANS.length};
+  PLANS.forEach(function(p){ counts[p.c] = (counts[p.c]||0)+1; });
+  var h = '';
+  [['all','전체'],['skt','SKT'],['kt','KT'],['lg','LGU+'],['mvno','알뜰폰']].forEach(function(x){
+    h += '<button class="chip sm'+(PLANFILTER===x[0]?' on':'')+'" data-plan-filter="'+x[0]+'"><b>'+x[1]+'</b><span>'+(counts[x[0]]||0)+'종</span></button>';
+  });
+  $('#plan-filter').innerHTML = h;
+  each(document.querySelectorAll('#plan-sort button'), function(b){ b.classList.toggle('on', b.dataset.sort === PLANSORT); });
+}
+function renderPlanSummary(){
+  var host = $('#plan-summary');
+  if(!host) return;
+  var p = planById(PLANPICK);
+  if(!p){
+    host.innerHTML = '<p class="hint" style="margin:0 0 8px">카드를 누르면 이 자리에 <b>24개월 비교</b>가 나옵니다. 지금은 <b>내 현재 상태</b>에 넣은 월 요금을 기준으로 계산합니다.</p>';
+    return;
+  }
+  var mo = Math.round(planBase(p)), d = planDelta(p);
+  var dMon = mo - Math.round(S.currentFee);
+  var h = '<div class="callout '+(d<0?'good':'warn')+'" style="margin:0 0 10px">';
+  h += '<b>'+esc(p.name)+'</b> · 월 <b class="mono">'+fmt(mo)+'</b>원';
+  if(p.promo && p.promo.mo<24) h += ' (24개월 평균 · 첫 '+p.promo.mo+'개월 '+fmt(p.promo.fee)+'원)';
+  h += '<br>';
+  h += '지금보다 월 <b class="mono">'+fmt(Math.abs(dMon))+'</b>원 '+(dMon<0?'적게':'많이')+' · 24개월 <b class="mono">'+fmt(Math.abs(d))+'</b>원 '+(d<0?'적게':'많이');
+  h += (p.c==='skt' ? ' (위약금 없음 · 요금제 하향 시 기기 반환금은 통신사 확인)' : ' (위약금 '+fmt(S.penalty)+' + 결합손실 '+fmt(famLoss())+' 포함)');
+  h += '<br><span style="font-weight:600">'+esc(PLANMSG || '아래 카드의 ‘계산기에 적용’을 누르면 경로별 조건에 바로 넣힙니다.')+'</span>';
+  h += '</div>';
+  if(PLANMSG) h += '<button class="ghost" data-tab="calc" style="margin:0 0 10px">손익계산기에서 보기</button>';
+  host.innerHTML = h;
+}
+function renderPlans(){
+  renderPlanFilter();
+  var host = $('#plan-list');
+  if(!host) return;
+  var list = PLANS.filter(function(p){ return PLANFILTER==='all' || p.c===PLANFILTER; });
+  function short(p){ return (p.gb && p.gb<79.8) ? 1 : 0; }
+  list.sort(function(a,b){
+    if(short(a)!==short(b)) return short(a)-short(b);
+    return PLANSORT==='month' ? planBase(a)-planBase(b) : planTotal(a)-planTotal(b);
+  });
+  var h = '';
+  CARRIERS.forEach(function(c){
+    var rows = list.filter(function(p){ return p.c===c.k; });
+    if(!rows.length) return;
+    h += '<div class="plan-group"><div class="plan-group-h"><b><span class="dot" style="background:'+c.color+'"></span>'+c.label+'</b><span>'+rows.length+'종 · '+esc(c.sub)+'</span></div>';
+    h += '<div class="plans-grid">'+rows.map(planCardHtml).join('')+'</div>';
+    if(c.note) h += '<p class="hint" style="margin-top:8px">'+esc(c.note)+'</p>';
+    h += '</div>';
+  });
+  host.innerHTML = h;
+  var big = PLANS.slice();
+  var edge = big.slice().sort(function(a,b){ return planDelta(a)-planDelta(b); })[0];
+  var heroCount = document.getElementById('plan-hero-count');
+  if(heroCount) heroCount.textContent = PLANS.length+'종';
+  var heroBest = document.getElementById('plan-hero-best');
+  var heroSub = document.getElementById('plan-hero-best-sub');
+  if(edge && heroBest){
+    var ed = planDelta(edge);
+    heroBest.textContent = (ed<0?'−':'+')+fmt(Math.abs(ed))+'원';
+    if(heroSub) heroSub.textContent = edge.name+' · 24개월 요금 '+fmt(planTotal(edge))+'원';
+  }
+  renderPlanSummary();
+}
+function applyPlan(id){
+  var p = planById(id);
+  if(!p) return;
+  var m = Math.round(planBase(p)/10)*10;
+  if(p.type==='regular'){
+    var key = p.c;
+    P[key].low = planNet(p);
+    sv('calc_'+key+'_low', P[key].low);
+    PLANMSG = (p.c==='skt'?'SKT 기변':(p.c==='kt'?'KT 번이':'LG 번이'))+' 경로의 하향 요금제에 '+fmt(P[key].low)+'원을 넣었습니다. 6개월 고가 요금제(성지 시세 조건)는 그대로 두었습니다.';
+  }else{
+    S.mvno = m; sv('calc_mvno', S.mvno);
+    if(!S.showKeep){ S.showKeep = true; sv('calc_show_keep','1'); }
+    PLANMSG = '자급제·기존폰 + 저가 요금제 경로의 월 요금에 '+fmt(S.mvno)+'원을 넣었습니다'+(p.type==='mvno'?'(24개월 평균)':'')+'. 기존폰 유지 경로를 켜 두었습니다.';
+  }
+  PLANPICK = id; svs('plan_pick', id);
+  syncInputs(); recalc(); renderPlans();
+  var sum = $('#plan-summary');
+  if(sum && sum.scrollIntoView){ try{ sum.scrollIntoView({behavior:'smooth', block:'center'}); }catch(e){} }
+}
 
 /* ============ 시작 ============ */
 renderModelChips();
@@ -955,6 +2035,15 @@ renderRouteBoxes();
 renderMvnoChips();
 syncInputs();
 recalc();
+renderPlans();
+each(document.querySelectorAll('[data-sise-view]'), function(b){
+  b.addEventListener('click', function(){ setSiseView(b.dataset.siseView); });
+});
+renderSiseHero();
+renderSiseIp18p();
+renderSiseRange();
+renderSiseRegion();
+renderSiseRef();
 
 var rzT;
 window.addEventListener('resize', function(){
@@ -962,6 +2051,36 @@ window.addEventListener('resize', function(){
   rzT = setTimeout(recalc, 180);
 });
 
+})();
+</script>
+
+<script>
+/* 회선 현황 탭 — 예시 청구액을 고쳐 쓰면 합계가 바로 바뀝니다 */
+(function(){
+  var map = [['phone','ln-in-phone'],['net','ln-in-net'],['tv','ln-in-tv']];
+  function num(v){ var n = Number(String(v == null ? '' : v).replace(/[^0-9]/g,'')); return isFinite(n) ? n : 0; }
+  function fmt(n){ return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+  function paint(){
+    var vals = map.map(function(p){ return num(document.getElementById(p[1]).value); });
+    var total = vals[0] + vals[1] + vals[2];
+    document.getElementById('ln-phone').textContent = fmt(vals[0]) + '원';
+    document.getElementById('ln-wire').textContent = fmt(vals[1] + vals[2]) + '원';
+    document.getElementById('ln-total').textContent = fmt(total) + '원';
+  }
+  map.forEach(function(p){
+    var el = document.getElementById(p[1]);
+    if(el) el.addEventListener('input', paint);
+  });
+  var apply = document.getElementById('ln-apply');
+  if(apply) apply.addEventListener('click', function(){
+    var v = num(document.getElementById('ln-in-phone').value);
+    var cur = document.getElementById('current-fee');
+    if(cur){ cur.value = fmt(v); cur.dispatchEvent(new Event('input', { bubbles:true })); }
+    var tab = document.querySelector('.tab[data-tab="calc"]');
+    if(tab) tab.click();
+    window.scrollTo(0, 0);
+  });
+  paint();
 })();
 </script>
 </body>
