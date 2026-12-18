@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Deploy Key on CodeXlog</title><link>https://codex-devlab.github.io/tags/deploy-key/</link><description>Recent content in Deploy Key on CodeXlog</description><generator>Hugo -- gohugo.io</generator><language>ko</language><lastBuildDate>Fri, 18 Dec 2026 16:30:00 +0900</lastBuildDate><atom:link href="https://codex-devlab.github.io/tags/deploy-key/index.xml" rel="self" type="application/rss+xml"/><item><title>[GitHub Actions] 앱 레포의 릴리즈를 블로그(GitHub Pages)에 자동 배포하기 - deploy key 한 개로</title><link>https://codex-devlab.github.io/posts/dev/sub-devops/github-actions-deploy-key-publish-to-pages/</link><pubDate>Fri, 18 Dec 2026 16:30:00 +0900</pubDate><guid>https://codex-devlab.github.io/posts/dev/sub-devops/github-actions-deploy-key-publish-to-pages/</guid><description>&lt;h2 id="하고-싶었던-것"&gt;하고 싶었던 것&lt;/h2&gt;
+&lt;p&gt;생활에 쓰려고 만든 작은 웹앱이 세 개 있습니다. 폰 교체 손익계산기, 아기 육아 리포트, 우리집 약장입니다. 셋 다 &lt;code&gt;index.html&lt;/code&gt; 파일 하나로 동작하고, 각자 &lt;strong&gt;따로 둔&lt;/strong&gt; 레포에 있습니다. 처음에는 앱 레포를 비공개로 시작했고, 지금은 공개로 바꿨습니다. 아래 구성은 두 경우 모두 같습니다.&lt;/p&gt;
+&lt;p&gt;이 앱들을 블로그 주소 아래에서 열리게 하고 싶었습니다.&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-text" data-lang="text"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;https://codex-devlab.github.io/phone-switch-calc/
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;https://codex-devlab.github.io/baby-care-report/
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;https://codex-devlab.github.io/home-medicine-box/
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;조건은 세 가지였습니다.&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;앱 레포와 블로그 레포는 분리한다. 블로그에는 완성된 &lt;code&gt;index.html&lt;/code&gt; 만 나간다.&lt;/li&gt;
+&lt;li&gt;앱 레포에서 버전을 올리면 블로그까지 &lt;strong&gt;사람 손 없이&lt;/strong&gt; 반영된다.&lt;/li&gt;
+&lt;li&gt;블로그 레포에 쓰기 권한을 주되, 범위는 블로그 레포 하나로 좁힌다.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="구조"&gt;구조&lt;/h2&gt;
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-text" data-lang="text"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;앱 레포 (앱마다 하나) 블로그 레포 (공개, Hugo)
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;VERSION 수정 → main 푸시
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; └─ Release 워크플로우
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; ├─ 태그·GitHub Release 생성
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; └─ 블로그 레포 체크아웃 (deploy key)
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; └─ static/apps/&amp;lt;앱&amp;gt;/index.html 복사 → 커밋 → 푸시 ──▶ 배포 워크플로우 → gh-pages
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;블로그는 Hugo 라서, &lt;code&gt;static/apps&lt;/code&gt; 를 사이트 루트에 마운트해 두면 &lt;code&gt;static/apps/phone-switch-calc/index.html&lt;/code&gt; 이 &lt;code&gt;/phone-switch-calc/&lt;/code&gt; 로 나갑니다.&lt;/p&gt;</description></item></channel></rss>
