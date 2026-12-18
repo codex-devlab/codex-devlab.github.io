@@ -131,3 +131,5 @@ exclude-newer = "2026-10-01T00:00:00Z"
 - 안전 가드는 실패하면 멈춘다.
 
 같은 시기에 겪은 다른 문제, **재부팅하면 에이전트 세션이 전부 죽는다**는 이야기는 [다음 글](/posts/dev/sub-devops/macos-reboot-session-auto-revive/)에서 다룬다.
+
+이어지는 글: [훅이 서비스를 먼저 띄우면 작업 폴더가 정해진다](/posts/dev/sub-devops/claude-mem-daemon-inherits-cwd/)에서 서비스의 작업 폴더가 어떻게 정해지는지, 재시작할 때마다 경주에서 진 기록을 다룬다.
