@@ -117,6 +117,7 @@ params:
   - /phone-switch-calc/
   - /baby-care-report/
   - /home-medicine-box/
+  - /home-appliance-manual/
   adsense:
     client: "ca-pub-4045415130790405"  # Google AdSense 게시자 ID (layouts/partials/analytics.html)
 
