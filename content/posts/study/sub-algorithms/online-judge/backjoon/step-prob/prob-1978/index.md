@@ -18,6 +18,8 @@ tags:
 noindex: true
 ---
 
+> 이 문제는 [백준 단계별로 풀어보기 정리](/posts/study/sub-algorithms/online-judge/backjoon/step-prob-summary/)에 풀이 설명과 함께 모아 두었습니다.
+
 ## Math Problem
 
 ### [Problem.1978](https://www.acmicpc.net/problem/1978) - [Tag[수학]](https://www.acmicpc.net/problemset?sort=ac_desc&algo=124)
