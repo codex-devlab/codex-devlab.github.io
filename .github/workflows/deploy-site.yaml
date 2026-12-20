@@ -54,9 +54,16 @@ jobs:
         hugo mod npm pack
         npm install       
 
-    # Hugo 0.170+ dropped LibSass; the theme SCSS needs Dart Sass
+    # Hugo 0.170+ dropped LibSass; the theme SCSS needs Dart Sass.
+    # Pinned to 1.x: Dart Sass 2.x removed global built-ins (red() etc.) that bootstrap 5 SCSS uses
     - name: Setup Dart Sass
-      run: sudo snap install dart-sass
+      env:
+        DART_SASS_VERSION: '1.109.0'
+      run: |
+        curl -fsSL -o /tmp/dart-sass.tar.gz "https://github.com/sass/dart-sass/releases/download/${DART_SASS_VERSION}/dart-sass-${DART_SASS_VERSION}-linux-x64.tar.gz"
+        tar -xzf /tmp/dart-sass.tar.gz -C /tmp
+        echo "/tmp/dart-sass" >> "$GITHUB_PATH"
+        /tmp/dart-sass/sass --version
 
     # Build Hugo site with minification
     - name: Build
