@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Algorithm on CodeXlog</title><link>https://codex-devlab.github.io/tags/algorithm/</link><description>Recent content in Algorithm on CodeXlog</description><generator>Hugo -- gohugo.io</generator><language>ko</language><lastBuildDate>Mon, 21 Dec 2026 00:20:00 +0900</lastBuildDate><atom:link href="https://codex-devlab.github.io/tags/algorithm/index.xml" rel="self" type="application/rss+xml"/><item><title>[Algorithm] 백준 단계별로 풀어보기 초반 단계 정리 - 단계별 핵심 개념과 풀이 32문제</title><link>https://codex-devlab.github.io/posts/study/sub-algorithms/online-judge/backjoon/step-prob-summary/</link><pubDate>Mon, 21 Dec 2026 00:20:00 +0900</pubDate><guid>https://codex-devlab.github.io/posts/study/sub-algorithms/online-judge/backjoon/step-prob-summary/</guid><description>&lt;h2 id="이-글에-대해"&gt;이 글에 대해&lt;/h2&gt;
+&lt;p&gt;2018년에 백준 온라인 저지의 &amp;ldquo;단계별로 풀어보기&amp;quot;를 C로 풀면서 문제마다 짧은 글을 하나씩 남겼습니다. 대부분 코드만 있고 설명이 부족해서, 같은 단계의 문제를 한곳에 모으고 &lt;strong&gt;그 단계가 가르치려는 개념, 문제별 풀이 아이디어, 실수하기 쉬운 부분, 시간 복잡도&lt;/strong&gt;를 다시 정리했습니다.&lt;/p&gt;
+&lt;p&gt;읽기 전에 알아 두실 점이 있습니다.&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;백준의 단계 구성은 그동안 여러 번 바뀌어서, 당시 글에 적힌 &amp;ldquo;레벨 3&amp;rdquo;, &amp;ldquo;레벨 4&amp;rdquo; 같은 번호는 지금 단계 번호와 맞지 않습니다. 그래서 이 글은 번호 대신 &lt;strong&gt;주제(입출력, 반복문, 문자열 등)&lt;/strong&gt; 로 묶었습니다.&lt;/li&gt;
+&lt;li&gt;코드는 당시 제가 제출한 C 코드에서 필요한 부분만 잘라 왔습니다. 지금 보면 고칠 곳이 보이는 코드도 있어서, 그런 부분은 &amp;ldquo;실수하기 쉬운 부분&amp;quot;에 함께 적었습니다.&lt;/li&gt;
+&lt;li&gt;문제 원문은 저작권이 있으므로 옮기지 않고, 무엇을 구하는 문제인지 요약만 적었습니다. 정확한 입력 범위는 백준 문제 페이지에서 확인해 주세요.&lt;/li&gt;
+&lt;li&gt;각 문제의 원래 풀이 글은 &amp;ldquo;이전 글&amp;rdquo; 링크로 남겨 두었습니다.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="입출력-단계"&gt;입출력 단계&lt;/h2&gt;
+&lt;p&gt;알고리즘 문제의 첫 관문은 계산이 아니라 &lt;strong&gt;입력을 정확히 읽고 형식에 맞게 출력하는 것&lt;/strong&gt;입니다. 이 단계에서는 줄 단위 입력, 공백과 빈 줄이 섞인 입력, 대량 입력을 다루는 법을 익힙니다. C에서는 &lt;code&gt;scanf&lt;/code&gt;, &lt;code&gt;getchar&lt;/code&gt;, &lt;code&gt;fgets&lt;/code&gt;가 각각 공백과 줄바꿈을 어떻게 처리하는지가 핵심입니다.&lt;/p&gt;</description></item></channel></rss>

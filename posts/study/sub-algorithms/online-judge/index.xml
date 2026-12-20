@@ -1,4 +1,17 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Algorithms Problems on CodeXlog</title><link>https://codex-devlab.github.io/posts/study/sub-algorithms/online-judge/</link><description>Recent content in Algorithms Problems on CodeXlog</description><generator>Hugo -- gohugo.io</generator><language>ko</language><lastBuildDate>Mon, 08 Jun 2020 08:06:25 +0600</lastBuildDate><atom:link href="https://codex-devlab.github.io/posts/study/sub-algorithms/online-judge/index.xml" rel="self" type="application/rss+xml"/><item><title>Problem.100039</title><link>https://codex-devlab.github.io/posts/study/sub-algorithms/online-judge/backjoon/step-prob/prob-100039/</link><pubDate>Fri, 18 May 2018 08:12:43 +0500</pubDate><guid>https://codex-devlab.github.io/posts/study/sub-algorithms/online-judge/backjoon/step-prob/prob-100039/</guid><description>&lt;blockquote&gt;
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Algorithms Problems on CodeXlog</title><link>https://codex-devlab.github.io/posts/study/sub-algorithms/online-judge/</link><description>Recent content in Algorithms Problems on CodeXlog</description><generator>Hugo -- gohugo.io</generator><language>ko</language><lastBuildDate>Mon, 08 Jun 2020 08:06:25 +0600</lastBuildDate><atom:link href="https://codex-devlab.github.io/posts/study/sub-algorithms/online-judge/index.xml" rel="self" type="application/rss+xml"/><item><title>[Algorithm] 백준 단계별로 풀어보기 초반 단계 정리 - 단계별 핵심 개념과 풀이 32문제</title><link>https://codex-devlab.github.io/posts/study/sub-algorithms/online-judge/backjoon/step-prob-summary/</link><pubDate>Mon, 21 Dec 2026 00:20:00 +0900</pubDate><guid>https://codex-devlab.github.io/posts/study/sub-algorithms/online-judge/backjoon/step-prob-summary/</guid><description>&lt;h2 id="이-글에-대해"&gt;이 글에 대해&lt;/h2&gt;
+&lt;p&gt;2018년에 백준 온라인 저지의 &amp;ldquo;단계별로 풀어보기&amp;quot;를 C로 풀면서 문제마다 짧은 글을 하나씩 남겼습니다. 대부분 코드만 있고 설명이 부족해서, 같은 단계의 문제를 한곳에 모으고 &lt;strong&gt;그 단계가 가르치려는 개념, 문제별 풀이 아이디어, 실수하기 쉬운 부분, 시간 복잡도&lt;/strong&gt;를 다시 정리했습니다.&lt;/p&gt;
+&lt;p&gt;읽기 전에 알아 두실 점이 있습니다.&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;백준의 단계 구성은 그동안 여러 번 바뀌어서, 당시 글에 적힌 &amp;ldquo;레벨 3&amp;rdquo;, &amp;ldquo;레벨 4&amp;rdquo; 같은 번호는 지금 단계 번호와 맞지 않습니다. 그래서 이 글은 번호 대신 &lt;strong&gt;주제(입출력, 반복문, 문자열 등)&lt;/strong&gt; 로 묶었습니다.&lt;/li&gt;
+&lt;li&gt;코드는 당시 제가 제출한 C 코드에서 필요한 부분만 잘라 왔습니다. 지금 보면 고칠 곳이 보이는 코드도 있어서, 그런 부분은 &amp;ldquo;실수하기 쉬운 부분&amp;quot;에 함께 적었습니다.&lt;/li&gt;
+&lt;li&gt;문제 원문은 저작권이 있으므로 옮기지 않고, 무엇을 구하는 문제인지 요약만 적었습니다. 정확한 입력 범위는 백준 문제 페이지에서 확인해 주세요.&lt;/li&gt;
+&lt;li&gt;각 문제의 원래 풀이 글은 &amp;ldquo;이전 글&amp;rdquo; 링크로 남겨 두었습니다.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="입출력-단계"&gt;입출력 단계&lt;/h2&gt;
+&lt;p&gt;알고리즘 문제의 첫 관문은 계산이 아니라 &lt;strong&gt;입력을 정확히 읽고 형식에 맞게 출력하는 것&lt;/strong&gt;입니다. 이 단계에서는 줄 단위 입력, 공백과 빈 줄이 섞인 입력, 대량 입력을 다루는 법을 익힙니다. C에서는 &lt;code&gt;scanf&lt;/code&gt;, &lt;code&gt;getchar&lt;/code&gt;, &lt;code&gt;fgets&lt;/code&gt;가 각각 공백과 줄바꿈을 어떻게 처리하는지가 핵심입니다.&lt;/p&gt;</description></item><item><title>Problem.100039</title><link>https://codex-devlab.github.io/posts/study/sub-algorithms/online-judge/backjoon/step-prob/prob-100039/</link><pubDate>Fri, 18 May 2018 08:12:43 +0500</pubDate><guid>https://codex-devlab.github.io/posts/study/sub-algorithms/online-judge/backjoon/step-prob/prob-100039/</guid><description>&lt;blockquote&gt;
+&lt;p&gt;이 문제는 &lt;a href="https://codex-devlab.github.io/posts/study/sub-algorithms/online-judge/backjoon/step-prob-summary/"&gt;백준 단계별로 풀어보기 정리&lt;/a&gt;에 풀이 설명과 함께 모아 두었습니다.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;blockquote&gt;
 &lt;p&gt;&lt;a href="https://github.com/ehdwn1991/Coding-Interview/blob/master/Code_Interview_Prep_Platform/backjoon/Level_6/100039.c" target="_blank" rel="noopener"&gt;모든 내용은 Git Hub에도있습니다.&lt;/a&gt;&lt;/p&gt;
 &lt;/blockquote&gt;
 &lt;h2 id="problem100039"&gt;&lt;a href="https://www.acmicpc.net/problem/100039" target="_blank" rel="noopener"&gt;Problem.100039&lt;/a&gt;&lt;/h2&gt;
@@ -16,7 +29,10 @@
 &lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; }
 &lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; &lt;span style="color:#a6e22e"&gt;printf&lt;/span&gt;(&lt;span style="color:#e6db74"&gt;&amp;#34;%d&lt;/span&gt;&lt;span style="color:#ae81ff"&gt;\n&lt;/span&gt;&lt;span style="color:#e6db74"&gt;&amp;#34;&lt;/span&gt;,total&lt;span style="color:#f92672"&gt;/&lt;/span&gt;&lt;span style="color:#ae81ff"&gt;5&lt;/span&gt;);
 &lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;}
-&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;</description></item><item><title>Problem.1065</title><link>https://codex-devlab.github.io/posts/study/sub-algorithms/online-judge/backjoon/step-prob/prob-1065/</link><pubDate>Fri, 18 May 2018 08:12:43 +0500</pubDate><guid>https://codex-devlab.github.io/posts/study/sub-algorithms/online-judge/backjoon/step-prob/prob-1065/</guid><description>&lt;p&gt;&lt;a href="https://github.com/ehdwn1991/Coding-Interview/blob/master/Code_Interview_Prep_Platform/backjoon/Level_5/1065.c" target="_blank" rel="noopener"&gt;모든 내용은 Git Hub에도 있습니다.&lt;/a&gt;&lt;/p&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;</description></item><item><title>Problem.1065</title><link>https://codex-devlab.github.io/posts/study/sub-algorithms/online-judge/backjoon/step-prob/prob-1065/</link><pubDate>Fri, 18 May 2018 08:12:43 +0500</pubDate><guid>https://codex-devlab.github.io/posts/study/sub-algorithms/online-judge/backjoon/step-prob/prob-1065/</guid><description>&lt;blockquote&gt;
+&lt;p&gt;이 문제는 &lt;a href="https://codex-devlab.github.io/posts/study/sub-algorithms/online-judge/backjoon/step-prob-summary/"&gt;백준 단계별로 풀어보기 정리&lt;/a&gt;에 풀이 설명과 함께 모아 두었습니다.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;&lt;a href="https://github.com/ehdwn1991/Coding-Interview/blob/master/Code_Interview_Prep_Platform/backjoon/Level_5/1065.c" target="_blank" rel="noopener"&gt;모든 내용은 Git Hub에도 있습니다.&lt;/a&gt;&lt;/p&gt;
 &lt;h2 id="problem1065"&gt;&lt;a href="https://www.acmicpc.net/problem/1065" target="_blank" rel="noopener"&gt;Problem.1065&lt;/a&gt;&lt;/h2&gt;
 &lt;p&gt;&lt;code&gt;1065번 문제(성공)-한수&lt;/code&gt;
 각 자리수가 등차 수열을 이루면 한수로 취급한다.
@@ -62,6 +78,9 @@
 &lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;}
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;</description></item><item><title>Problem.10809</title><link>https://codex-devlab.github.io/posts/study/sub-algorithms/online-judge/backjoon/step-prob/prob-10809/</link><pubDate>Fri, 18 May 2018 08:12:43 +0500</pubDate><guid>https://codex-devlab.github.io/posts/study/sub-algorithms/online-judge/backjoon/step-prob/prob-10809/</guid><description>&lt;blockquote&gt;
+&lt;p&gt;이 문제는 &lt;a href="https://codex-devlab.github.io/posts/study/sub-algorithms/online-judge/backjoon/step-prob-summary/"&gt;백준 단계별로 풀어보기 정리&lt;/a&gt;에 풀이 설명과 함께 모아 두었습니다.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;blockquote&gt;
 &lt;p&gt;&lt;a href="https://www.acmicpc.net/step/3" target="_blank" rel="noopener"&gt;백준 단계별 문제집 레벨 3&lt;/a&gt;&lt;br&gt;
 &lt;a href="https://github.com/ehdwn1991/Coding-Interview/blob/master/Code_Interview_Prep_Platform/backjoon/Level_7/10809.c" target="_blank" rel="noopener"&gt;모든 내용은 Git Hub에도있습니다.&lt;/a&gt;&lt;/p&gt;
 &lt;/blockquote&gt;
@@ -97,6 +116,9 @@
 &lt;p&gt;반복문에서 처음 위치를 찾으면 break 되기 때문에&lt;/p&gt;
 &lt;p&gt;중복이 되서 그다음 위치가 저장될일이 없다.&lt;/p&gt;
 &lt;/blockquote&gt;</description></item><item><title>Problem.10871</title><link>https://codex-devlab.github.io/posts/study/sub-algorithms/online-judge/backjoon/step-prob/prob-10871/</link><pubDate>Fri, 18 May 2018 08:12:43 +0500</pubDate><guid>https://codex-devlab.github.io/posts/study/sub-algorithms/online-judge/backjoon/step-prob/prob-10871/</guid><description>&lt;blockquote&gt;
+&lt;p&gt;이 문제는 &lt;a href="https://codex-devlab.github.io/posts/study/sub-algorithms/online-judge/backjoon/step-prob-summary/"&gt;백준 단계별로 풀어보기 정리&lt;/a&gt;에 풀이 설명과 함께 모아 두었습니다.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;blockquote&gt;
 &lt;p&gt;&lt;a href="https://www.acmicpc.net/step/6" target="_blank" rel="noopener"&gt;백준 단계별 문제집 레벨 4&lt;/a&gt;&lt;br&gt;
 &lt;a href="https://github.com/ehdwn1991/Coding-Interview/blob/master/Code_Interview_Prep_Platform/backjoon/Level_17/10871.c" target="_blank" rel="noopener"&gt;모든 내용은 Git Hub에도있습니다.&lt;/a&gt;&lt;/p&gt;
 &lt;/blockquote&gt;
@@ -124,6 +146,9 @@
 일단 시작을 scanf로 하기로했으니, 공백을 무시하면서 숫자를 입력받을수 있어야 했다.
 덕분에 scanf(&amp;quot; %d&amp;quot;)의 심오한 의미를 공부할수 있었다.&lt;/p&gt;
 &lt;/blockquote&gt;</description></item><item><title>Problem.1110</title><link>https://codex-devlab.github.io/posts/study/sub-algorithms/online-judge/backjoon/step-prob/prob-1110/</link><pubDate>Fri, 18 May 2018 08:12:43 +0500</pubDate><guid>https://codex-devlab.github.io/posts/study/sub-algorithms/online-judge/backjoon/step-prob/prob-1110/</guid><description>&lt;blockquote&gt;
+&lt;p&gt;이 문제는 &lt;a href="https://codex-devlab.github.io/posts/study/sub-algorithms/online-judge/backjoon/step-prob-summary/"&gt;백준 단계별로 풀어보기 정리&lt;/a&gt;에 풀이 설명과 함께 모아 두었습니다.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;blockquote&gt;
 &lt;p&gt;&lt;a href="https://www.acmicpc.net/step/3" target="_blank" rel="noopener"&gt;백준 단계별 문제집 레벨 3&lt;/a&gt;&lt;br&gt;
 &lt;a href="https://github.com/ehdwn1991/Coding-Interview/blob/master/Code_Interview_Prep_Platform/backjoon/Level_4/1110.c" target="_blank" rel="noopener"&gt;모든 내용은 Git Hub에도있습니다.&lt;/a&gt;&lt;/p&gt;
 &lt;/blockquote&gt;
@@ -134,64 +159,10 @@ start: 26 [2+6=8 =&amp;gt;(68) 6+8=14 =&amp;gt;(84) 8+4=12 =&amp;gt;(42) 4+2=6 =
 위의 예제 처럼 26이 다시 나올려면 68 -&amp;gt; 84-&amp;gt; -&amp;gt;42 -&amp;gt; 26 이렇게 4번만에원래의&lt;br&gt;
 숫자로 돌아왔습니다. 알고리즘은 비교적간단합니다.&lt;br&gt;
 처음 상태와 다음 상태 들을 비교하면서 같은 상태가 나올때 까지 사이클을 카운트 합니다.&lt;/p&gt;
+&lt;/blockquote&gt;</description></item><item><title>Problem.1152</title><link>https://codex-devlab.github.io/posts/study/sub-algorithms/online-judge/backjoon/step-prob/prob-1152/</link><pubDate>Fri, 18 May 2018 08:12:43 +0500</pubDate><guid>https://codex-devlab.github.io/posts/study/sub-algorithms/online-judge/backjoon/step-prob/prob-1152/</guid><description>&lt;blockquote&gt;
+&lt;p&gt;이 문제는 &lt;a href="https://codex-devlab.github.io/posts/study/sub-algorithms/online-judge/backjoon/step-prob-summary/"&gt;백준 단계별로 풀어보기 정리&lt;/a&gt;에 풀이 설명과 함께 모아 두었습니다.&lt;/p&gt;
 &lt;/blockquote&gt;
-&lt;div class="highlight"&gt;&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-c" data-lang="c"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#75715e"&gt;#include&lt;/span&gt; &lt;span style="color:#75715e"&gt;&amp;lt;stdio.h&amp;gt;&lt;/span&gt;&lt;span style="color:#75715e"&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#66d9ef"&gt;int&lt;/span&gt; &lt;span style="color:#a6e22e"&gt;circle&lt;/span&gt;();
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#66d9ef"&gt;int&lt;/span&gt; &lt;span style="color:#a6e22e"&gt;tokken_units&lt;/span&gt;();
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#66d9ef"&gt;int&lt;/span&gt; &lt;span style="color:#a6e22e"&gt;token_tens&lt;/span&gt;();
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#66d9ef"&gt;int&lt;/span&gt; &lt;span style="color:#a6e22e"&gt;main&lt;/span&gt;(){
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; &lt;span style="color:#66d9ef"&gt;int&lt;/span&gt; N,temp_N;
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; &lt;span style="color:#66d9ef"&gt;int&lt;/span&gt; result;
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; &lt;span style="color:#a6e22e"&gt;scanf&lt;/span&gt;(&lt;span style="color:#e6db74"&gt;&amp;#34;%d&amp;#34;&lt;/span&gt;,&lt;span style="color:#f92672"&gt;&amp;amp;&lt;/span&gt;N);
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; &lt;span style="color:#a6e22e"&gt;printf&lt;/span&gt;(&lt;span style="color:#e6db74"&gt;&amp;#34;%d&lt;/span&gt;&lt;span style="color:#ae81ff"&gt;\n&lt;/span&gt;&lt;span style="color:#e6db74"&gt;&amp;#34;&lt;/span&gt;,&lt;span style="color:#a6e22e"&gt;circle&lt;/span&gt;(N));
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;}
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#66d9ef"&gt;int&lt;/span&gt; &lt;span style="color:#a6e22e"&gt;circle&lt;/span&gt;(&lt;span style="color:#66d9ef"&gt;int&lt;/span&gt; N){
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; &lt;span style="color:#66d9ef"&gt;int&lt;/span&gt; count&lt;span style="color:#f92672"&gt;=&lt;/span&gt;&lt;span style="color:#ae81ff"&gt;1&lt;/span&gt;;
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; &lt;span style="color:#66d9ef"&gt;int&lt;/span&gt; init_state[&lt;span style="color:#ae81ff"&gt;3&lt;/span&gt;];
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; &lt;span style="color:#66d9ef"&gt;int&lt;/span&gt; next_state[&lt;span style="color:#ae81ff"&gt;3&lt;/span&gt;];
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; &lt;span style="color:#66d9ef"&gt;int&lt;/span&gt; arg_first,arg_second,arg_result;
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; init_state[&lt;span style="color:#ae81ff"&gt;0&lt;/span&gt;]&lt;span style="color:#f92672"&gt;=&lt;/span&gt;&lt;span style="color:#a6e22e"&gt;token_tens&lt;/span&gt;(N); &lt;span style="color:#75715e"&gt;//첫 시작의 10의자리
-&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; init_state[&lt;span style="color:#ae81ff"&gt;1&lt;/span&gt;]&lt;span style="color:#f92672"&gt;=&lt;/span&gt;&lt;span style="color:#a6e22e"&gt;tokken_units&lt;/span&gt;(N); &lt;span style="color:#75715e"&gt;//첫 시작의 1의자리
-&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; init_state[&lt;span style="color:#ae81ff"&gt;2&lt;/span&gt;]&lt;span style="color:#f92672"&gt;=&lt;/span&gt;init_state[&lt;span style="color:#ae81ff"&gt;0&lt;/span&gt;]&lt;span style="color:#f92672"&gt;+&lt;/span&gt;init_state[&lt;span style="color:#ae81ff"&gt;1&lt;/span&gt;]; &lt;span style="color:#75715e"&gt;//첫 시작의 덧셈 결과
-&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; next_state[&lt;span style="color:#ae81ff"&gt;0&lt;/span&gt;]&lt;span style="color:#f92672"&gt;=&lt;/span&gt;init_state[&lt;span style="color:#ae81ff"&gt;0&lt;/span&gt;];
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; next_state[&lt;span style="color:#ae81ff"&gt;1&lt;/span&gt;]&lt;span style="color:#f92672"&gt;=&lt;/span&gt;init_state[&lt;span style="color:#ae81ff"&gt;1&lt;/span&gt;];
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; next_state[&lt;span style="color:#ae81ff"&gt;2&lt;/span&gt;]&lt;span style="color:#f92672"&gt;=&lt;/span&gt;init_state[&lt;span style="color:#ae81ff"&gt;2&lt;/span&gt;];
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; &lt;span style="color:#66d9ef"&gt;while&lt;/span&gt;(&lt;span style="color:#ae81ff"&gt;1&lt;/span&gt;){
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; &lt;span style="color:#66d9ef"&gt;if&lt;/span&gt;(next_state[&lt;span style="color:#ae81ff"&gt;2&lt;/span&gt;]&lt;span style="color:#f92672"&gt;&amp;lt;&lt;/span&gt;&lt;span style="color:#ae81ff"&gt;10&lt;/span&gt;){
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; next_state[&lt;span style="color:#ae81ff"&gt;0&lt;/span&gt;]&lt;span style="color:#f92672"&gt;=&lt;/span&gt;next_state[&lt;span style="color:#ae81ff"&gt;1&lt;/span&gt;];
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; next_state[&lt;span style="color:#ae81ff"&gt;1&lt;/span&gt;]&lt;span style="color:#f92672"&gt;=&lt;/span&gt;next_state[&lt;span style="color:#ae81ff"&gt;2&lt;/span&gt;];
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; next_state[&lt;span style="color:#ae81ff"&gt;2&lt;/span&gt;]&lt;span style="color:#f92672"&gt;=&lt;/span&gt;next_state[&lt;span style="color:#ae81ff"&gt;0&lt;/span&gt;]&lt;span style="color:#f92672"&gt;+&lt;/span&gt;next_state[&lt;span style="color:#ae81ff"&gt;1&lt;/span&gt;];
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; }
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; &lt;span style="color:#66d9ef"&gt;else&lt;/span&gt;{
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; next_state[&lt;span style="color:#ae81ff"&gt;0&lt;/span&gt;]&lt;span style="color:#f92672"&gt;=&lt;/span&gt;next_state[&lt;span style="color:#ae81ff"&gt;1&lt;/span&gt;];
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; next_state[&lt;span style="color:#ae81ff"&gt;1&lt;/span&gt;]&lt;span style="color:#f92672"&gt;=&lt;/span&gt;&lt;span style="color:#a6e22e"&gt;tokken_units&lt;/span&gt;(next_state[&lt;span style="color:#ae81ff"&gt;2&lt;/span&gt;]);
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; next_state[&lt;span style="color:#ae81ff"&gt;2&lt;/span&gt;]&lt;span style="color:#f92672"&gt;=&lt;/span&gt;next_state[&lt;span style="color:#ae81ff"&gt;0&lt;/span&gt;]&lt;span style="color:#f92672"&gt;+&lt;/span&gt;next_state[&lt;span style="color:#ae81ff"&gt;1&lt;/span&gt;];
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; }
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; &lt;span style="color:#66d9ef"&gt;if&lt;/span&gt;(next_state[&lt;span style="color:#ae81ff"&gt;0&lt;/span&gt;]&lt;span style="color:#f92672"&gt;==&lt;/span&gt;init_state[&lt;span style="color:#ae81ff"&gt;0&lt;/span&gt;]&lt;span style="color:#f92672"&gt;&amp;amp;&amp;amp;&lt;/span&gt;next_state[&lt;span style="color:#ae81ff"&gt;1&lt;/span&gt;]&lt;span style="color:#f92672"&gt;==&lt;/span&gt;init_state[&lt;span style="color:#ae81ff"&gt;1&lt;/span&gt;]&lt;span style="color:#f92672"&gt;&amp;amp;&amp;amp;&lt;/span&gt;next_state[&lt;span style="color:#ae81ff"&gt;2&lt;/span&gt;]&lt;span style="color:#f92672"&gt;==&lt;/span&gt;init_state[&lt;span style="color:#ae81ff"&gt;2&lt;/span&gt;]){
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; &lt;span style="color:#75715e"&gt;//다음 계산식이 처음과 같아지면 종료
-&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; &lt;span style="color:#66d9ef"&gt;break&lt;/span&gt;;
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; }
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; count&lt;span style="color:#f92672"&gt;++&lt;/span&gt;;
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; }
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; &lt;span style="color:#66d9ef"&gt;return&lt;/span&gt; count;
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;}
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#66d9ef"&gt;int&lt;/span&gt; &lt;span style="color:#a6e22e"&gt;tokken_units&lt;/span&gt;(&lt;span style="color:#66d9ef"&gt;int&lt;/span&gt; N){
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; &lt;span style="color:#66d9ef"&gt;int&lt;/span&gt; units;&lt;span style="color:#75715e"&gt;//units 일의 자리
-&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; units&lt;span style="color:#f92672"&gt;=&lt;/span&gt; N&lt;span style="color:#f92672"&gt;-&lt;/span&gt;(N&lt;span style="color:#f92672"&gt;/&lt;/span&gt;&lt;span style="color:#ae81ff"&gt;10&lt;/span&gt;)&lt;span style="color:#f92672"&gt;*&lt;/span&gt;&lt;span style="color:#ae81ff"&gt;10&lt;/span&gt;;
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; &lt;span style="color:#66d9ef"&gt;return&lt;/span&gt; units;
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;}
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#66d9ef"&gt;int&lt;/span&gt; &lt;span style="color:#a6e22e"&gt;token_tens&lt;/span&gt;(N){
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#66d9ef"&gt;int&lt;/span&gt; tens;&lt;span style="color:#75715e"&gt;//units 일의 자리
-&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;tens&lt;span style="color:#f92672"&gt;=&lt;/span&gt; N&lt;span style="color:#f92672"&gt;/&lt;/span&gt;&lt;span style="color:#ae81ff"&gt;10&lt;/span&gt;;
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#66d9ef"&gt;return&lt;/span&gt; tens;
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;}
-&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;</description></item><item><title>Problem.1152</title><link>https://codex-devlab.github.io/posts/study/sub-algorithms/online-judge/backjoon/step-prob/prob-1152/</link><pubDate>Fri, 18 May 2018 08:12:43 +0500</pubDate><guid>https://codex-devlab.github.io/posts/study/sub-algorithms/online-judge/backjoon/step-prob/prob-1152/</guid><description>&lt;blockquote&gt;
+&lt;blockquote&gt;
 &lt;p&gt;&lt;a href="https://www.acmicpc.net/step/7" target="_blank" rel="noopener"&gt;백준 단계별 문제집 문자열&lt;/a&gt;&lt;br&gt;
 &lt;a href="https://github.com/ehdwn1991/Coding-Interview/blob/master/Code_Interview_Prep_Platform/backjoon/Level_6/1152.c" target="_blank" rel="noopener"&gt;모든 내용은 Git Hub에도있습니다.&lt;/a&gt;&lt;/p&gt;
 &lt;/blockquote&gt;
@@ -238,6 +209,9 @@ start: 26 [2+6=8 =&amp;gt;(68) 6+8=14 =&amp;gt;(84) 8+4=12 =&amp;gt;(42) 4+2=6 =
 [끝이 공백]
 마지막 문자가 Newline이고 is_word가 1이라면 이전에 글자가 있었던것&lt;/p&gt;
 &lt;/blockquote&gt;</description></item><item><title>Problem.1157</title><link>https://codex-devlab.github.io/posts/study/sub-algorithms/online-judge/backjoon/step-prob/prob-1157/</link><pubDate>Fri, 18 May 2018 08:12:43 +0500</pubDate><guid>https://codex-devlab.github.io/posts/study/sub-algorithms/online-judge/backjoon/step-prob/prob-1157/</guid><description>&lt;blockquote&gt;
+&lt;p&gt;이 문제는 &lt;a href="https://codex-devlab.github.io/posts/study/sub-algorithms/online-judge/backjoon/step-prob-summary/"&gt;백준 단계별로 풀어보기 정리&lt;/a&gt;에 풀이 설명과 함께 모아 두었습니다.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;blockquote&gt;
 &lt;p&gt;&lt;a href="https://www.acmicpc.net/step/3" target="_blank" rel="noopener"&gt;백준 단계별 문제집 레벨 3&lt;/a&gt;&lt;br&gt;
 &lt;a href="https://github.com/ehdwn1991/Coding-Interview/blob/master/Code_Interview_Prep_Platform/backjoon/Level_7/1157.c" target="_blank" rel="noopener"&gt;모든 내용은 Git Hub에도있습니다.&lt;/a&gt;&lt;/p&gt;
 &lt;/blockquote&gt;
@@ -291,6 +265,9 @@ start: 26 [2+6=8 =&amp;gt;(68) 6+8=14 =&amp;gt;(84) 8+4=12 =&amp;gt;(42) 4+2=6 =
 가장많이 사용된 문자를 찾아 다시 비교해 주면된다.
 비교 하는 과정에서 가장큰 문자는 1번만 나와야하고 2번 이상 나온다면 &amp;ldquo;?&amp;ldquo;를 출력해주어야 한다.&lt;/p&gt;
 &lt;/blockquote&gt;</description></item><item><title>Problem.11654</title><link>https://codex-devlab.github.io/posts/study/sub-algorithms/online-judge/backjoon/step-prob/prob-11654/</link><pubDate>Fri, 18 May 2018 08:12:43 +0500</pubDate><guid>https://codex-devlab.github.io/posts/study/sub-algorithms/online-judge/backjoon/step-prob/prob-11654/</guid><description>&lt;blockquote&gt;
+&lt;p&gt;이 문제는 &lt;a href="https://codex-devlab.github.io/posts/study/sub-algorithms/online-judge/backjoon/step-prob-summary/"&gt;백준 단계별로 풀어보기 정리&lt;/a&gt;에 풀이 설명과 함께 모아 두었습니다.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;blockquote&gt;
 &lt;p&gt;&lt;a href="https://www.acmicpc.net/step/3" target="_blank" rel="noopener"&gt;백준 단계별 문제집 레벨 3&lt;/a&gt;&lt;br&gt;
 &lt;a href="https://github.com/ehdwn1991/Coding-Interview/blob/master/Code_Interview_Prep_Platform/backjoon/Level_7/11654.c" target="_blank" rel="noopener"&gt;모든 내용은 Git Hub에도있습니다.&lt;/a&gt;&lt;/p&gt;
 &lt;/blockquote&gt;
@@ -306,6 +283,9 @@ start: 26 [2+6=8 =&amp;gt;(68) 6+8=14 =&amp;gt;(84) 8+4=12 =&amp;gt;(42) 4+2=6 =
 &lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; }
 &lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;}
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;</description></item><item><title>Problem.11718</title><link>https://codex-devlab.github.io/posts/study/sub-algorithms/online-judge/backjoon/step-prob/prob-11718/</link><pubDate>Fri, 18 May 2018 08:12:43 +0500</pubDate><guid>https://codex-devlab.github.io/posts/study/sub-algorithms/online-judge/backjoon/step-prob/prob-11718/</guid><description>&lt;blockquote&gt;
+&lt;p&gt;이 문제는 &lt;a href="https://codex-devlab.github.io/posts/study/sub-algorithms/online-judge/backjoon/step-prob-summary/"&gt;백준 단계별로 풀어보기 정리&lt;/a&gt;에 풀이 설명과 함께 모아 두었습니다.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;blockquote&gt;
 &lt;p&gt;&lt;a href="https://github.com/ehdwn1991/Coding-Interview/blob/master/Code_Interview_Prep_Platform/backjoon/Level_1/11718.c" target="_blank" rel="noopener"&gt;모든 내용은 Git Hub에도있습니다.&lt;/a&gt;&lt;/p&gt;
 &lt;/blockquote&gt;
 &lt;h2 id="problem11718"&gt;&lt;a href="https://www.acmicpc.net/problem/11718" target="_blank" rel="noopener"&gt;Problem.11718&lt;/a&gt;&lt;/h2&gt;
@@ -321,6 +301,9 @@ start: 26 [2+6=8 =&amp;gt;(68) 6+8=14 =&amp;gt;(84) 8+4=12 =&amp;gt;(42) 4+2=6 =
 &lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;}
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;풀이 : 여러가지 함수가 있지만 개행(\n)문자가 들어와도 입력이 끝나면 안된다.&lt;br&gt;
 때문에 getchar함수를 통해 개행(\n)문자 까지 출력하면 입력 그대로 출력 완료&lt;/p&gt;</description></item><item><title>Problem.11719</title><link>https://codex-devlab.github.io/posts/study/sub-algorithms/online-judge/backjoon/step-prob/prob-11719/</link><pubDate>Fri, 18 May 2018 08:12:43 +0500</pubDate><guid>https://codex-devlab.github.io/posts/study/sub-algorithms/online-judge/backjoon/step-prob/prob-11719/</guid><description>&lt;blockquote&gt;
+&lt;p&gt;이 문제는 &lt;a href="https://codex-devlab.github.io/posts/study/sub-algorithms/online-judge/backjoon/step-prob-summary/"&gt;백준 단계별로 풀어보기 정리&lt;/a&gt;에 풀이 설명과 함께 모아 두었습니다.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;blockquote&gt;
 &lt;p&gt;&lt;a href="https://github.com/ehdwn1991/Coding-Interview/blob/master/Code_Interview_Prep_Platform/backjoon/Level_1/11719.c" target="_blank" rel="noopener"&gt;모든 내용은 Git Hub에도있습니다.&lt;/a&gt;&lt;/p&gt;
 &lt;/blockquote&gt;
 &lt;h2 id="problem11719번"&gt;&lt;a href="https://www.acmicpc.net/problem/11719" target="_blank" rel="noopener"&gt;Problem.11719번&lt;/a&gt;&lt;/h2&gt;
@@ -337,6 +320,9 @@ start: 26 [2+6=8 =&amp;gt;(68) 6+8=14 =&amp;gt;(84) 8+4=12 =&amp;gt;(42) 4+2=6 =
 &lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;}
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;풀이 : &lt;a href="https://www.acmicpc.net/problem/11718" target="_blank" rel="noopener"&gt;11718번&lt;/a&gt;과 동일.&lt;br&gt;
 입력시 한 글자씩 입력을 받고 받은 그대로 출력하기 때문에 공백, 빈칸, 대 소 문자, 숫자 뭐든지 입력 그대로 출력 됨.&lt;/p&gt;</description></item><item><title>Problem.11720</title><link>https://codex-devlab.github.io/posts/study/sub-algorithms/online-judge/backjoon/step-prob/prob-11720/</link><pubDate>Fri, 18 May 2018 08:12:43 +0500</pubDate><guid>https://codex-devlab.github.io/posts/study/sub-algorithms/online-judge/backjoon/step-prob/prob-11720/</guid><description>&lt;blockquote&gt;
+&lt;p&gt;이 문제는 &lt;a href="https://codex-devlab.github.io/posts/study/sub-algorithms/online-judge/backjoon/step-prob-summary/"&gt;백준 단계별로 풀어보기 정리&lt;/a&gt;에 풀이 설명과 함께 모아 두었습니다.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;blockquote&gt;
 &lt;p&gt;&lt;a href="https://github.com/ehdwn1991/Coding-Interview/blob/master/Code_Interview_Prep_Platform/backjoon/Level_3/11720.c" target="_blank" rel="noopener"&gt;모든 내용은 Git Hub에도있습니다.&lt;/a&gt;&lt;/p&gt;
 &lt;/blockquote&gt;
 &lt;h2 id="problem11720"&gt;&lt;a href="https://www.acmicpc.net/problem/11720" target="_blank" rel="noopener"&gt;Problem.11720&lt;/a&gt;&lt;/h2&gt;
@@ -363,6 +349,9 @@ start: 26 [2+6=8 =&amp;gt;(68) 6+8=14 =&amp;gt;(84) 8+4=12 =&amp;gt;(42) 4+2=6 =
 &lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; &lt;span style="color:#a6e22e"&gt;printf&lt;/span&gt;(&lt;span style="color:#e6db74"&gt;&amp;#34;%d&lt;/span&gt;&lt;span style="color:#ae81ff"&gt;\n&lt;/span&gt;&lt;span style="color:#e6db74"&gt;&amp;#34;&lt;/span&gt;,result );
 &lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;}
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;풀이 : 키보드로 부터 입력 받은 수(decimal)를 result에 계속 더함&lt;/p&gt;</description></item><item><title>Problem.11721</title><link>https://codex-devlab.github.io/posts/study/sub-algorithms/online-judge/backjoon/step-prob/prob-11721/</link><pubDate>Fri, 18 May 2018 08:12:43 +0500</pubDate><guid>https://codex-devlab.github.io/posts/study/sub-algorithms/online-judge/backjoon/step-prob/prob-11721/</guid><description>&lt;blockquote&gt;
+&lt;p&gt;이 문제는 &lt;a href="https://codex-devlab.github.io/posts/study/sub-algorithms/online-judge/backjoon/step-prob-summary/"&gt;백준 단계별로 풀어보기 정리&lt;/a&gt;에 풀이 설명과 함께 모아 두었습니다.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;blockquote&gt;
 &lt;p&gt;&lt;a href="https://github.com/ehdwn1991/Coding-Interview/blob/master/Code_Interview_Prep_Platform/backjoon/Level_3/11721.c" target="_blank" rel="noopener"&gt;모든 내용은 Git Hub에도있습니다.&lt;/a&gt;&lt;/p&gt;
 &lt;/blockquote&gt;
 &lt;h2 id="problem11721"&gt;&lt;a href="https://www.acmicpc.net/problem/11721" target="_blank" rel="noopener"&gt;Problem.11721&lt;/a&gt;&lt;/h2&gt;
@@ -384,6 +373,9 @@ start: 26 [2+6=8 =&amp;gt;(68) 6+8=14 =&amp;gt;(84) 8+4=12 =&amp;gt;(42) 4+2=6 =
 &lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; }
 &lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;}
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;풀이 : fgets으로 한줄을 입력 받고 buf에서 10글자씩 출력 해준후 개행(\n).&lt;/p&gt;</description></item><item><title>Problem.1316</title><link>https://codex-devlab.github.io/posts/study/sub-algorithms/online-judge/backjoon/step-prob/prob-1316/</link><pubDate>Fri, 18 May 2018 08:12:43 +0500</pubDate><guid>https://codex-devlab.github.io/posts/study/sub-algorithms/online-judge/backjoon/step-prob/prob-1316/</guid><description>&lt;blockquote&gt;
+&lt;p&gt;이 문제는 &lt;a href="https://codex-devlab.github.io/posts/study/sub-algorithms/online-judge/backjoon/step-prob-summary/"&gt;백준 단계별로 풀어보기 정리&lt;/a&gt;에 풀이 설명과 함께 모아 두었습니다.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;blockquote&gt;
 &lt;p&gt;&lt;a href="https://www.acmicpc.net/step/52" target="_blank" rel="noopener"&gt;백준 단계별 문제집 심화1&lt;/a&gt;&lt;br&gt;
 &lt;a href="https://github.com/ehdwn1991/Coding-Interview/blob/master/Code_Interview_Prep_Platform/backjoon/Level_7/1316.c" target="_blank" rel="noopener"&gt;모든 내용은 Git Hub에도있습니다.&lt;/a&gt;&lt;/p&gt;
 &lt;/blockquote&gt;
@@ -434,6 +426,9 @@ start: 26 [2+6=8 =&amp;gt;(68) 6+8=14 =&amp;gt;(84) 8+4=12 =&amp;gt;(42) 4+2=6 =
 이후 N번째의 문자가 N+1번째부터 끝까지
 한번이라도 나온다면 연속문자가 아님.&lt;/p&gt;
 &lt;/blockquote&gt;</description></item><item><title>Problem.1546</title><link>https://codex-devlab.github.io/posts/study/sub-algorithms/online-judge/backjoon/step-prob/prob-1546/</link><pubDate>Fri, 18 May 2018 08:12:43 +0500</pubDate><guid>https://codex-devlab.github.io/posts/study/sub-algorithms/online-judge/backjoon/step-prob/prob-1546/</guid><description>&lt;blockquote&gt;
+&lt;p&gt;이 문제는 &lt;a href="https://codex-devlab.github.io/posts/study/sub-algorithms/online-judge/backjoon/step-prob-summary/"&gt;백준 단계별로 풀어보기 정리&lt;/a&gt;에 풀이 설명과 함께 모아 두었습니다.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;blockquote&gt;
 &lt;p&gt;&lt;a href="https://www.acmicpc.net/step/6" target="_blank" rel="noopener"&gt;백준 단계별 문제집 레벨 4&lt;/a&gt;&lt;br&gt;
 &lt;a href="https://github.com/ehdwn1991/Coding-Interview/blob/master/Code_Interview_Prep_Platform/backjoon/Level_4/1546.c" target="_blank" rel="noopener"&gt;모든 내용은 Git Hub에도있습니다.&lt;/a&gt;&lt;/p&gt;
 &lt;/blockquote&gt;
@@ -477,6 +472,9 @@ start: 26 [2+6=8 =&amp;gt;(68) 6+8=14 =&amp;gt;(84) 8+4=12 =&amp;gt;(42) 4+2=6 =
 최대 값에 맞춰서 새로운 점수를 맞출때에도 소수 2번째 자리 까지 반올림 해줘야 한다.
 그리고 마지막 평균을 구해줄때에도 소수 2번째 자리 까지 반올림 해줘야함.&lt;/p&gt;
 &lt;/blockquote&gt;</description></item><item><title>Problem.15552</title><link>https://codex-devlab.github.io/posts/study/sub-algorithms/online-judge/backjoon/step-prob/prob-15552/</link><pubDate>Fri, 18 May 2018 08:12:43 +0500</pubDate><guid>https://codex-devlab.github.io/posts/study/sub-algorithms/online-judge/backjoon/step-prob/prob-15552/</guid><description>&lt;blockquote&gt;
+&lt;p&gt;이 문제는 &lt;a href="https://codex-devlab.github.io/posts/study/sub-algorithms/online-judge/backjoon/step-prob-summary/"&gt;백준 단계별로 풀어보기 정리&lt;/a&gt;에 풀이 설명과 함께 모아 두었습니다.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;blockquote&gt;
 &lt;p&gt;&lt;a href="https://github.com/ehdwn1991/Coding-Interview/blob/master/Code_Interview_Prep_Platform/backjoon/Level_3/15552.c" target="_blank" rel="noopener"&gt;모든 내용은 Git Hub에도있습니다.&lt;/a&gt;&lt;/p&gt;
 &lt;/blockquote&gt;
 &lt;h2 id="problem15552"&gt;&lt;a href="https://www.acmicpc.net/problem/15552" target="_blank" rel="noopener"&gt;Problem.15552&lt;/a&gt;&lt;/h2&gt;
@@ -495,6 +493,9 @@ start: 26 [2+6=8 =&amp;gt;(68) 6+8=14 =&amp;gt;(84) 8+4=12 =&amp;gt;(42) 4+2=6 =
 &lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; }
 &lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;}
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;</description></item><item><title>Problem.1924</title><link>https://codex-devlab.github.io/posts/study/sub-algorithms/online-judge/backjoon/step-prob/prob-1924/</link><pubDate>Fri, 18 May 2018 08:12:43 +0500</pubDate><guid>https://codex-devlab.github.io/posts/study/sub-algorithms/online-judge/backjoon/step-prob/prob-1924/</guid><description>&lt;blockquote&gt;
+&lt;p&gt;이 문제는 &lt;a href="https://codex-devlab.github.io/posts/study/sub-algorithms/online-judge/backjoon/step-prob-summary/"&gt;백준 단계별로 풀어보기 정리&lt;/a&gt;에 풀이 설명과 함께 모아 두었습니다.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;blockquote&gt;
 &lt;p&gt;&lt;a href="https://github.com/ehdwn1991/Coding-Interview/blob/master/Code_Interview_Prep_Platform/backjoon/Level_3/1924.c" target="_blank" rel="noopener"&gt;모든 내용은 Git Hub에도있습니다.&lt;/a&gt;&lt;/p&gt;
 &lt;/blockquote&gt;
 &lt;h2 id="problem1924"&gt;&lt;a href="https://www.acmicpc.net/problem/1924" target="_blank" rel="noopener"&gt;Problem.1924&lt;/a&gt;&lt;/h2&gt;
@@ -517,7 +518,10 @@ start: 26 [2+6=8 =&amp;gt;(68) 6+8=14 =&amp;gt;(84) 8+4=12 =&amp;gt;(42) 4+2=6 =
 &lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; now_of_day&lt;span style="color:#f92672"&gt;+=&lt;/span&gt;day;
 &lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; &lt;span style="color:#a6e22e"&gt;printf&lt;/span&gt;(&lt;span style="color:#e6db74"&gt;&amp;#34;%s&lt;/span&gt;&lt;span style="color:#ae81ff"&gt;\n&lt;/span&gt;&lt;span style="color:#e6db74"&gt;&amp;#34;&lt;/span&gt;,&lt;span style="color:#f92672"&gt;*&lt;/span&gt;(day_of_week&lt;span style="color:#f92672"&gt;+&lt;/span&gt;(now_of_day&lt;span style="color:#f92672"&gt;%&lt;/span&gt;&lt;span style="color:#ae81ff"&gt;7&lt;/span&gt;)));
 &lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;}
-&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;풀이 : 월 과 일이 입력으로 주어지고, 현재 1월1일부터 몇일이 지났는지 now_of_day에 저장 후 요일을 계산&lt;/p&gt;</description></item><item><title>Problem.1978</title><link>https://codex-devlab.github.io/posts/study/sub-algorithms/online-judge/backjoon/step-prob/prob-1978/</link><pubDate>Fri, 18 May 2018 08:12:43 +0500</pubDate><guid>https://codex-devlab.github.io/posts/study/sub-algorithms/online-judge/backjoon/step-prob/prob-1978/</guid><description>&lt;h2 id="math-problem"&gt;Math Problem&lt;/h2&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;풀이 : 월 과 일이 입력으로 주어지고, 현재 1월1일부터 몇일이 지났는지 now_of_day에 저장 후 요일을 계산&lt;/p&gt;</description></item><item><title>Problem.1978</title><link>https://codex-devlab.github.io/posts/study/sub-algorithms/online-judge/backjoon/step-prob/prob-1978/</link><pubDate>Fri, 18 May 2018 08:12:43 +0500</pubDate><guid>https://codex-devlab.github.io/posts/study/sub-algorithms/online-judge/backjoon/step-prob/prob-1978/</guid><description>&lt;blockquote&gt;
+&lt;p&gt;이 문제는 &lt;a href="https://codex-devlab.github.io/posts/study/sub-algorithms/online-judge/backjoon/step-prob-summary/"&gt;백준 단계별로 풀어보기 정리&lt;/a&gt;에 풀이 설명과 함께 모아 두었습니다.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h2 id="math-problem"&gt;Math Problem&lt;/h2&gt;
 &lt;h3 id="problem1978---tag수학"&gt;&lt;a href="https://www.acmicpc.net/problem/1978" target="_blank" rel="noopener"&gt;Problem.1978&lt;/a&gt; - &lt;a href="https://www.acmicpc.net/problemset?sort=ac_desc&amp;amp;algo=124" target="_blank" rel="noopener"&gt;Tag[수학]&lt;/a&gt;&lt;/h3&gt;
 &lt;p&gt;&lt;code&gt;소수찾기&lt;/code&gt;&lt;/p&gt;
 &lt;div class="highlight"&gt;&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-shell" data-lang="shell"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;소수찾기
@@ -594,6 +598,9 @@ start: 26 [2+6=8 =&amp;gt;(68) 6+8=14 =&amp;gt;(84) 8+4=12 =&amp;gt;(42) 4+2=6 =
 &lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; &lt;span style="color:#a6e22e"&gt;free&lt;/span&gt;(arr);
 &lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;}
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;&lt;a href="https://github.com/ehdwn1991/Coding-Interview/tree/master/Code_Interview_Prep_Platform/backjoon/Math_prob" target="_blank" rel="noopener"&gt;모든 내용은 Git Hub에도있습니다.&lt;/a&gt;&lt;/p&gt;</description></item><item><title>Problem.2257</title><link>https://codex-devlab.github.io/posts/study/sub-algorithms/online-judge/backjoon/step-prob/prob-2257/</link><pubDate>Fri, 18 May 2018 08:12:43 +0500</pubDate><guid>https://codex-devlab.github.io/posts/study/sub-algorithms/online-judge/backjoon/step-prob/prob-2257/</guid><description>&lt;blockquote&gt;
+&lt;p&gt;이 문제는 &lt;a href="https://codex-devlab.github.io/posts/study/sub-algorithms/online-judge/backjoon/step-prob-summary/"&gt;백준 단계별로 풀어보기 정리&lt;/a&gt;에 풀이 설명과 함께 모아 두었습니다.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;blockquote&gt;
 &lt;p&gt;&lt;a href="https://github.com/ehdwn1991/Coding-Interview/blob/master/Code_Interview_Prep_Platform/backjoon/Level_6/2257.c" target="_blank" rel="noopener"&gt;모든 내용은 Git Hub에도있습니다.&lt;/a&gt;&lt;/p&gt;
 &lt;/blockquote&gt;
 &lt;h2 id="problem2257"&gt;&lt;a href="https://www.acmicpc.net/problem/2577" target="_blank" rel="noopener"&gt;Problem.2257&lt;/a&gt;&lt;/h2&gt;
@@ -616,6 +623,9 @@ start: 26 [2+6=8 =&amp;gt;(68) 6+8=14 =&amp;gt;(84) 8+4=12 =&amp;gt;(42) 4+2=6 =
 &lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; }
 &lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;}
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;</description></item><item><title>Problem.2439</title><link>https://codex-devlab.github.io/posts/study/sub-algorithms/online-judge/backjoon/step-prob/prob-2439/</link><pubDate>Fri, 18 May 2018 08:12:43 +0500</pubDate><guid>https://codex-devlab.github.io/posts/study/sub-algorithms/online-judge/backjoon/step-prob/prob-2439/</guid><description>&lt;blockquote&gt;
+&lt;p&gt;이 문제는 &lt;a href="https://codex-devlab.github.io/posts/study/sub-algorithms/online-judge/backjoon/step-prob-summary/"&gt;백준 단계별로 풀어보기 정리&lt;/a&gt;에 풀이 설명과 함께 모아 두었습니다.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;blockquote&gt;
 &lt;p&gt;&lt;a href="https://github.com/ehdwn1991/Coding-Interview/blob/master/Code_Interview_Prep_Platform/backjoon/Level_3/2439.c" target="_blank" rel="noopener"&gt;모든 내용은 Git Hub에도있습니다.&lt;/a&gt;&lt;/p&gt;
 &lt;/blockquote&gt;
 &lt;h2 id="problem2439"&gt;&lt;a href="https://www.acmicpc.net/problem/2439" target="_blank" rel="noopener"&gt;Problem.2439&lt;/a&gt;&lt;/h2&gt;
@@ -645,6 +655,9 @@ start: 26 [2+6=8 =&amp;gt;(68) 6+8=14 =&amp;gt;(84) 8+4=12 =&amp;gt;(42) 4+2=6 =
 &lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; }
 &lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;}
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;풀이 : N줄 까지 우측 정렬로 출력 하는 문제.&lt;/p&gt;</description></item><item><title>Problem.2441</title><link>https://codex-devlab.github.io/posts/study/sub-algorithms/online-judge/backjoon/step-prob/prob-2441/</link><pubDate>Fri, 18 May 2018 08:12:43 +0500</pubDate><guid>https://codex-devlab.github.io/posts/study/sub-algorithms/online-judge/backjoon/step-prob/prob-2441/</guid><description>&lt;blockquote&gt;
+&lt;p&gt;이 문제는 &lt;a href="https://codex-devlab.github.io/posts/study/sub-algorithms/online-judge/backjoon/step-prob-summary/"&gt;백준 단계별로 풀어보기 정리&lt;/a&gt;에 풀이 설명과 함께 모아 두었습니다.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;blockquote&gt;
 &lt;p&gt;&lt;a href="https://github.com/ehdwn1991/Coding-Interview/blob/master/Code_Interview_Prep_Platform/backjoon/Level_3/2441.c" target="_blank" rel="noopener"&gt;모든 내용은 Git Hub에도있습니다.&lt;/a&gt;&lt;/p&gt;
 &lt;/blockquote&gt;
 &lt;h2 id="problem2441"&gt;&lt;a href="https://www.acmicpc.net/problem/2441" target="_blank" rel="noopener"&gt;Problem.2441&lt;/a&gt;&lt;/h2&gt;
@@ -677,6 +690,9 @@ start: 26 [2+6=8 =&amp;gt;(68) 6+8=14 =&amp;gt;(84) 8+4=12 =&amp;gt;(42) 4+2=6 =
 &lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;}
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;풀이 : N줄 까지 역순 우측 정렬로 출력 하는 문제. 2439번에서 for문 순서만 바꿔주면 된다.&lt;/p&gt;</description></item><item><title>Problem.2448</title><link>https://codex-devlab.github.io/posts/study/sub-algorithms/online-judge/backjoon/step-prob/prob-2448/</link><pubDate>Fri, 18 May 2018 08:12:43 +0500</pubDate><guid>https://codex-devlab.github.io/posts/study/sub-algorithms/online-judge/backjoon/step-prob/prob-2448/</guid><description>&lt;blockquote&gt;
+&lt;p&gt;이 문제는 &lt;a href="https://codex-devlab.github.io/posts/study/sub-algorithms/online-judge/backjoon/step-prob-summary/"&gt;백준 단계별로 풀어보기 정리&lt;/a&gt;에 풀이 설명과 함께 모아 두었습니다.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;blockquote&gt;
 &lt;p&gt;&lt;a href="https://github.com/ehdwn1991/Coding-Interview/blob/master/Code_Interview_Prep_Platform/backjoon/Level_5/2448.c" target="_blank" rel="noopener"&gt;모든 내용은 Git Hub에도 있습니다.&lt;/a&gt;&lt;/p&gt;
 &lt;/blockquote&gt;
 &lt;h2 id="problem2448"&gt;&lt;a href="https://www.acmicpc.net/problem/2448" target="_blank" rel="noopener"&gt;Problem.2448&lt;/a&gt;&lt;/h2&gt;
@@ -694,6 +710,9 @@ N줄의 최대 값은 3072이고, 열의 최대 값은 60143개임&lt;br&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#ae81ff"&gt;1&lt;/span&gt; &lt;span style="color:#ae81ff"&gt;5&lt;/span&gt; &lt;span style="color:#ae81ff"&gt;5&lt;/span&gt; &lt;span style="color:#ae81ff"&gt;1&lt;/span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;위에서 홀수인 부분들만 별 셋트가 그려지게 된다. 몇가지 규칙을 찾을수 있는데, 위에부터 0,0 밑에 줄은&lt;br&gt;
 1,0과 1,1 이라고 해보자. 1행에 별이 그려지기 위해선 이전 행의 좌표에 별의 유무가 중요하다.&lt;/p&gt;</description></item><item><title>Problem.2490</title><link>https://codex-devlab.github.io/posts/study/sub-algorithms/online-judge/backjoon/step-prob/prob-2490/</link><pubDate>Fri, 18 May 2018 08:12:43 +0500</pubDate><guid>https://codex-devlab.github.io/posts/study/sub-algorithms/online-judge/backjoon/step-prob/prob-2490/</guid><description>&lt;blockquote&gt;
+&lt;p&gt;이 문제는 &lt;a href="https://codex-devlab.github.io/posts/study/sub-algorithms/online-judge/backjoon/step-prob-summary/"&gt;백준 단계별로 풀어보기 정리&lt;/a&gt;에 풀이 설명과 함께 모아 두었습니다.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;blockquote&gt;
 &lt;p&gt;백준 단계별 문제집 레벨17&lt;br&gt;
 &lt;a href="https://github.com/ehdwn1991/Coding-Interview/tree/master/Code_Interview_Prep_Platform/backjoon/Level_17" target="_blank" rel="noopener"&gt;모든 내용은 Git Hub에도있습니다.&lt;/a&gt;&lt;/p&gt;
 &lt;/blockquote&gt;
@@ -744,6 +763,9 @@ N줄의 최대 값은 3072이고, 열의 최대 값은 60143개임&lt;br&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; }
 &lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;}
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;&lt;a href="https://github.com/ehdwn1991/Coding-Interview/tree/master/Code_Interview_Prep_Platform/backjoon/Level_17" target="_blank" rel="noopener"&gt;모든 내용은 Git Hub에도있습니다.&lt;/a&gt;&lt;/p&gt;</description></item><item><title>Problem.2675</title><link>https://codex-devlab.github.io/posts/study/sub-algorithms/online-judge/backjoon/step-prob/prob-2675/</link><pubDate>Fri, 18 May 2018 08:12:43 +0500</pubDate><guid>https://codex-devlab.github.io/posts/study/sub-algorithms/online-judge/backjoon/step-prob/prob-2675/</guid><description>&lt;blockquote&gt;
+&lt;p&gt;이 문제는 &lt;a href="https://codex-devlab.github.io/posts/study/sub-algorithms/online-judge/backjoon/step-prob-summary/"&gt;백준 단계별로 풀어보기 정리&lt;/a&gt;에 풀이 설명과 함께 모아 두었습니다.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;blockquote&gt;
 &lt;p&gt;&lt;a href="https://www.acmicpc.net/step/3" target="_blank" rel="noopener"&gt;백준 단계별 문제집 레벨 3&lt;/a&gt;&lt;br&gt;
 &lt;a href="https://github.com/ehdwn1991/Coding-Interview/blob/master/Code_Interview_Prep_Platform/backjoon/Level_7/2675.c" target="_blank" rel="noopener"&gt;모든 내용은 Git Hub에도있습니다.&lt;/a&gt;&lt;/p&gt;
 &lt;/blockquote&gt;
@@ -774,6 +796,9 @@ N줄의 최대 값은 3072이고, 열의 최대 값은 60143개임&lt;br&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;}
 &lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;}
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;</description></item><item><title>Problem.2839</title><link>https://codex-devlab.github.io/posts/study/sub-algorithms/online-judge/backjoon/step-prob/prob-2839/</link><pubDate>Fri, 18 May 2018 08:12:43 +0500</pubDate><guid>https://codex-devlab.github.io/posts/study/sub-algorithms/online-judge/backjoon/step-prob/prob-2839/</guid><description>&lt;blockquote&gt;
+&lt;p&gt;이 문제는 &lt;a href="https://codex-devlab.github.io/posts/study/sub-algorithms/online-judge/backjoon/step-prob-summary/"&gt;백준 단계별로 풀어보기 정리&lt;/a&gt;에 풀이 설명과 함께 모아 두었습니다.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;blockquote&gt;
 &lt;p&gt;&lt;a href="https://github.com/ehdwn1991/Coding-Interview/blob/master/Code_Interview_Prep_Platform/backjoon/Level_6/2839.c" target="_blank" rel="noopener"&gt;모든 내용은 Git Hub에도있습니다.&lt;/a&gt;&lt;/p&gt;
 &lt;/blockquote&gt;
 &lt;h2 id="problem2839"&gt;&lt;a href="https://www.acmicpc.net/problem/2839" target="_blank" rel="noopener"&gt;Problem.2839&lt;/a&gt;&lt;/h2&gt;
@@ -784,6 +809,9 @@ N줄의 최대 값은 3072이고, 열의 최대 값은 60143개임&lt;br&gt;
 상근이는 귀찮기 때문에, 최대한 적은 봉지를 들고 가려고 한다.&lt;br&gt;
 예를 들어, 18킬로그램 설탕을 배달해야 할 때, 3킬로그램 봉지 6개를 가져가도 되지만, 5킬로그램 3개와 3킬로그램 1개를 배달하면, 더 적은 개수의 봉지를 배달할 수 있다.&lt;br&gt;
 상근이가 설탕을 정확하게 N킬로그램 배달해야 할 때, 봉지 몇 개를 가져가면 되는지 그 수를 구하는 프로그램을 작성하시오.&lt;/p&gt;</description></item><item><title>Problem.2908</title><link>https://codex-devlab.github.io/posts/study/sub-algorithms/online-judge/backjoon/step-prob/prob-2908/</link><pubDate>Fri, 18 May 2018 08:12:43 +0500</pubDate><guid>https://codex-devlab.github.io/posts/study/sub-algorithms/online-judge/backjoon/step-prob/prob-2908/</guid><description>&lt;blockquote&gt;
+&lt;p&gt;이 문제는 &lt;a href="https://codex-devlab.github.io/posts/study/sub-algorithms/online-judge/backjoon/step-prob-summary/"&gt;백준 단계별로 풀어보기 정리&lt;/a&gt;에 풀이 설명과 함께 모아 두었습니다.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;blockquote&gt;
 &lt;p&gt;&lt;a href="https://www.acmicpc.net/step/7" target="_blank" rel="noopener"&gt;백준 단계별 문제집 문자열&lt;/a&gt;&lt;br&gt;
 &lt;a href="https://github.com/ehdwn1991/Coding-Interview/blob/master/Code_Interview_Prep_Platform/backjoon/Level_7/2908.c" target="_blank" rel="noopener"&gt;모든 내용은 Git Hub에도있습니다.&lt;/a&gt;&lt;/p&gt;
 &lt;/blockquote&gt;
@@ -819,6 +847,9 @@ N줄의 최대 값은 3072이고, 열의 최대 값은 60143개임&lt;br&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; &lt;span style="color:#a6e22e"&gt;puts&lt;/span&gt;(&lt;span style="color:#e6db74"&gt;&amp;#34;&amp;#34;&lt;/span&gt;);
 &lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;}
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;</description></item><item><title>Problem.2920</title><link>https://codex-devlab.github.io/posts/study/sub-algorithms/online-judge/backjoon/step-prob/prob-2920/</link><pubDate>Fri, 18 May 2018 08:12:43 +0500</pubDate><guid>https://codex-devlab.github.io/posts/study/sub-algorithms/online-judge/backjoon/step-prob/prob-2920/</guid><description>&lt;blockquote&gt;
+&lt;p&gt;이 문제는 &lt;a href="https://codex-devlab.github.io/posts/study/sub-algorithms/online-judge/backjoon/step-prob-summary/"&gt;백준 단계별로 풀어보기 정리&lt;/a&gt;에 풀이 설명과 함께 모아 두었습니다.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;blockquote&gt;
 &lt;p&gt;&lt;a href="https://github.com/ehdwn1991/Coding-Interview/blob/master/Code_Interview_Prep_Platform/backjoon/Level_6/2920.c" target="_blank" rel="noopener"&gt;모든 내용은 Git Hub에도있습니다.&lt;/a&gt;&lt;/p&gt;
 &lt;/blockquote&gt;
 &lt;h2 id="problem2920"&gt;&lt;a href="https://www.acmicpc.net/problem/2920" target="_blank" rel="noopener"&gt;Problem.2920&lt;/a&gt;&lt;/h2&gt;
@@ -858,6 +889,9 @@ N줄의 최대 값은 3072이고, 열의 최대 값은 60143개임&lt;br&gt;
 즉 하나의 수열로 봤을때 등차 수열이 되야한다는것.
 등차 수열을 이루지 못하다면 Mix 인것이다.&lt;/p&gt;
 &lt;/blockquote&gt;</description></item><item><title>Problem.2941</title><link>https://codex-devlab.github.io/posts/study/sub-algorithms/online-judge/backjoon/step-prob/prob-2941/</link><pubDate>Fri, 18 May 2018 08:12:43 +0500</pubDate><guid>https://codex-devlab.github.io/posts/study/sub-algorithms/online-judge/backjoon/step-prob/prob-2941/</guid><description>&lt;blockquote&gt;
+&lt;p&gt;이 문제는 &lt;a href="https://codex-devlab.github.io/posts/study/sub-algorithms/online-judge/backjoon/step-prob-summary/"&gt;백준 단계별로 풀어보기 정리&lt;/a&gt;에 풀이 설명과 함께 모아 두었습니다.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;blockquote&gt;
 &lt;p&gt;&lt;a href="https://www.acmicpc.net/step/52" target="_blank" rel="noopener"&gt;백준 단계별 문제집 심화1&lt;/a&gt;&lt;br&gt;
 &lt;a href="https://github.com/ehdwn1991/Coding-Interview/blob/master/Code_Interview_Prep_Platform/backjoon/Level_7/2941.c" target="_blank" rel="noopener"&gt;모든 내용은 Git Hub에도있습니다.&lt;/a&gt;&lt;/p&gt;
 &lt;/blockquote&gt;
@@ -911,7 +945,10 @@ N줄의 최대 값은 3072이고, 열의 최대 값은 60143개임&lt;br&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;}
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;blockquote&gt;
 &lt;p&gt;이것도 조건에 맞춘 노가다 인듯 싶다.&lt;/p&gt;
-&lt;/blockquote&gt;</description></item><item><title>Problem.4673</title><link>https://codex-devlab.github.io/posts/study/sub-algorithms/online-judge/backjoon/step-prob/prob-4673/</link><pubDate>Fri, 18 May 2018 08:12:43 +0500</pubDate><guid>https://codex-devlab.github.io/posts/study/sub-algorithms/online-judge/backjoon/step-prob/prob-4673/</guid><description>&lt;p&gt;&lt;a href="https://github.com/ehdwn1991/Coding-Interview/blob/master/Code_Interview_Prep_Platform/backjoon/Level_5/4673.c" target="_blank" rel="noopener"&gt;모든 내용은 Git Hub에도 있습니다.&lt;/a&gt;&lt;/p&gt;
+&lt;/blockquote&gt;</description></item><item><title>Problem.4673</title><link>https://codex-devlab.github.io/posts/study/sub-algorithms/online-judge/backjoon/step-prob/prob-4673/</link><pubDate>Fri, 18 May 2018 08:12:43 +0500</pubDate><guid>https://codex-devlab.github.io/posts/study/sub-algorithms/online-judge/backjoon/step-prob/prob-4673/</guid><description>&lt;blockquote&gt;
+&lt;p&gt;이 문제는 &lt;a href="https://codex-devlab.github.io/posts/study/sub-algorithms/online-judge/backjoon/step-prob-summary/"&gt;백준 단계별로 풀어보기 정리&lt;/a&gt;에 풀이 설명과 함께 모아 두었습니다.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;&lt;a href="https://github.com/ehdwn1991/Coding-Interview/blob/master/Code_Interview_Prep_Platform/backjoon/Level_5/4673.c" target="_blank" rel="noopener"&gt;모든 내용은 Git Hub에도 있습니다.&lt;/a&gt;&lt;/p&gt;
 &lt;h2 id="problem4673"&gt;&lt;a href="https://www.acmicpc.net/problem/4673" target="_blank" rel="noopener"&gt;Problem.4673&lt;/a&gt;&lt;/h2&gt;
 &lt;p&gt;&lt;code&gt;4673번 문제(성공)&lt;/code&gt;&lt;/p&gt;
 &lt;blockquote&gt;
@@ -958,6 +995,9 @@ N줄의 최대 값은 3072이고, 열의 최대 값은 60143개임&lt;br&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; &lt;span style="color:#66d9ef"&gt;return&lt;/span&gt; sum_of_generator &lt;span style="color:#f92672"&gt;+=&lt;/span&gt; n_times;
 &lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;}
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;</description></item><item><title>Problem.5622</title><link>https://codex-devlab.github.io/posts/study/sub-algorithms/online-judge/backjoon/step-prob/prob-5622/</link><pubDate>Fri, 18 May 2018 08:12:43 +0500</pubDate><guid>https://codex-devlab.github.io/posts/study/sub-algorithms/online-judge/backjoon/step-prob/prob-5622/</guid><description>&lt;blockquote&gt;
+&lt;p&gt;이 문제는 &lt;a href="https://codex-devlab.github.io/posts/study/sub-algorithms/online-judge/backjoon/step-prob-summary/"&gt;백준 단계별로 풀어보기 정리&lt;/a&gt;에 풀이 설명과 함께 모아 두었습니다.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;blockquote&gt;
 &lt;p&gt;&lt;a href="https://www.acmicpc.net/step/7" target="_blank" rel="noopener"&gt;백준 단계별 문제집 문자열&lt;/a&gt;&lt;br&gt;
 &lt;a href="https://github.com/ehdwn1991/Coding-Interview/blob/master/Code_Interview_Prep_Platform/backjoon/Level_7/5622.c" target="_blank" rel="noopener"&gt;모든 내용은 Git Hub에도있습니다.&lt;/a&gt;&lt;/p&gt;
 &lt;/blockquote&gt;
@@ -993,6 +1033,9 @@ N줄의 최대 값은 3072이고, 열의 최대 값은 60143개임&lt;br&gt;
 &lt;p&gt;그냥 조건에 맞춘 노가다 인듯 싶다&amp;hellip;중요한건 다이얼에서 1과 0은 입력이 없다고 보면 된다.
 2~9까지의 수만 쓰인다 생각하고 풀면됨&lt;/p&gt;
 &lt;/blockquote&gt;</description></item><item><title>Problem.8393</title><link>https://codex-devlab.github.io/posts/study/sub-algorithms/online-judge/backjoon/step-prob/prob-8393/</link><pubDate>Fri, 18 May 2018 08:12:43 +0500</pubDate><guid>https://codex-devlab.github.io/posts/study/sub-algorithms/online-judge/backjoon/step-prob/prob-8393/</guid><description>&lt;blockquote&gt;
+&lt;p&gt;이 문제는 &lt;a href="https://codex-devlab.github.io/posts/study/sub-algorithms/online-judge/backjoon/step-prob-summary/"&gt;백준 단계별로 풀어보기 정리&lt;/a&gt;에 풀이 설명과 함께 모아 두었습니다.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;blockquote&gt;
 &lt;p&gt;&lt;a href="https://github.com/ehdwn1991/Coding-Interview/blob/master/Code_Interview_Prep_Platform/backjoon/Level_3/8393.c" target="_blank" rel="noopener"&gt;모든 내용은 Git Hub에도있습니다.&lt;/a&gt;&lt;/p&gt;
 &lt;/blockquote&gt;
 &lt;h2 id="problem8393"&gt;&lt;a href="https://www.acmicpc.net/problem/8393" target="_blank" rel="noopener"&gt;Problem.8393&lt;/a&gt;&lt;/h2&gt;
@@ -1009,6 +1052,9 @@ N줄의 최대 값은 3072이고, 열의 최대 값은 60143개임&lt;br&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;}
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;</description></item><item><title>Problem.8958</title><link>https://codex-devlab.github.io/posts/study/sub-algorithms/online-judge/backjoon/step-prob/prob-8958/</link><pubDate>Fri, 18 May 2018 08:12:43 +0500</pubDate><guid>https://codex-devlab.github.io/posts/study/sub-algorithms/online-judge/backjoon/step-prob/prob-8958/</guid><description>&lt;blockquote&gt;
+&lt;p&gt;이 문제는 &lt;a href="https://codex-devlab.github.io/posts/study/sub-algorithms/online-judge/backjoon/step-prob-summary/"&gt;백준 단계별로 풀어보기 정리&lt;/a&gt;에 풀이 설명과 함께 모아 두었습니다.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;blockquote&gt;
 &lt;p&gt;&lt;a href="https://github.com/ehdwn1991/Coding-Interview/blob/master/Code_Interview_Prep_Platform/backjoon/Level_6/8958.c" target="_blank" rel="noopener"&gt;모든 내용은 Git Hub에도있습니다.&lt;/a&gt;&lt;/p&gt;
 &lt;/blockquote&gt;
 &lt;h2 id="problem8958"&gt;&lt;a href="https://www.acmicpc.net/problem/8958" target="_blank" rel="noopener"&gt;Problem.8958&lt;/a&gt;&lt;/h2&gt;
@@ -1052,6 +1098,9 @@ scanf로 입력 받았을때는 버퍼의 마지막에 &amp;lsquo;\n&amp;rsquo; 
 그래서 첫번째 케이스의 첫 글자가 입력이 안되서,
 scanf로 입력 받고 버퍼를 비워줘야함.&lt;/p&gt;
 &lt;/blockquote&gt;</description></item><item><title>Problem.9461</title><link>https://codex-devlab.github.io/posts/study/sub-algorithms/online-judge/backjoon/step-prob/prob-9461/</link><pubDate>Fri, 18 May 2018 08:12:43 +0500</pubDate><guid>https://codex-devlab.github.io/posts/study/sub-algorithms/online-judge/backjoon/step-prob/prob-9461/</guid><description>&lt;blockquote&gt;
+&lt;p&gt;이 문제는 &lt;a href="https://codex-devlab.github.io/posts/study/sub-algorithms/online-judge/backjoon/step-prob-summary/"&gt;백준 단계별로 풀어보기 정리&lt;/a&gt;에 풀이 설명과 함께 모아 두었습니다.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;blockquote&gt;
 &lt;p&gt;&lt;a href="https://github.com/ehdwn1991/Coding-Interview/blob/master/Code_Interview_Prep_Platform/backjoon/Dynamic/9461.c" target="_blank" rel="noopener"&gt;모든 내용은 Git Hub에도있습니다.&lt;/a&gt;&lt;/p&gt;
 &lt;/blockquote&gt;
 &lt;h2 id="9461번"&gt;&lt;a href="https://www.acmicpc.net/problem/9461" target="_blank" rel="noopener"&gt;9461번&lt;/a&gt;&lt;/h2&gt;

@@ -33,6 +33,9 @@ In 6X6
 &lt;p&gt;세로-&amp;gt;가로 (가장 마지막 으로 입력된 배열의 row고정)&lt;/p&gt;
 &lt;/li&gt;
 &lt;/ul&gt;</description></item><item><title>Problem.10871</title><link>https://codex-devlab.github.io/posts/study/sub-algorithms/online-judge/backjoon/step-prob/prob-10871/</link><pubDate>Fri, 18 May 2018 08:12:43 +0500</pubDate><guid>https://codex-devlab.github.io/posts/study/sub-algorithms/online-judge/backjoon/step-prob/prob-10871/</guid><description>&lt;blockquote&gt;
+&lt;p&gt;이 문제는 &lt;a href="https://codex-devlab.github.io/posts/study/sub-algorithms/online-judge/backjoon/step-prob-summary/"&gt;백준 단계별로 풀어보기 정리&lt;/a&gt;에 풀이 설명과 함께 모아 두었습니다.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;blockquote&gt;
 &lt;p&gt;&lt;a href="https://www.acmicpc.net/step/6" target="_blank" rel="noopener"&gt;백준 단계별 문제집 레벨 4&lt;/a&gt;&lt;br&gt;
 &lt;a href="https://github.com/ehdwn1991/Coding-Interview/blob/master/Code_Interview_Prep_Platform/backjoon/Level_17/10871.c" target="_blank" rel="noopener"&gt;모든 내용은 Git Hub에도있습니다.&lt;/a&gt;&lt;/p&gt;
 &lt;/blockquote&gt;
@@ -60,6 +63,9 @@ In 6X6
 일단 시작을 scanf로 하기로했으니, 공백을 무시하면서 숫자를 입력받을수 있어야 했다.
 덕분에 scanf(&amp;quot; %d&amp;quot;)의 심오한 의미를 공부할수 있었다.&lt;/p&gt;
 &lt;/blockquote&gt;</description></item><item><title>Problem.1546</title><link>https://codex-devlab.github.io/posts/study/sub-algorithms/online-judge/backjoon/step-prob/prob-1546/</link><pubDate>Fri, 18 May 2018 08:12:43 +0500</pubDate><guid>https://codex-devlab.github.io/posts/study/sub-algorithms/online-judge/backjoon/step-prob/prob-1546/</guid><description>&lt;blockquote&gt;
+&lt;p&gt;이 문제는 &lt;a href="https://codex-devlab.github.io/posts/study/sub-algorithms/online-judge/backjoon/step-prob-summary/"&gt;백준 단계별로 풀어보기 정리&lt;/a&gt;에 풀이 설명과 함께 모아 두었습니다.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;blockquote&gt;
 &lt;p&gt;&lt;a href="https://www.acmicpc.net/step/6" target="_blank" rel="noopener"&gt;백준 단계별 문제집 레벨 4&lt;/a&gt;&lt;br&gt;
 &lt;a href="https://github.com/ehdwn1991/Coding-Interview/blob/master/Code_Interview_Prep_Platform/backjoon/Level_4/1546.c" target="_blank" rel="noopener"&gt;모든 내용은 Git Hub에도있습니다.&lt;/a&gt;&lt;/p&gt;
 &lt;/blockquote&gt;
