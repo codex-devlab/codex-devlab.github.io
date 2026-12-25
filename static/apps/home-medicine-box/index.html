@@ -891,8 +891,8 @@
       purpose: '해열·두통·몸살 완화',
       spec: '10정', qty: 1, unit: '통', buy: false, stock: '여유',
       expiry: '2027-08-31',
-      memo: '성인 1회 1정, 4~6시간 간격 — 하루 4,000mg을 넘기지 않기',
-      usage: '만 12세 이상 1회 1정, 4~6시간 간격 — 1일 4회(2,000mg)를 넘기지 마세요. 종합감기약 등 아세트아미노펜이 든 다른 약과 함께 먹으면 과량이 됩니다'
+      memo: '만 12세 이상 1회 1~2정, 4~6시간 간격 — 하루 8정(4,000mg)을 넘기지 않기',
+      usage: '만 12세 이상 1회 1~2정, 4~6시간 간격으로 필요할 때만 — 1일 최대 8정(4,000mg)을 넘기지 마세요. 종합감기약 등 아세트아미노펜이 든 다른 약과 함께 먹으면 과량이 됩니다. 매일 술을 세 잔 이상 마시면 복용 전 상담하세요'
     },
     {
       id: 'b2',
@@ -962,6 +962,13 @@
     }
   ];
   var MUTABLE = ['name', 'buy', 'stock', 'qty', 'unit', 'expiry', 'taker', 'memo', 'usage', 'pending', 'deleted'];
+  /* 잘못 안내했던 예시 문구. 저장된 값이 이 문구 그대로면 새 예시 문구로 바꾸고, 직접 고친 값은 유지한다. */
+  var RETIRED_TEXT = {
+    b1: {
+      memo: '성인 1회 1정, 4~6시간 간격 — 하루 4,000mg을 넘기지 않기',
+      usage: '만 12세 이상 1회 1정, 4~6시간 간격 — 1일 4회(2,000mg)를 넘기지 마세요. 종합감기약 등 아세트아미노펜이 든 다른 약과 함께 먹으면 과량이 됩니다'
+    }
+  };
   var CATS = ['상비약', '영양제', '아기약'];
   var STOCKS = ['여유', '거의 다 씀', '없음'];
 
@@ -973,11 +980,11 @@
   var searchOpen = false;
 
   function bindItem(saved, base) {
-    var it = {}, k;
+    var it = {}, k, retired = RETIRED_TEXT[base.id];
     for (k in base) { if (Object.prototype.hasOwnProperty.call(base, k)) it[k] = base[k]; }
     for (var i = 0; i < MUTABLE.length; i++) {
       k = MUTABLE[i];
-      if (saved && saved[k] !== undefined) it[k] = saved[k];
+      if (saved && saved[k] !== undefined && !(retired && retired[k] === saved[k])) it[k] = saved[k];
     }
     if (it.buy === undefined) it.buy = true;
     if (it.stock === undefined) it.stock = null;
